@@ -15,5 +15,5 @@ export function generateMetadata(): Metadata {
 }
 
 export default function EnglishLegalPage() {
-  return <LegalPageContent />;
+  return <LegalPageContent language="en" />;
 }

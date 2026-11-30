@@ -1,62 +1,41 @@
-"use client";
-
-import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 import Image from "next/image";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { useLanguage } from "@/lib/language-context";
-import { CV_HREF, GITHUB_URL, LINKEDIN_URL, RAW_VIVES_URL, SITE_EMAIL } from "@/lib/site";
-import styles from "./hero.module.css";
+import { ArrowDown } from "lucide-react";
+import type { Locale } from "@/lib/i18n-paths";
+import { CV_HREF } from "@/lib/site";
+import type { Translation } from "@/lib/translations";
+import { BriefTrigger } from "@/components/brief-dialog";
+import { HeroSpotlight, MeshPortrait } from "@/components/hero-effects";
 
-export function Hero() {
-  const { language, t } = useLanguage();
-  const copy = t.hero;
-
+export function Hero({ language, t }: { language: Locale; t: Translation }) {
   return (
-    <section id="hero" aria-labelledby="hero-title">
-      <div className={styles.cover}>
-        <Image
-          src="/portfolio-cover.webp"
-          alt=""
-          fill
-          sizes="(min-width: 56rem) 56rem, 100vw"
-          fetchPriority="high"
-          loading="eager"
-        />
-        <a href={RAW_VIVES_URL} className={styles.credit}>
-          raw.vives <ArrowUpRight aria-hidden="true" />
-        </a>
-      </div>
-      <div className={styles.intro}>
-        <div className={styles.profile}>
-          <Image
-            src="/alex-vicente-lopez.webp"
-            alt={copy.portraitAlt}
-            width={112}
-            height={112}
-            loading="eager"
-            className={styles.avatar}
-          />
-          <div>
-            <h1 id="hero-title" className={styles.title}>Alex Vicente López</h1>
-            <p className={styles.role}>{copy.role}</p>
+    <HeroSpotlight>
+      <div className="wrap hero-layout">
+        <div className="hero-copy rise">
+          <p className="hero-availability"><span aria-hidden="true">● </span>{t.hero.availability}</p>
+          <h1 className="hero-name">
+            Alex<br /><span className="hero-last-name">Vicente</span>{" "}<span className="sr-only">López</span>
+          </h1>
+          <p className="hero-role">{t.hero.role}</p>
+          <p id="about" className="hero-description">{t.hero.description}</p>
+          <div className="action-row hero-actions">
+            <a className="pill pill-primary" href="#projects">{t.hero.work}<ArrowDown aria-hidden="true" /></a>
+            <a className="pill pill-secondary" href={CV_HREF[language]} download data-track="cv-download">{t.hero.cv}</a>
+            <BriefTrigger className="pill pill-dashed">{t.brief.prompt}</BriefTrigger>
           </div>
         </div>
-        <p className={styles.tagline}>{copy.tagline}</p>
-        <p className={styles.stack}>{copy.stack}</p>
-        <p className={styles.availability}>
-          <span className={styles.dot} aria-hidden="true" />
-          {copy.availability}
-        </p>
-        <div className={styles.actions}>
-          <a href="#projects" className="pill pill-primary">{copy.work}<ArrowDown aria-hidden="true" /></a>
-          <a href={`mailto:${SITE_EMAIL}`} className="pill pill-secondary"><Mail aria-hidden="true" />{copy.contact}</a>
-          <a href={CV_HREF[language]} download data-track="cv-download" className="cinema-link"><Download aria-hidden="true" />{copy.cv}</a>
-        </div>
-        <div className={styles.socials}>
-          <a href={LINKEDIN_URL} className="cinema-link"><FaLinkedin aria-hidden="true" />LinkedIn</a>
-          <a href={GITHUB_URL} className="cinema-link"><FaGithub aria-hidden="true" />GitHub</a>
-        </div>
+        <MeshPortrait copy={t.hero}>
+          <Image
+            src="/rediseno/retrato.webp" alt={t.hero.portraitAlt} width={510} height={630}
+            sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 440px, (max-width: 1260px) 34vw, 440px"
+            preload
+          />
+          <Image
+            src="/rediseno/malla.webp" alt="" width={510} height={630}
+            sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 440px, (max-width: 1260px) 34vw, 440px"
+            className="portrait-mesh"
+          />
+        </MeshPortrait>
       </div>
-    </section>
+    </HeroSpotlight>
   );
 }

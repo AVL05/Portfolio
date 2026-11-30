@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type React from "react";
 import { LanguageProvider } from "@/lib/language-context";
 import type { Locale } from "@/lib/i18n-paths";
+import { translations } from "@/lib/translations";
 
 /**
  * Shared body infrastructure for both locale root layouts.
@@ -21,11 +22,11 @@ export function RootShell({
   const isVercel = process.env.VERCEL === "1";
 
   return (
-    <LanguageProvider initialLanguage={language}>
+    <LanguageProvider language={language} t={translations[language]}>
       <a href="#main-content" className="skip-link">
         {skipLabel}
       </a>
-      <div className="portfolio-shell relative min-h-screen overflow-x-clip">
+      <div className="portfolio-shell min-h-screen">
         {children}
       </div>
       {isVercel ? <Analytics /> : null}

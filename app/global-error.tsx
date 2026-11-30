@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import "./globals.css";
+import { fontVariables } from "@/lib/fonts";
 import { getLocaleFromPathname } from "@/lib/i18n-paths";
 
 export default function GlobalError({ retry }: { retry: () => void }) {
@@ -9,8 +10,8 @@ export default function GlobalError({ retry }: { retry: () => void }) {
   const isEnglish = language === "en";
 
   return (
-    <html lang={language} data-theme="dark">
-      <body className="bg-background text-foreground antialiased">
+    <html lang={language}>
+      <body className={`${fontVariables} bg-background text-foreground antialiased`}>
         <title>{isEnglish ? "Unexpected error" : "Error inesperado"}</title>
         <main className="utility-page grid min-h-screen place-items-center px-6">
           <span aria-hidden="true" className="utility-code">!</span>
@@ -29,7 +30,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
             <button
               type="button"
               onClick={retry}
-              className="mt-8 inline-flex min-h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground"
+              className="pill pill-primary mt-8"
             >
               {isEnglish ? "Try again" : "Reintentar"}
             </button>

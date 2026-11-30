@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type React from "react";
 import "../globals.css";
 import { fontVariables } from "@/lib/fonts";
-import { THEME_COLORS, themeInitScript } from "@/lib/theme";
+import { COLORS } from "@/lib/design";
 import { RootShell } from "@/components/root-shell";
 import {
   EN_SITE_DESCRIPTION,
@@ -16,9 +16,8 @@ import {
 } from "@/lib/seo";
 
 export const viewport = {
-  colorScheme: "dark light",
-  // Dark by default; the head script and the theme toggle update this tag.
-  themeColor: THEME_COLORS.dark,
+  colorScheme: "dark",
+  themeColor: COLORS.background,
 };
 
 export const metadata: Metadata = {
@@ -76,14 +75,8 @@ export default function EnLayout({
   const isVercel = process.env.VERCEL === "1";
 
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      className="scroll-smooth overflow-x-clip"
-      suppressHydrationWarning
-    >
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         {isVercel ? <link rel="preconnect" href="https://va.vercel-scripts.com" /> : null}
         {isVercel ? <link rel="preconnect" href="https://vitals.vercel-insights.com" /> : null}
@@ -95,8 +88,7 @@ export default function EnLayout({
         />
       </head>
       <body
-        className={`font-sans ${fontVariables} antialiased bg-background text-foreground overflow-x-clip`}
-        suppressHydrationWarning
+        className={`font-sans ${fontVariables} antialiased bg-background text-foreground`}
       >
         <RootShell language="en" skipLabel="Skip to content">
           {children}

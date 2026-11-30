@@ -1,17 +1,14 @@
 "use client";
 
-import { CornerDownLeft, Download, ExternalLink, Hash, Languages, Mail, Palette, Search } from "lucide-react";
+import { CornerDownLeft, Download, ExternalLink, Hash, Languages, Mail, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { toggleTheme } from "@/components/theme-toggle";
 import { getAlternatePath, type Locale } from "@/lib/i18n-paths";
 import { useLanguage } from "@/lib/language-context";
-import { FEATURED_PROJECTS, OTHER_PROJECTS } from "@/lib/projects";
+import { FEATURED_PROJECTS, OTHER_PROJECTS, projectLiveUrl } from "@/lib/projects";
 import { CV_HREF, GITHUB_URL, HOME_SECTION_IDS, LINKEDIN_URL, SITE_EMAIL } from "@/lib/site";
 import styles from "./command-palette.module.css";
-
-export const OPEN_PALETTE_EVENT = "command-palette:open";
 
 type Icon = ComponentType<{ "aria-hidden"?: boolean | "true"; className?: string }>;
 
@@ -40,7 +37,7 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
   const { language, t } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
-  const es = language === "es";
+  const navigation = t.navigation;
   const uid = useId();
   const listId = `${uid}-list`;
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -51,17 +48,13 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
   const [active, setActive] = useState(0);
 
   const commands = useMemo<Command[]>(() => {
-    const groups = es
-      ? { go: "Ir a", projects: "Proyectos", links: "Enlaces", prefs: "Preferencias" }
-      : { go: "Go to", projects: "Projects", links: "Links", prefs: "Preferences" };
+    const groups = { go: navigation.jump, projects: t.sections.projects, links: navigation.links };
     const goTo = (id: string) => () => {
       const section = document.getElementById(id);
-      const disclosure = section?.closest("details");
-      if (disclosure) disclosure.open = true;
       if (window.location.hash === `#${id}`) section?.scrollIntoView();
       else window.location.hash = id;
     };
-    const target: Locale = es ? "en" : "es";
+    const target: Locale = language === "es" ? "en" : "es";
     const projects = [
       ...FEATURED_PROJECTS,
       ...OTHER_PROJECTS.flatMap((project) => {
@@ -70,17 +63,20 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
       }),
     ];
     const list: Command[] = [
-      { id: "go-hero", group: groups.go, label: es ? "Inicio" : "Home", hint: "#hero", icon: Hash, run: goTo("hero") },
+      { id: "go-hero", group: groups.go, label: navigation.home, hint: "#hero", icon: Hash, run: goTo("hero") },
       ...HOME_SECTION_IDS.map((id) => ({ id: `go-${id}`, group: groups.go, label: t.sections[id], hint: `#${id}`, icon: Hash, run: goTo(id) })),
       { id: "go-other", group: groups.go, label: t.projects.otherLabel, hint: "#other", icon: Hash, run: goTo("other") },
-      ...projects.flatMap(({ slug, title, live }) => live ? [{
-        id: `live-${slug}`,
-        group: groups.projects,
-        label: `${es ? "Abrir" : "Open"} ${title} (${t.projects.live})`,
-        hint: new URL(live).host,
-        icon: ExternalLink,
-        run: () => openExternal(live),
-      }] : []),
+      ...projects.flatMap(({ slug, title, live }) => {
+        const href = projectLiveUrl(live, language);
+        return href ? [{
+          id: `live-${slug}`,
+          group: groups.projects,
+          label: `${navigation.open} ${title} (${t.projects.live})`,
+          hint: new URL(href).host,
+          icon: ExternalLink,
+          run: () => openExternal(href),
+        }] : [];
+      }),
       ...projects.flatMap(({ slug, title, tech, code }) => code ? [{
         id: `code-${slug}`,
         group: groups.projects,
@@ -91,11 +87,11 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
       }] : []),
       { id: "link-github", group: groups.links, label: "GitHub", hint: "AVL05", icon: FaGithub, run: () => openExternal(GITHUB_URL) },
       { id: "link-linkedin", group: groups.links, label: "LinkedIn", hint: "aleviclop", icon: FaLinkedin, run: () => openExternal(LINKEDIN_URL) },
-      { id: "link-email", group: groups.links, label: es ? "Escribir un email" : "Send an email", hint: SITE_EMAIL, keywords: "mail correo contacto contact", icon: Mail, run: () => { window.location.href = `mailto:${SITE_EMAIL}`; } },
+      { id: "link-email", group: groups.links, label: navigation.email, hint: SITE_EMAIL, keywords: "mail correo contacto contact", icon: Mail, run: () => { window.location.href = `mailto:${SITE_EMAIL}`; } },
       {
         id: "link-cv",
         group: groups.links,
-        label: es ? "Descargar CV" : "Download CV",
+        label: t.hero.cv,
         hint: "PDF",
         keywords: "curriculum resume",
         icon: Download,
@@ -103,22 +99,24 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
           const link = document.createElement("a");
           link.href = CV_HREF[language];
           link.download = "";
+          link.dataset.track = "cv-download";
+          document.body.append(link);
           link.click();
+          link.remove();
         },
       },
-      { id: "pref-theme", group: groups.prefs, label: es ? "Cambiar tema (claro/oscuro)" : "Toggle theme (light/dark)", keywords: "theme dark light claro oscuro", icon: Palette, run: toggleTheme },
       {
         id: "pref-language",
-        group: groups.prefs,
-        label: es ? "Cambiar a inglés" : "Switch to Spanish",
+        group: groups.go,
+        label: navigation.language,
         hint: target.toUpperCase(),
         keywords: "language idioma english spanish español",
         icon: Languages,
-        run: () => router.push(getAlternatePath(pathname, target) ?? (target === "en" ? "/en" : "/")),
+        run: () => router.push(`${getAlternatePath(pathname, target) ?? (target === "en" ? "/en" : "/")}${window.location.hash}`),
       },
     ];
     return list;
-  }, [es, language, pathname, router, t]);
+  }, [language, navigation, pathname, router, t]);
 
   const results = useMemo(() => {
     const tokens = normalize(query).split(/\s+/).filter(Boolean);
@@ -134,7 +132,7 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
 
   const show = () => {
     const dialog = dialogRef.current;
-    if (!dialog || dialog.open) return;
+    if (!dialog || document.querySelector("dialog[open]")) return;
     returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setQuery("");
     setActive(0);
@@ -150,12 +148,9 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
       if (dialogRef.current?.open) dialogRef.current.close();
       else show();
     };
-    const onOpen = () => show();
     window.addEventListener("keydown", onKey);
-    window.addEventListener(OPEN_PALETTE_EVENT, onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener(OPEN_PALETTE_EVENT, onOpen);
     };
   }, []);
 
@@ -187,21 +182,20 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
     else grouped.push({ group: command.group, items: [command] });
   }
 
-  const title = es ? "Paleta de comandos" : "Command palette";
+  const title = navigation.palette;
 
   return (
     <>
       <button
         type="button"
         className={triggerClassName}
-        onClick={show}
+        onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); show(); }}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Control+K Meta+K"
-        aria-label={`${title} (Ctrl+K)`}
         title={`${title} (Ctrl+K / ⌘K)`}
       >
-        <Search aria-hidden="true" size={18} />
+        {navigation.jump} <kbd aria-hidden="true">Ctrl K</kbd>
       </button>
       <dialog
         ref={dialogRef}
@@ -216,7 +210,7 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
       >
         <div className={styles.search}>
           <Search aria-hidden="true" size={18} />
-          <label htmlFor={`${uid}-input`} className="sr-only">{es ? "Buscar un comando" : "Search commands"}</label>
+          <label htmlFor={`${uid}-input`} className="sr-only">{navigation.search}</label>
           <input
             ref={inputRef}
             id={`${uid}-input`}
@@ -230,12 +224,12 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            placeholder={es ? "Buscar secciones, proyectos…" : "Search sections, projects…"}
+            placeholder={navigation.placeholder}
             value={query}
             onChange={(event) => { setQuery(event.target.value); setActive(0); }}
             onKeyDown={onInputKeyDown}
           />
-          <kbd className={styles.kbd}>esc</kbd>
+          <button type="button" className={styles.close} onClick={close}>{t.brief.close}</button>
         </div>
         <div id={listId} role="listbox" aria-label={title} className={styles.list}>
           {grouped.map(({ group, items }, groupIndex) => (
@@ -267,12 +261,12 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
         </div>
         <p role="status" className={results.length ? "sr-only" : styles.empty}>
           {results.length
-            ? es ? `${results.length} resultados` : `${results.length} results`
-            : es ? "Sin resultados" : "No results"}
+            ? `${results.length} ${navigation.results}`
+            : navigation.empty}
         </p>
         <p className={styles.footer} aria-hidden="true">
-          <span><kbd>↑</kbd><kbd>↓</kbd> {es ? "navegar" : "navigate"}</span>
-          <span><kbd>↵</kbd> {es ? "abrir" : "open"}</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> {navigation.navigate}</span>
+          <span><kbd>↵</kbd> {navigation.activate}</span>
           <span><kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>K</kbd></span>
         </p>
       </dialog>

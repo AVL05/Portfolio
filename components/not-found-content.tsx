@@ -25,7 +25,7 @@ export function NotFoundContent() {
       : "es";
 
   return (
-    <main id="main-content" className="utility-page grid min-h-screen place-items-center bg-background px-6 text-foreground">
+    <main id="main-content" lang={language} className="utility-page grid min-h-screen place-items-center bg-background px-6 text-foreground">
       <span aria-hidden="true" className="utility-code">404</span>
       <div className="max-w-2xl border-l border-primary pl-6 sm:pl-10">
         <p className="font-mono text-xs font-bold uppercase tracking-[.18em] text-primary">
@@ -40,10 +40,10 @@ export function NotFoundContent() {
             : "This route is not part of the system."}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={localizeHref("/", language)} className="inline-flex min-h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground">
+          <Link href={localizeHref("/", language)} className="pill pill-primary">
             {language === "es" ? "Volver al portfolio" : "Back to portfolio"}
           </Link>
-          <Link href={localizeHref("/#projects", language)} className="inline-flex min-h-11 items-center border border-border px-5 text-sm font-bold">
+          <Link href={localizeHref("/#projects", language)} className="pill pill-secondary">
             {language === "es" ? "Ver proyectos" : "View projects"}
           </Link>
         </div>

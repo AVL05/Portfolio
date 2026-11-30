@@ -1,9 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import { LanguageToggle } from "@/components/language-toggle";
-import { useLanguage, type Language } from "@/lib/language-context";
-import { localizeHref } from "@/lib/i18n-paths";
+import { localizeHref, type Locale } from "@/lib/i18n-paths";
 
 type LegalSubsection = {
   title: string;
@@ -18,7 +15,7 @@ type LegalSection = {
 };
 
 const copy: Record<
-  Language,
+  Locale,
   {
     back: string;
     title: string;
@@ -259,8 +256,7 @@ Unless stated otherwise, this website’s text, images, design, source code, and
   },
 };
 
-export function LegalPageContent() {
-  const { language } = useLanguage();
+export function LegalPageContent({ language }: { language: Locale }) {
   const content = copy[language];
 
   return (

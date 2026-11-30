@@ -17,9 +17,9 @@ export const metadata: Metadata = {
  */
 export default function GlobalNotFound() {
   return (
-    <html lang="es" data-theme="dark" className="scroll-smooth overflow-x-clip">
+    <html lang="es">
       <body
-        className={`portfolio-shell font-sans ${fontVariables} antialiased bg-background text-foreground overflow-x-clip`}
+        className={`portfolio-shell font-sans ${fontVariables} antialiased bg-background text-foreground`}
       >
         <NotFoundContent />
       </body>

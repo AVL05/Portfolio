@@ -8,4 +8,4 @@ export const GITHUB_URL = "https://github.com/AVL05";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/aleviclop";
 export const RAW_VIVES_URL = "https://rawvives.aleviclop.dev";
 
-export const HOME_SECTION_IDS = ["projects", "experience", "about", "skills", "education", "contact"] as const;
+export const HOME_SECTION_IDS = ["projects", "process", "experience", "education", "contact", "about", "skills"] as const;

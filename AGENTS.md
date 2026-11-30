@@ -4,27 +4,27 @@
 
 - This portfolio presents Alex Vicente López as a **Desarrollador Web Full-Stack Junior** / **Junior Full-Stack Web Developer**. Use that positioning throughout the UI, metadata, structured data and manifest.
 - [PRODUCT.md](PRODUCT.md) governs public copy and claims. [DESIGN.md](DESIGN.md) governs layout, themes, interaction and motion. Explicit user requests and existing functional contracts take precedence.
-- Keep LumaFlow Studio, RaceFinder and Sinergia featured in that order. Keep Premium Frontend Director first under “Show more”, followed by ECHO: The Awakening, the hotel API, Distrito Gourmet and raw.vives.
+- Keep LumaFlow Studio, RaceFinder and Sinergia featured in that order. Keep “More projects” visible in this order: Premium Frontend Director, ECHO: The Awakening, raw.vives, Distrito Gourmet and the hotel API.
 - Use factual, localized copy. Do not invent credentials, outcomes or metrics, advertise TypeScript as a skill or project chip, or present photography as a separate profession. Show a live demo only if published and responding.
-- Keep a clear path to the projects, CV and contact. Preserve the framed column, the copper accent, and both carefully maintained themes unless asked to redesign.
+- Keep a clear path to the projects, CV and contact. Use the dark identity with background `#090b0c`, accent `#c5ff3b` and foreground `#f8f9f4`. Maintain the section order from `DESIGN.md` and the localized 30-second overview.
 
 ## Implementation
 
-- Use Node.js 22 and pnpm 10 with the existing lockfile. Preserve Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, the self-hosted Hanken Grotesk and JetBrains Mono fonts, and the existing deployment and CI tooling.
+- Use Node.js 22 and pnpm 10 with the existing lockfile. Preserve Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, the self-hosted Archivo (including its `wdth` axis) and JetBrains Mono fonts, and the existing deployment and CI tooling.
 - Follow nearby conventions. Prefer Server Components and keep client boundaries narrow. Reuse existing components, tokens and helpers. Make focused changes and ask before introducing a production dependency. Read the relevant local Next.js guide before writing code.
-- The home uses CSS and a single IntersectionObserver. Respect reduced motion. Avoid motion or effects that delay content.
+- Use CSS variables and refs for pointer effects. Keep hover effects off touch screens and honor reduced motion for entrances, the technology band and tilt. Keep the band’s pause control visible while animation is available.
 - Use Next.js Image with optimized media and explicit dimensions. Check the route CSP before adding a new media pipeline. Keep RAW files, working renders and unused large media out of source control.
 - Target WCAG 2.2 AA. Preserve semantic headings, keyboard access, visible focus, accessible control names, text errors, and comfortable touch targets. Check meaningful UI changes at 390 × 844 and 1440 × 900.
 
 ## Routes, content and SEO
 
-- Spanish is at the root. English is under `/en`. Keep parity and stable project slugs. Use `lib/i18n-paths.ts` for route equivalences and preserve the current section anchors and single-hop redirects, including normalization from `/es`.
+- Spanish is at the root. English is under `/en`. Keep parity and stable project slugs. Use `lib/i18n-paths.ts` for route equivalences and preserve the current section anchors and single-hop redirects, including normalization from `/es`. The `#about` anchor points to the hero description, `#skills` to the technology band, and `#process` to the workflow.
 - Use `lib/seo.ts` for canonical URLs, metadata and structured data. Preserve reciprocal hreflang, Spanish `x-default`, social metadata, robots and sitemap consistency. The sitemap contains the Spanish and English home pages. Legal pages are navigable and noindex. The default origin is `https://www.aleviclop.dev`.
 - Edit home content in `lib/locales/` and project links and thumbnails in `lib/projects.ts`. Retired project pages redirect to the Projects section of the corresponding home.
 
 ## Contact and security
 
-- `POST /api/contact` sends through Web3Forms with server-only `WEB3FORMS_ACCESS_KEY`. Preserve validation, rate limits, honeypot, time trap, retries, drafts and email fallback.
+- `POST /api/contact` sends through Web3Forms with server-only `WEB3FORMS_ACCESS_KEY`. Preserve validation, rate limits, honeypot, time trap, retries, drafts and email fallback. A contact topic may prefill the message when it is blank or contains an existing template.
 - Security headers, CSP and redirects live in `next.config.mjs`. Keep permissions narrow and route-specific. Keep credentials out of source control, public environment variables, bundles, fixtures and logs.
 
 ## Verification and Git

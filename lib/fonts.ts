@@ -1,21 +1,18 @@
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 
-// Self-hosted by next/font at build time (no runtime request to Google).
-// One sans family for headings and reading; one mono for the wordmark and
-// metadata labels.
-const HankenSans = Hanken_Grotesk({
+const archivo = Archivo({
+  axes: ["wdth"],
   subsets: ["latin"],
-  variable: "--font-hanken",
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const JetBrainsMono = JetBrains_Mono({
+const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "600"],
   variable: "--font-jetbrains",
   display: "swap",
   preload: false,
-  adjustFontFallback: false,
-  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
 });
 
-export const fontVariables = `${HankenSans.variable} ${JetBrainsMono.variable}`;
+export const fontVariables = `${archivo.variable} ${jetBrainsMono.variable}`;

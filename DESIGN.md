@@ -1,112 +1,80 @@
 ---
-name: Alex Vicente Portfolio: Framed Column
-description: A dark-first, single-column professional profile with a photographic cover, numbered chapters and one copper accent
+name: Alex Vicente Portfolio
+description: Dark portfolio with wide Archivo headlines, a lime accent and an interactive photographic cover
 colors:
-  dark:
-    background: "#0f0e0d"
-    surface: "#161513"
-    foreground: "#ece8e1"
-    foreground-soft: "#cfc9bf"
-    muted: "#9d968c"
-    faint: "#8f887e"
-    border: "#2a2724"
-    input: "#7a7368"
-    primary: "#e0956a"
-    on-primary: "#0f0e0d"
-    destructive: "#ff9f8f"
-  light:
-    background: "#f6f3ee"
-    surface: "#efebe4"
-    foreground: "#1a1814"
-    foreground-soft: "#3a352e"
-    muted: "#5f584e"
-    faint: "#6a6359"
-    border: "#d9d3c8"
-    input: "#8a8377"
-    primary: "#8f4a24"
-    on-primary: "#ffffff"
-    destructive: "#b3261e"
+  background: "#090b0c"
+  surface: "#101517"
+  foreground: "#f8f9f4"
+  foreground-soft: "#bcc5c2"
+  muted: "#9aa6a3"
+  primary: "#c5ff3b"
+  on-primary: "#090b0c"
+  border: "#263032"
+  control-border: "#56676a"
+  destructive: "#ff9f8f"
+  subtle-border: "#20282a"
+  panel-border: "#2b3638"
+  window-dot: "#46565a"
+  raised-surface: "#13181a"
+  code-surface: "#050607"
+  architecture-text: "#dfe6e3"
+  code-text: "#dfffa0"
 typography:
   display:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 5.3vw, 3.25rem)"
-    fontWeight: 600
-    lineHeight: 1.06
-    letterSpacing: "-0.05em"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(36px, 5.5vw, 72px)"
+    fontWeight: 900
+    lineHeight: 1
   body:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    lineHeight: 1.65
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
   label:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    letterSpacing: "0.1em"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
-  control: "0.5rem"
-  card: "0.75rem"
   pill: "999px"
+  tab: "14px"
+  portrait: "20px"
 spacing:
-  column: "56rem"
-  columnPad: "clamp(1.25rem, 5vw, 2.5rem)"
-  header: "3.75rem"
-  target: "2.75rem"
-components:
-  pill-primary:
-    backgroundColor: "{colors.dark.primary}"
-    textColor: "{colors.dark.on-primary}"
-    rounded: "{rounded.pill}"
-    minHeight: "2.75rem"
-  pill-secondary:
-    border: "1px solid foreground 28%"
-    rounded: "{rounded.pill}"
-    minHeight: "2.75rem"
+  content-width: "1280px"
+  gutter: "clamp(20px, 4vw, 48px)"
+  header: "70px"
+  target: "44px"
 ---
 
-# Design System: Framed Column
+# Design System
 
 ## Overview
 
-**Creative direction.** A single centered column (896 px) framed by thin vertical rules on wide screens and edge to edge on phones. The home reads like a personal profile and a portfolio of work: a photograph and portrait introduce Alex, numbered chapters tell the story, and each featured project explains what it does before listing its stack.
+The approved reference is `artifacts/rediseno/referencia/maqueta.dc.html`. The home pairs the outlined surname and lime accent with a portrait and a facial mesh that visitors can reveal.
 
-**Direction explored.** The profile format gives both the person and the work room. Shubham and Paras informed the cover-and-portrait composition. Prathm and Anuzx informed the compact professional history.
+## Colors
 
-**Cover source.** `public/portfolio-cover.webp` is an optimized crop of Alex Vicente’s photograph from the raw.vives archive (`alexgallery/public/photos/raw/53.webp`). The credit links to the published archive. The profile portrait has its own alternative text.
-
-**Themes.** Dark is the default and the no-JavaScript state. Light is chosen with the header toggle and stored in `localStorage` (`theme`); an inline head script applies it before first paint. Tokens switch on `[data-theme]` in `app/globals.css`.
-
-**One accent.** Copper: `#e0956a` on dark, `#8f4a24` on light. All text pairs meet WCAG AA (measured: foreground 15.8:1 and 16.0:1, muted 6.6:1 and 6.3:1, primary on background 8.0:1 and 6.0:1, on-primary 8.0:1 and 6.6:1). Input borders are at least 3:1 against their surface.
+The site uses one dark theme across the home, legal pages, 404, error page, Open Graph image and manifest. Lime marks primary actions, selected states and focus. Focus rings on lime use the dark background color.
 
 ## Typography
 
-Hanken Grotesk for headings and reading, JetBrains Mono for the wordmark, section strips, dates and metadata. Both are self-hosted through `next/font` with `display: swap`. No serif.
+Archivo and JetBrains Mono are self-hosted with `next/font`. Large uppercase headings and the wordmark use Archivo’s width axis at 115–125%. JetBrains Mono marks dates, project details and short interface labels.
 
 ## Layout
 
-- `.site-column` holds header content, main and footer at `--column-width`.
-- `.section-strip` (number and heading) and `.section-body` (padding `--column-pad`) make up every numbered section; `Section` in `components/section.tsx` is the only way to add one.
-- Sections appear in this order after the cover: `projects`, `experience`, `about`, `skills`, `education`, `contact`. Their ids are stable anchors used by redirects and the command palette. The `other` anchor targets the secondary project list inside Projects.
-- The header has the `aleviclop.dev` wordmark, four links from 768 px, a full section list in the mobile menu, a palette button from 480 px, a theme toggle and an ES/EN switch.
+- The header is fixed. At 940 px and below, it hides inline navigation and keeps the palette, language link and 30-second overview. The scroll bar at its lower edge shows page progress.
+- The hero pairs copy and actions with a portrait displayed at up to 440 px. The technology band is followed by projects, process, experience and education, contact, and the footer.
+- At 760 px and below, the main grids stack. Narrow screens further reduce the display sizes where needed for reflow.
 
 ## Components
 
-- **Pills** (`.pill`, `.pill-primary`, `.pill-secondary`): icon plus label, 44 px minimum height.
-- **Featured project cards:** full-width media above the category, title, description, demo and code links, optional evidence and technology chips.
-- **Secondary projects:** use the same card layout inside a native disclosure under the featured work. The control works with a keyboard and without JavaScript.
-- **Chips** (`tech-chip`): single-colour brand icons (`react-icons/si`) in `currentColor`, so the page keeps one accent.
-- **Command palette:** `Ctrl+K` / `⌘K`; native modal dialog with a combobox and listbox (see `components/command-palette.tsx`).
-- **Forms:** bordered fields, visible labels, inline errors with text (colour is never the only signal).
+- The palette and 30-second overview use native dialogs and close with Escape. Focus returns to the opening control or the element focused before invoking the palette with Ctrl+K / ⌘K. The overview’s contact link instead focuses the contact heading.
+- Featured projects use keyboard-operated tabs, a screenshot view and interactive architecture. Stacked tabs support vertical arrows. Secondary projects stay visible. On desktops the floating preview opens on mouse hover or keyboard focus, remains open while hovered and closes with Escape.
+- The technology band has a visible pause control. Reduced motion shows a static band and removes entrance animation and project tilt. Touch input skips cursor lighting, tilt and the floating preview. The full-mesh button works on touch and with the keyboard.
+- Contact offers three message topics, an email preview, copying and profile links, and the contact form. Form errors use text. The footer links to the legal page for the active language.
 
-## Motion
+## Do's and Don'ts
 
-Budget: soft section entrances (CSS and one IntersectionObserver in `components/reveal.tsx`), a 280 ms colour cross-fade on theme change, hover, focus and press states, and the palette opening. All of it is gated on `prefers-reduced-motion: no-preference`.
-
-## Accessibility
-
-WCAG 2.2 AA target. One `h1`, then `h2` per section and `h3` inside. Skip link first. Visible focus (2 px copper outline). Targets of at least 44 px. During the redesign, the home was checked in Chromium in both languages and themes at 375, 390, 768, 1440 and 1920 px. The current browser suite exercises the public project, language and CV flow on desktop and mobile.
-
-## Do not
-
-- Add a second accent colour, gradients, glass or glow.
-- Advertise skills or tools that are not in the CV and the repositories.
-- Hide content behind motion: everything is in the markup and readable without JavaScript.
+- Keep one main heading, include López in its accessible name, preserve section anchors and show a keyboard skip link.
+- Give interactive controls at least 44 px and keep a visible focus ring.
+- Keep theme controls out of the header and palette. Keep the portfolio content readable independently of entrance motion.

@@ -1,57 +1,25 @@
-"use client";
+import type { Translation } from "@/lib/translations";
 
-import { useLanguage, type TimelineItem } from "@/lib/language-context";
-import styles from "./content.module.css";
-
-/** Heading line is the employer for work and the title for education. */
-function Timeline({ items, kind }: { items: TimelineItem[]; kind: "work" | "study" }) {
+export function Timeline({ t }: { t: Translation }) {
   return (
-    <ol className={styles.timeline}>
-      {items.map((item) => {
-        const heading = kind === "work" ? item.company : item.title;
-        const detail = kind === "work" ? item.title : item.institution;
-        return (
-          <li key={`${heading}-${item.period}`}>
-            <div className={styles.head}>
-              <h3>{heading}</h3>
-              <p className={styles.period}>{item.period}</p>
-            </div>
-            {detail || item.location ? (
-              <p className={styles.sub}>
-                {detail}
-                {detail && item.location ? <span aria-hidden="true"> · </span> : null}
-                {item.location ? <span>{item.location}</span> : null}
-              </p>
-            ) : null}
-            {item.description ? <p className={styles.detail}>{item.description}</p> : null}
-            {item.highlights?.length ? (
-              <ul className={styles.points}>
-                {item.highlights.map((point) => <li key={point}>{point}</li>)}
-              </ul>
-            ) : null}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-export function Experience() {
-  const { t } = useLanguage();
-  return <Timeline items={t.experience.experience_list} kind="work" />;
-}
-
-export function Education() {
-  const { t } = useLanguage();
-  return (
-    <>
-      <Timeline items={t.experience.education_list} kind="study" />
-      <div className={styles.languages}>
-        <h3>{t.languages.title}</h3>
-        <ul>
-          {t.languages.items.map((item) => <li key={item.name}>{item.name}<span>{item.level}</span></li>)}
-        </ul>
-      </div>
-    </>
+    <div className="wrap timeline">
+      <section id="experience" className="timeline-experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">{t.sections.experience}</h2>
+        {t.experience.map((item) => (
+          <article className="experience-item row-hover" key={item.company}>
+            <p className="experience-date">{item.period} · {item.location}</p>
+            <h3>{item.title} · {item.company}</h3>
+            <p className="experience-description">{item.description}</p>
+          </article>
+        ))}
+      </section>
+      <section id="education" className="timeline-education" aria-labelledby="education-heading">
+        <h2 id="education-heading">{t.sections.education}</h2>
+        {t.education.map((item) => (
+          <p className="education-item" key={item.title}><strong>{item.title}</strong><br /><span>{item.detail}</span></p>
+        ))}
+        <p className="education-item"><strong>{t.languages.title}</strong><br /><span>{t.languages.detail}</span></p>
+      </section>
+    </div>
   );
 }

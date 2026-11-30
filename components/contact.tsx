@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { ArrowUpRight } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
 import { CONTACT_LIMITS, type ContactField } from "@/lib/contact";
-import { CV_HREF, GITHUB_URL, LINKEDIN_URL, SITE_EMAIL } from "@/lib/site";
+import { SITE_EMAIL } from "@/lib/site";
+import { ContactTopics } from "@/components/contact-topics";
 import styles from "./contact.module.css";
 
 type ContactFormErrors = Partial<Record<ContactField, true>>;
@@ -21,7 +21,7 @@ type SubmitCode =
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DRAFT_KEY = "portfolio-contact-draft";
 
-export function Contact() {
+export function Contact({ templates }: { templates: readonly string[] }) {
   const { language, t } = useLanguage();
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
@@ -114,6 +114,12 @@ export function Contact() {
         delete next[field];
         return next;
       });
+    }
+  };
+
+  const applyTemplate = (body: string) => {
+    if (!formData.message.trim() || templates.includes(formData.message)) {
+      updateField("message", body);
     }
   };
 
@@ -235,20 +241,8 @@ export function Contact() {
 
   return (
     <div className={styles.contact}>
-      <h3 className={styles.title}>{t.contact.subtitle}</h3>
-      <p className={styles.lead}>{t.hero.availability}. {t.contact.desc}</p>
-
-      <a href={`mailto:${SITE_EMAIL}`} className={styles.email}>
-        <Mail aria-hidden="true" />
-        <span>{SITE_EMAIL}</span>
-        <ArrowUpRight aria-hidden="true" />
-      </a>
-
-      <ul className={styles.profiles} aria-label={language === "es" ? "Perfiles y CV" : "Profiles and CV"}>
-        <li><a href={CV_HREF[language]} download data-track="cv-download" className="pill pill-secondary"><FileText aria-hidden="true" />{t.hero.cv}</a></li>
-        <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="pill pill-secondary"><FaLinkedin aria-hidden="true" />LinkedIn</a></li>
-        <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="pill pill-secondary"><FaGithub aria-hidden="true" />GitHub</a></li>
-      </ul>
+      <ContactTopics onSelect={applyTemplate} />
+      <h3 className={styles.title}>{t.contact.form_title}</h3>
 
       <form
         ref={formRef}
@@ -382,7 +376,7 @@ export function Contact() {
                 )}
                 <p>
                   {t.contact.form_fallback}{" "}
-                  <a href="mailto:alexviclop@gmail.com">alexviclop@gmail.com</a>
+                  <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
                 </p>
               </div>
             </div>
@@ -393,7 +387,7 @@ export function Contact() {
         <style>{"[data-contact-form] { display: none; }"}</style>
         <p className={styles.noscript}>
           {t.contact.form_fallback}{" "}
-          <a href="mailto:alexviclop@gmail.com">alexviclop@gmail.com</a>
+          <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
         </p>
       </noscript>
     </div>

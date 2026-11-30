@@ -1,16 +1,6 @@
-/* Closing section: a short invitation, direct paths, then a three-field form. */
-.contact { display: grid; justify-items: start; gap: 1rem; }
-.title { font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
-.lead { max-width: 52ch; color: var(--foreground-soft); font-size: 1.0625rem; line-height: 1.65; text-wrap: pretty; }
-.email { display: inline-flex; align-items: center; gap: .75rem; min-height: var(--target-size); max-width: 100%; padding-block: .25rem; border-bottom: 1px solid var(--primary); font-size: clamp(1.125rem, 4.6vw, 1.5rem); font-weight: 500; letter-spacing: -.025em; transition: color var(--motion-fast) var(--ease-out); }
-.email span { min-width: 0; overflow-wrap: anywhere; }
-.email svg { width: 1.1em; height: 1.1em; flex-shrink: 0; color: var(--primary); }
-.email svg:last-child { width: .85em; height: .85em; transition: transform var(--motion-normal) var(--ease-out); }
-.email:hover { color: var(--primary); }
-.email:hover svg:last-child { transform: translate(2px, -2px); }
-.profiles { display: flex; flex-wrap: wrap; gap: .75rem; }
-
-.form { position: relative; display: grid; gap: .25rem; width: 100%; margin-top: 1.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+.contact { display: grid; gap: 32px; }
+.title { font-size: 24px; font-weight: 800; line-height: 1.2; margin-top: 12px; }
+.form { position: relative; max-width: 760px; display: grid; gap: .25rem; width: 100%;  }
 .field { display: grid; gap: .375rem; }
 .field label { color: var(--foreground-soft); font-size: .875rem; font-weight: 500; }
 .input { width: 100%; min-width: 0; min-height: 3rem; padding: .625rem .875rem; border: 1px solid var(--input); border-radius: .5rem; background: var(--surface); color: var(--foreground); font-size: 1rem; }
@@ -28,5 +18,3 @@
 .failureActions p { color: var(--muted-foreground); font-size: .8125rem; }
 .failureActions a, .noscript a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .noscript { color: var(--muted-foreground); }
-
-@media (prefers-reduced-motion: reduce) { .email, .email svg:last-child { transition: none; } }

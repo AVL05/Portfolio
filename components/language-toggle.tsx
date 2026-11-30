@@ -2,17 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
 import { getAlternatePath, type Locale } from "@/lib/i18n-paths";
 
-/**
- * Language switcher as a real navigation to the equivalent URL.
- * The hash (home section anchor) is preserved when present.
- */
 export function LanguageToggle() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const pathname = usePathname();
+  const descriptionId = useId();
   const [hash, setHash] = useState("");
 
   useEffect(() => {
@@ -26,35 +23,10 @@ export function LanguageToggle() {
   const href = `${getAlternatePath(pathname, target) ?? (target === "en" ? "/en" : "/")}${hash}`;
 
   return (
-    <Link
-      href={href}
-      hrefLang={target}
-      aria-describedby="language-toggle-description"
-      className="group relative inline-grid h-11 grid-cols-[2.25rem_2.25rem] items-center overflow-hidden whitespace-nowrap rounded-sm border border-border bg-transparent p-1 font-mono text-[11px] font-normal uppercase leading-none tracking-[0.08em] transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
-    >
-      <span
-        aria-hidden="true"
-        className={`absolute left-1 top-1 size-9 rounded-[2px] bg-primary/16 transition-transform duration-[var(--motion-normal)] ease-[var(--ease-out)] motion-reduce:transition-none ${
-          language === "en" ? "translate-x-9" : "translate-x-0"
-        }`}
-      />
-      <span
-        className={`relative z-10 inline-flex size-9 items-center justify-center transition-colors ${
-          language === "es" ? "text-primary" : "text-foreground/70"
-        }`}
-      >
-        ES
-      </span>
-      <span
-        className={`relative z-10 inline-flex size-9 items-center justify-center transition-colors ${
-          language === "en" ? "text-primary" : "text-foreground/70"
-        }`}
-      >
-        EN
-      </span>
-      <span id="language-toggle-description" className="sr-only">
-        {language === "es" ? "Cambiar a inglés" : "Switch to Spanish"}
-      </span>
+    <Link href={href} hrefLang={target} className="language-switch" aria-describedby={descriptionId}>
+      <span data-current={language === "es"}>ES</span>
+      <span data-current={language === "en"}>EN</span>
+      <span id={descriptionId} className="sr-only">{t.navigation.language}</span>
     </Link>
   );
 }

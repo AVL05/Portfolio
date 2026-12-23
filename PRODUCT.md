@@ -28,7 +28,7 @@ Precisa, directa y verificable. Transmite cuidado por el detalle y confianza té
 - Una sola etiqueta: Desarrollador Web Full-Stack Junior (Junior Full-Stack Web Developer), en toda la web y en los metadatos.
 - La IA aplicada es una capacidad destacada del perfil full-stack. Se presenta mediante funciones concretas de los proyectos y prácticas de desarrollo verificables.
 - Mostrar decisiones técnicas y pruebas concretas antes de las listas de tecnologías.
-- Cuatro proyectos con caso de estudio, en este orden: LumaFlow Studio, RaceFinder, ECHO: The Awakening y raw.vives. «Más proyectos» muestra Sinergia, Distrito Gourmet, Premium Frontend Director, Claude Dev Agents y la API de gestión hotelera.
+- Cuatro proyectos con caso de estudio, en este orden: LumaFlow Studio, RaceFinder, ECHO: The Awakening y raw.vives. «Más proyectos» muestra Rokefort MCP (experimental, código privado, con atribución a CS2 MCP), Sinergia, Distrito Gourmet, Premium Frontend Director, Claude Dev Agents y la API de gestión hotelera.
 - Cada proyecto lleva su estado real: beta pública, uso local, experimental, académico. Cada caso cuenta el problema, la parte de Alex, las capas, las decisiones, lo que costó, lo comprobado y lo que falta.
 - Una cifra solo aparece si se puede comprobar en el repositorio del proyecto.
 - No anunciar TypeScript como habilidad ni como chip de proyecto. No afirmar certificaciones. Inglés B1; español y valenciano nativos.

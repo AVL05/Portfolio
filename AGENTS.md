@@ -4,7 +4,7 @@
 
 - This portfolio presents Alex Vicente López as a **Desarrollador Web Full-Stack Junior** / **Junior Full-Stack Web Developer**. Use that positioning throughout the UI, metadata, structured data and manifest.
 - [PRODUCT.md](PRODUCT.md) governs public copy and claims. [DESIGN.md](DESIGN.md) governs layout, themes, interaction and motion. Explicit user requests and existing functional contracts take precedence.
-- Keep the four case studies in this order: LumaFlow Studio, RaceFinder, ECHO: The Awakening and raw.vives. Keep “More projects” visible in this order: Sinergia, Distrito Gourmet, Premium Frontend Director, Claude Dev Agents and the hotel API.
+- Keep the four case studies in this order: LumaFlow Studio, RaceFinder, ECHO: The Awakening and raw.vives. Keep “More projects” visible in this order: Rokefort MCP, Sinergia, Distrito Gourmet, Premium Frontend Director, Claude Dev Agents and the hotel API. Rokefort MCP is experimental and its code is private: keep the credit to CS2 MCP and add no image or code link.
 - Use factual, localized copy. Do not invent credentials, outcomes or metrics, advertise TypeScript as a skill or project chip, or present photography as a separate profession. Show a live demo only if published and responding.
 - Keep a clear path to the projects, CV and contact. Follow the Corte identity in `DESIGN.md`, where each colour stands for a layer. Maintain the section order and the localized 30-second overview.
 

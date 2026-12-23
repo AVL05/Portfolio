@@ -81,6 +81,7 @@
   "projects": {
     "live": "Live",
     "code": "Code",
+    "origin": "Original project",
     "openDemo": "Open demo",
     "openSite": "Visit site",
     "openCode": "View code",
@@ -88,6 +89,12 @@
     "intro": "Four projects, opened layer by layer. Each has a full case: what I decided, what failed and what is still missing.",
     "otherLabel": "More projects",
     "other": [
+      {
+        "slug": "rokefort-mcp",
+        "title": "Rokefort MCP",
+        "status": "Experimental, private code",
+        "description": "Local MCP server that lets Codex and Claude Code check the state of a city in Cities: Skylines II. It only reads from the game. It adapts parts of CS2 MCP by nachocheesedog, under the MIT licence."
+      },
       {
         "slug": "sinergia",
         "title": "Sinergia",

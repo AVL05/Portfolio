@@ -41,7 +41,7 @@ export function Projects({ language, t }: { language: Locale; t: Translation }) 
       <div className="wrap other" id="other">
         <h3 id="other-heading">{t.projects.otherLabel}</h3>
         <ul aria-labelledby="other-heading">
-          {OTHER_PROJECTS.map(({ slug, tech, code, live }) => {
+          {OTHER_PROJECTS.map(({ slug, tech, code, live, origin }) => {
             const copy = t.projects.other.find((item) => item.slug === slug)!;
             const demo = projectLiveUrl(live, language);
             return (
@@ -51,6 +51,7 @@ export function Projects({ language, t }: { language: Locale; t: Translation }) 
                 <div className="other-links">
                   {demo && <a href={demo} aria-label={`${t.projects.live}: ${copy.title}`}>{t.projects.live}<ArrowUpRight aria-hidden="true" /></a>}
                   {code && <a href={code} aria-label={`${t.projects.code}: ${copy.title}`}>{t.projects.code}<ArrowUpRight aria-hidden="true" /></a>}
+                  {origin && <a href={origin.href} aria-label={`${t.projects.origin}: ${origin.name}`}>{origin.name}<ArrowUpRight aria-hidden="true" /></a>}
                 </div>
               </li>
             );

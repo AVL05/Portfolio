@@ -81,6 +81,7 @@
   "projects": {
     "live": "Demo",
     "code": "Código",
+    "origin": "Proyecto original",
     "openDemo": "Abrir demo",
     "openSite": "Visitar la web",
     "openCode": "Ver código",
@@ -88,6 +89,12 @@
     "intro": "Cuatro proyectos abiertos por capas. Cada uno tiene su caso completo, con lo que decidí, lo que falló y lo que falta.",
     "otherLabel": "Más proyectos",
     "other": [
+      {
+        "slug": "rokefort-mcp",
+        "title": "Rokefort MCP",
+        "status": "Experimental, código privado",
+        "description": "Servidor MCP local que permite a Codex y Claude Code consultar el estado de una ciudad de Cities: Skylines II. En la partida solo lee. Adapta partes de CS2 MCP, de nachocheesedog, con licencia MIT."
+      },
       {
         "slug": "sinergia",
         "title": "Sinergia",

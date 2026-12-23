@@ -42,8 +42,9 @@ test("visitors go from the cover to a case, switch language and download the CV"
   const projects = page.locator("#projects");
   await expect(projects.locator(".spread h3")).toHaveText(CASES);
   await expect(projects.locator("#other li strong")).toHaveText([
-    "Sinergia", "Distrito Gourmet", "Premium Frontend Director", "Claude Dev Agents", "API de gestión hotelera",
+    "Rokefort MCP", "Sinergia", "Distrito Gourmet", "Premium Frontend Director", "Claude Dev Agents", "API de gestión hotelera",
   ]);
+  await expect(projects.getByRole("link", { name: "Proyecto original: CS2 MCP" })).toHaveAttribute("href", "https://github.com/nachocheesedog/cs2-mcp");
   await expect(projects.getByRole("link", { name: "Demo: Sinergia" })).toHaveAttribute("href", "https://sinergia.aleviclop.dev/");
   await expect(projects.getByRole("link", { name: "Código: Distrito Gourmet" })).toHaveAttribute("href", "https://github.com/AVL05/distrito-gourmet");
 

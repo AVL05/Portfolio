@@ -14,6 +14,8 @@ interface Project {
   tech: readonly string[];
   code?: string;
   live?: LiveLink;
+  /** Project whose code this one adapts, credited next to it. */
+  origin?: { name: string; href: string };
 }
 
 export interface FeaturedProject extends Project {
@@ -65,6 +67,8 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
 ];
 
 export const OTHER_PROJECTS: readonly Project[] = [
+  // The repository is private, so it has no code link.
+  { slug: "rokefort-mcp", tech: ["C#", ".NET", "MCP"], origin: { name: "CS2 MCP", href: "https://github.com/nachocheesedog/cs2-mcp" } },
   { slug: "sinergia", tech: ["React", "Laravel", "PostgreSQL"], live: "https://sinergia.aleviclop.dev/" },
   { slug: "distrito-gourmet", tech: ["React", "Laravel", "MySQL", "Docker"], code: "https://github.com/AVL05/distrito-gourmet" },
   { slug: "premium-frontend-director", tech: ["Agent Skills"], code: "https://github.com/AVL05/premium-frontend-director", live: "https://the-art-of-direction.netlify.app/" },

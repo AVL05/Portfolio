@@ -20,24 +20,27 @@ function loadLib(relativePath) {
 
 const contact = loadLib("lib/contact.ts");
 
-function loadContactRoute(fetchMock) {
+function loadContactRoute(fetchMock, env = { RESEND_API_KEY: "mock-only", CONTACT_TO_EMAIL: "owner@example.invalid" }) {
   const module = { exports: {} };
+  const logs = [];
   const sandbox = {
-    module, exports: module.exports, AbortController, TextDecoder, URL,
-    process: { env: { WEB3FORMS_ACCESS_KEY: "mock-only" } },
+    module, exports: module.exports, AbortController, TextDecoder, URL, crypto,
+    process: { env },
+    console: { error: (...args) => logs.push(args.join(" ")) },
     fetch: fetchMock,
     setTimeout: () => 1,
     clearTimeout: () => {},
     require: (id) => {
       if (id === "next/server") return { NextResponse: { json: (body, options = {}) => ({ body, status: options.status ?? 200, headers: options.headers }) } };
       if (id === "@/lib/contact") return contact;
+      if (id === "@/lib/site") return { SITE_EMAIL: "site@example.invalid" };
       throw new Error(`Unexpected import: ${id}`);
     },
   };
   runInNewContext(transpileModule(read("app/api/contact/route.ts"), {
     compilerOptions: { module: ModuleKind.CommonJS },
   }).outputText, sandbox);
-  return { route: module.exports };
+  return { route: module.exports, logs };
 }
 
 const validPayload = { name: "QA local", email: "qa@example.invalid", message: "Mocked contact audit, no real email is sent.", language: "en" };
@@ -73,7 +76,7 @@ test("contact accepts same-origin JSON with a charset and keeps delivery private
   let deliveries = 0;
   const { route } = loadContactRoute(async () => {
     deliveries++;
-    return { ok: true, json: async () => ({ success: true }) };
+    return { ok: true, status: 200 };
   });
   const response = await route.POST(contactRequest(validPayload, {
     origin: "https://www.aleviclop.dev",
@@ -86,7 +89,7 @@ test("contact accepts same-origin JSON with a charset and keeps delivery private
 });
 
 test("contact bounds streamed multibyte input and accepts a full Unicode message", async () => {
-  const { route } = loadContactRoute(async () => ({ ok: true, json: async () => ({ success: true }) }));
+  const { route } = loadContactRoute(async () => ({ ok: true, status: 200 }));
   contact.clearContactRateLimits();
   assert.equal((await route.POST(contactRequest({ ...validPayload, message: "界".repeat(4000) }))).status, 200);
   contact.clearContactRateLimits();
@@ -105,6 +108,66 @@ test("contact bounds streamed multibyte input and accepts a full Unicode message
   });
   assert.equal((await route.POST(request)).status, 413);
   assert.equal(cancelled, true);
+});
+
+test("contact sends plain text through Resend and lets the owner reply to the visitor", async () => {
+  contact.clearContactRateLimits();
+  const calls = [];
+  const fetchMock = async (url, options) => { calls.push({ url, ...options }); return { ok: true, status: 200 }; };
+  const payload = { ...validPayload, name: "<b>QA</b>" };
+  assert.equal((await loadContactRoute(fetchMock).route.POST(contactRequest(payload))).status, 200);
+  assert.equal(calls[0].url, "https://api.resend.com/emails");
+  assert.equal(calls[0].headers.Authorization, "Bearer mock-only");
+  const mail = JSON.parse(calls[0].body);
+  assert.match(mail.from, /@aleviclop\.dev>$/);
+  assert.deepEqual(mail.to, ["owner@example.invalid"]);
+  assert.equal(mail.reply_to, validPayload.email);
+  assert.equal(mail.html, undefined);
+  assert.equal(mail.text, `Name: <b>QA</b>\nEmail: ${validPayload.email}\n\n${validPayload.message}`);
+
+  await loadContactRoute(fetchMock, { RESEND_API_KEY: "mock-only" }).route.POST(contactRequest());
+  assert.deepEqual(JSON.parse(calls[1].body).to, ["site@example.invalid"]);
+});
+
+test("contact reports a missing key without calling the provider", async () => {
+  contact.clearContactRateLimits();
+  const { route } = loadContactRoute(() => assert.fail("Unexpected delivery"), {});
+  const response = await route.POST(contactRequest());
+  assert.equal(response.status, 503);
+  assert.equal(response.body.code, "not_configured");
+});
+
+test("contact does not retry a rejected delivery and keeps private data out of logs and responses", async () => {
+  for (const status of [401, 403, 422, 429]) {
+    contact.clearContactRateLimits();
+    let calls = 0;
+    const { route, logs } = loadContactRoute(async () => { calls++; return { ok: false, status }; });
+    const response = await route.POST(contactRequest());
+    assert.equal(response.status, 502);
+    assert.equal(JSON.stringify(response.body), '{"ok":false,"code":"provider_error"}');
+    assert.equal(calls, 1);
+    assert.deepEqual(logs, [`Contact delivery rejected by Resend: ${status}`]);
+  }
+});
+
+test("contact retries an outage once with the same idempotency key", async () => {
+  for (const outage of [async () => ({ ok: false, status: 500 }), async () => { throw new Error("offline"); }]) {
+    contact.clearContactRateLimits();
+    const keys = [];
+    const recovers = loadContactRoute(async (_, { headers }) => {
+      keys.push(headers["Idempotency-Key"]);
+      return keys.length === 1 ? outage() : { ok: true, status: 200 };
+    });
+    assert.equal((await recovers.route.POST(contactRequest())).status, 200);
+    assert.equal(keys.length, 2);
+    assert.ok(keys[0]);
+    assert.equal(keys[0], keys[1]);
+
+    let calls = 0;
+    const fails = loadContactRoute(async () => { calls++; return outage(); });
+    assert.equal((await fails.route.POST(contactRequest())).status, 502);
+    assert.equal(calls, 2);
+  }
 });
 
 test("contact rate limits malformed input before parsing", async () => {

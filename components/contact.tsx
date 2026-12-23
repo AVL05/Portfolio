@@ -142,7 +142,7 @@ export function Contact({ templates }: { templates: readonly string[] }) {
     if (code === "not_configured") {
       return t.contact.form_error_config;
     }
-    if (code === "network_error" || code === "provider_error") {
+    if (code === "network_error") {
       return t.contact.form_error_network;
     }
     return t.contact.form_error;

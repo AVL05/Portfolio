@@ -27,7 +27,7 @@ test("contact validates inline, keeps the draft on failure and confirms success 
   await form.locator('[name="message"]').fill("Mensaje de prueba automatizada con longitud suficiente.");
   await page.route("**/api/contact", route => route.fulfill(providerFailure));
   await submit.click();
-  await expect(form.getByRole("alert")).toBeVisible();
+  await expect(form.getByRole("alert")).toContainText(es.contact.form_error);
   await expect(form.locator('[name="message"]')).toHaveValue("Mensaje de prueba automatizada con longitud suficiente.");
 
   await page.unroute("**/api/contact");

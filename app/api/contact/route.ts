@@ -3,10 +3,13 @@ import {
   checkContactRateLimit,
   validateContactPayload,
 } from "@/lib/contact";
+import { SITE_EMAIL } from "@/lib/site";
 
 export const runtime = "nodejs";
 
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+// El dominio debe estar verificado en Resend.
+const CONTACT_FROM = "Portfolio <contacto@aleviclop.dev>";
 const UPSTREAM_TIMEOUT_MS = 12_000;
 const MAX_BODY_BYTES = 32_768;
 
@@ -16,41 +19,47 @@ function clientKey(request: Request): string {
   return `contact:${ip}`;
 }
 
-async function sendViaWeb3Forms(params: {
-  accessKey: string;
+async function sendViaResend(params: {
+  apiKey: string;
+  to: string;
   name: string;
   email: string;
   message: string;
   language: string;
 }): Promise<boolean> {
+  const spanish = params.language === "es";
+  const body = JSON.stringify({
+    from: CONTACT_FROM,
+    to: [params.to],
+    reply_to: params.email,
+    subject: spanish ? "Nuevo contacto - Portfolio Dev" : "New contact - Developer portfolio",
+    // Solo texto plano: el contenido del visitante nunca se interpreta como HTML.
+    text: `${spanish ? "Nombre" : "Name"}: ${params.name}\nEmail: ${params.email}\n\n${params.message}`,
+  });
+  // La misma clave en ambos intentos evita entregar el mensaje dos veces.
+  const idempotencyKey = crypto.randomUUID();
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const response = await fetch(RESEND_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: params.accessKey,
-          subject:
-            params.language === "es"
-              ? "Nuevo contacto - Portfolio Dev"
-              : "New contact - Developer portfolio",
-          name: params.name,
-          email: params.email,
-          message: params.message,
-          botcheck: "",
-        }),
+        headers: {
+          Authorization: `Bearer ${params.apiKey}`,
+          "Content-Type": "application/json",
+          "Idempotency-Key": idempotencyKey,
+        },
+        body,
         signal: controller.signal,
       });
-      const data = (await response.json().catch(() => null)) as {
-        success?: boolean;
-      } | null;
-      if (response.ok && data?.success) return true;
+      if (response.ok) return true;
+      // Solo el estado: ni la clave ni los datos del visitante llegan a los registros.
+      console.error(`Contact delivery rejected by Resend: ${response.status}`);
       // Un 4xx del proveedor es definitivo: no tiene sentido reintentar.
       if (response.status >= 400 && response.status < 500) return false;
     } catch {
       // Error de red o timeout: se reintenta una vez más abajo.
+      console.error("Contact delivery could not reach Resend");
     } finally {
       clearTimeout(timer);
     }
@@ -133,17 +142,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const accessKey =
-    process.env.WEB3FORMS_ACCESS_KEY || process.env.CONTACT_WEB3FORMS_KEY;
-  if (!accessKey) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
     return NextResponse.json(
       { ok: false, code: "not_configured" },
       { status: 503 },
     );
   }
 
-  const delivered = await sendViaWeb3Forms({
-    accessKey,
+  const delivered = await sendViaResend({
+    apiKey,
+    to: process.env.CONTACT_TO_EMAIL || SITE_EMAIL,
     name: validation.name ?? "",
     email: validation.email ?? "",
     message: validation.message ?? "",

@@ -24,7 +24,7 @@
 
 ## Contact and security
 
-- `POST /api/contact` sends through Web3Forms with server-only `WEB3FORMS_ACCESS_KEY`. Preserve validation, rate limits, honeypot, time trap, retries, drafts and email fallback. A contact topic may prefill the message when it is blank or contains an existing template.
+- `POST /api/contact` sends through the Resend HTTP API with server-only `RESEND_API_KEY`, from the verified `aleviclop.dev` domain to `CONTACT_TO_EMAIL` (default `SITE_EMAIL`). Log only the provider status, never the key or the visitor's data. Preserve validation, rate limits, honeypot, time trap, retries, drafts and email fallback. A contact topic may prefill the message when it is blank or contains an existing template.
 - Security headers, CSP and redirects live in `next.config.mjs`. Keep permissions narrow and route-specific. Keep credentials out of source control, public environment variables, bundles, fixtures and logs.
 
 ## Verification and Git

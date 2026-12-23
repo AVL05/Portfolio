@@ -21,7 +21,7 @@ pnpm dev --hostname 127.0.0.1 --port 3100
 
 Abre [la versión local](http://127.0.0.1:3100/). La versión en inglés está en `/en`. Para servir una compilación de producción, ejecuta `pnpm build` y `pnpm start`.
 
-El formulario usa `WEB3FORMS_ACCESS_KEY` desde el servidor. Configúrala en `.env.local` únicamente para probar el envío real. `NEXT_PUBLIC_SITE_URL` permite cambiar el origen canónico y en producción debe ser `https://www.aleviclop.dev`.
+El formulario envía con Resend desde el servidor. Usa `RESEND_API_KEY` y, si quieres otro destinatario, `CONTACT_TO_EMAIL`. Configúralas en `.env.local` únicamente para probar el envío real. `NEXT_PUBLIC_SITE_URL` permite cambiar el origen canónico y en producción debe ser `https://www.aleviclop.dev`.
 
 ## Mantenimiento
 

@@ -86,7 +86,7 @@ No se realiza ningún otro tratamiento ni se utilizan los datos con fines de mar
           },
           {
             title: "3.5. Destinatarios y encargados del tratamiento",
-            content: `Los datos facilitados a través del formulario son procesados por Web3Forms (web3forms.com), servicio de tercero utilizado para la gestión y entrega de los mensajes. Web3Forms actúa como encargado del tratamiento y dispone de su propia política de privacidad.
+            content: `Los datos facilitados a través del formulario son procesados por Resend (resend.com), servicio de tercero utilizado para la gestión y entrega de los mensajes. Resend actúa como encargado del tratamiento y dispone de su propia política de privacidad.
 
 El titular no cede ni vende datos personales a ningún otro tercero.`,
           },
@@ -139,13 +139,13 @@ Puede gestionar sus preferencias de cookies desde la configuración de su navega
         id: "enlaces",
         title: "5. Hipervínculos",
         content:
-          "Este sitio web puede contener enlaces a sitios web de terceros (GitHub, LinkedIn, Instagram, Web3Forms, Vercel, etc.). El titular no se hace responsable del contenido ni de la política de privacidad de dichos sitios. Se recomienda al usuario revisar las políticas de privacidad de cada sitio web externo que visite.",
+          "Este sitio web puede contener enlaces a sitios web de terceros (GitHub, LinkedIn, Instagram, Resend, Vercel, etc.). El titular no se hace responsable del contenido ni de la política de privacidad de dichos sitios. Se recomienda al usuario revisar las políticas de privacidad de cada sitio web externo que visite.",
       },
       {
         id: "modificaciones",
         title: "6. Modificaciones",
         content:
-          "El titular se reserva el derecho a modificar el presente aviso legal, la política de privacidad y la política de cookies en cualquier momento. Se recomienda al usuario revisar periódicamente esta página. La última actualización de este documento fue el 21 de junio de 2026.",
+          "El titular se reserva el derecho a modificar el presente aviso legal, la política de privacidad y la política de cookies en cualquier momento. Se recomienda al usuario revisar periódicamente esta página. La última actualización de este documento fue el 24 de diciembre de 2026.",
       },
     ],
   },
@@ -204,7 +204,7 @@ Unless stated otherwise, this website’s text, images, design, source code, and
           {
             title: "3.5. Recipients and processors",
             content:
-              "Contact form data is processed by Web3Forms (web3forms.com), a third-party service used to manage and deliver messages. Web3Forms acts as a data processor and maintains its own privacy policy. The owner does not transfer or sell personal data to other third parties.",
+              "Contact form data is processed by Resend (resend.com), a third-party service used to manage and deliver messages. Resend acts as a data processor and maintains its own privacy policy. The owner does not transfer or sell personal data to other third parties.",
           },
           {
             title: "3.6. Data retention",
@@ -244,13 +244,13 @@ Unless stated otherwise, this website’s text, images, design, source code, and
         id: "enlaces",
         title: "5. External links",
         content:
-          "This website may link to third-party services such as GitHub, LinkedIn, Instagram, Web3Forms, or Vercel. The owner is not responsible for their content or privacy policies. Review the terms of every external website you visit.",
+          "This website may link to third-party services such as GitHub, LinkedIn, Instagram, Resend, or Vercel. The owner is not responsible for their content or privacy policies. Review the terms of every external website you visit.",
       },
       {
         id: "modificaciones",
         title: "6. Changes",
         content:
-          "The owner may amend this legal notice and the privacy and cookie policies. Review this page periodically. Last updated: 21 June 2026.",
+          "The owner may amend this legal notice and the privacy and cookie policies. Review this page periodically. Last updated: 24 December 2026.",
       },
     ],
   },

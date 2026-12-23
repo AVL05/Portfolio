@@ -94,6 +94,68 @@ test("the key isolates one layer of the name, with and without the live version"
   await expect(page.locator('.corte-slab[data-stratum="interface"]')).toHaveCSS("opacity", "1");
 });
 
+/** Counts the frames of the live name and lets it run on the software renderer used in CI. */
+async function watchLiveName(page: Page) {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext as (...args: unknown[]) => unknown;
+    const counter = Object.assign(window, { liveFrames: 0 });
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: object) {
+      const context = original.call(this, type, { ...options, failIfMajorPerformanceCaveat: false });
+      if (type === "webgl2" && context && !Object.hasOwn(context, "drawArrays")) {
+        const gl = context as WebGL2RenderingContext;
+        const draw = gl.drawArrays.bind(gl);
+        gl.drawArrays = (...args) => { counter.liveFrames += 1; draw(...args); };
+      }
+      return context;
+    } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+}
+
+async function expectStillName(page: Page) {
+  await expect(page.locator(".corte-stage")).not.toHaveAttribute("data-live", /.*/);
+  await expect(page.locator(".corte-name")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".corte-canvas")).toHaveCSS("opacity", "0");
+  const frames = () => page.evaluate(() => (window as unknown as { liveFrames: number }).liveFrames);
+  const before = await frames();
+  await page.mouse.move(300, 250);
+  await page.mouse.move(900, 400, { steps: 5 });
+  await page.evaluate(() => window.scrollTo(0, 120));
+  await page.waitForTimeout(400);
+  expect(await frames()).toBe(before);
+}
+
+test("reduced motion turned on while the live name loads keeps the still version", async ({ page }) => {
+  await watchLiveName(page);
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/corte/name.webp", async (route) => { await held; await route.continue(); });
+  const requested = page.waitForRequest("**/corte/name.webp");
+  await page.goto("/");
+  await requested;
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const loaded = page.waitForResponse("**/corte/name.webp");
+  release();
+  await loaded;
+  // Leave time for the scene that was already loading to finish.
+  await page.waitForTimeout(1500);
+  await expectStillName(page);
+});
+
+test("the live name follows reduced motion changes during the visit", async ({ page }) => {
+  await watchLiveName(page);
+  await page.goto("/");
+  const stage = page.locator(".corte-stage");
+  await expect(stage).toHaveAttribute("data-live", /.*/);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expectStillName(page);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(stage).toHaveAttribute("data-live", /.*/);
+  await expect(page.locator(".corte-canvas")).toHaveCSS("opacity", "1");
+});
+
 test("the page is complete without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();

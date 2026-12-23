@@ -24,6 +24,8 @@ export function CorteStage({ children, copy, label, strata }: {
   const [hovered, setHovered] = useState<number | null>(null);
   const focused = hovered ?? pinned;
   const latest = useRef(focused);
+  // Runs share one canvas, so each waits for the previous one to finish.
+  const queue = useRef(Promise.resolve());
 
   useEffect(() => {
     latest.current = focused;
@@ -35,13 +37,12 @@ export function CorteStage({ children, copy, label, strata }: {
     const name = host?.querySelector<HTMLElement>("[data-corte-name]");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (!host || !surface || !name || still.matches || saveData) return;
+    if (!host || !surface || !name || saveData) return;
 
-    const controller = new AbortController();
-    const { signal } = controller;
-    let observer: IntersectionObserver | undefined, resizer: ResizeObserver | undefined;
+    let run: AbortController | undefined;
 
-    async function start() {
+    async function start(signal: AbortSignal) {
+      if (signal.aborted) return;
       // Let the CSS entrance finish, then swap in the same view.
       await Promise.allSettled(host!.getAnimations({ subtree: true }).map((animation) => animation.finished));
       if (signal.aborted) return;
@@ -61,21 +62,34 @@ export function CorteStage({ children, copy, label, strata }: {
         created.orbit((event.clientX - box.left) / box.width * 2 - 1, (event.clientY - box.top) / box.height * 2 - 1);
       }, { passive: true, signal });
       host!.addEventListener("pointerleave", () => created.orbit(0, 0), { signal });
-      still.addEventListener("change", () => { if (still.matches) { setLive(false); created.pause(true); } }, { signal });
-      observer = new IntersectionObserver(([entry]) => created.pause(!entry.isIntersecting));
+      const observer = new IntersectionObserver(([entry]) => created.pause(!entry.isIntersecting));
       observer.observe(host!);
-      resizer = new ResizeObserver(() => created.resize());
+      const resizer = new ResizeObserver(() => created.resize());
       resizer.observe(host!);
+      signal.addEventListener("abort", () => { observer.disconnect(); resizer.disconnect(); });
       scroll();
     }
 
-    void start();
-    return () => {
-      controller.abort();
-      observer?.disconnect();
-      resizer?.disconnect();
+    function stop() {
+      run?.abort();
       scene.current?.dispose();
       scene.current = null;
+      setLive(false);
+    }
+
+    // The preference can change at any moment, also while the scene is still loading.
+    function sync() {
+      stop();
+      if (still.matches) return;
+      const { signal } = run = new AbortController();
+      queue.current = queue.current.then(() => start(signal)).catch(() => {});
+    }
+
+    still.addEventListener("change", sync);
+    sync();
+    return () => {
+      still.removeEventListener("change", sync);
+      stop();
     };
   }, []);
 

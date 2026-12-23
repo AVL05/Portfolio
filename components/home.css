@@ -33,6 +33,11 @@
   .corte-canvas { transition: opacity .3s; }
   .corte-stage[data-live] .corte-name { transition: opacity .2s .25s; }
 }
+/* Applies in the same frame as the preference, before React removes data-live. */
+@media (prefers-reduced-motion: reduce) {
+  .corte-stage[data-live] .corte-canvas { opacity: 0; }
+  .corte-stage[data-live] .corte-name { opacity: 1; }
+}
 /* From the name read flat to the name opened by layers. */
 @keyframes corte-open { from { transform: translateY(0) matrix(1, 0, 0, 1, 0, 0); } }
 

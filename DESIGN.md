@@ -1,80 +1,56 @@
 ---
 name: Alex Vicente Portfolio
-description: Dark portfolio with wide Archivo headlines, a lime accent and an interactive photographic cover
+description: Full-stack work shown as a cross-section. The name, every project and the page itself open by layers.
 colors:
-  background: "#090b0c"
-  surface: "#101517"
-  foreground: "#f8f9f4"
-  foreground-soft: "#bcc5c2"
-  muted: "#9aa6a3"
-  primary: "#c5ff3b"
-  on-primary: "#090b0c"
-  border: "#263032"
-  control-border: "#56676a"
-  destructive: "#ff9f8f"
-  subtle-border: "#20282a"
-  panel-border: "#2b3638"
-  window-dot: "#46565a"
-  raised-surface: "#13181a"
-  code-surface: "#050607"
-  architecture-text: "#dfe6e3"
-  code-text: "#dfffa0"
+  background: "#e6ebe8"
+  foreground: "#101614"
+  interface: "#ff5a1f"
+  logic: "#b8b0f6"
+  data: "#114d3d"
+  tests: "#ede750"
 typography:
-  display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(36px, 5.5vw, 72px)"
-    fontWeight: 900
-    lineHeight: 1
-  body:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "13px"
-    fontWeight: 400
-    lineHeight: 1.5
-rounded:
-  pill: "999px"
-  tab: "14px"
-  portrait: "20px"
-spacing:
-  content-width: "1280px"
-  gutter: "clamp(20px, 4vw, 48px)"
-  header: "70px"
-  target: "44px"
+  display: "Special Gothic Expanded One"
+  body: "Special Gothic, 400 to 700"
 ---
 
 # Design System
 
-## Overview
+## Concept
 
-The approved reference is `artifacts/rediseno/referencia/maqueta.dc.html`. The home pairs the outlined surname and lime accent with a portrait and a facial mesh that visitors can reveal.
+The identity is called Corte, a cross-section. Full-stack work has layers, so the design cuts through them. Each layer has one colour and one hatch everywhere: interface (persimmon, plain), logic (lilac, ruled), data (bottle green, dotted), AI (ink, dotted) and tests (citron, diagonal).
 
-## Colors
+It appears three times, and only there:
 
-The site uses one dark theme across the home, legal pages, 404, error page, Open Graph image and manifest. Lime marks primary actions, selected states and focus. Focus rings on lime use the dark background color.
+1. **The name.** Four extruded slabs. They open on load, follow the pointer, separate with the scroll, and the key below isolates one of them.
+2. **The projects.** Each real screenshot lies on the layers that support it and opens as it enters the screen. The screenshot stands up when its case opens.
+3. **The page.** Sections go down through the layers: method on lilac, experience on green, contact on citron. Each one shows its hatched edge on top.
 
-## Typography
+## Rules
 
-Archivo and JetBrains Mono are self-hosted with `next/font`. Large uppercase headings and the wordmark use Archivo’s width axis at 115–125%. JetBrains Mono marks dates, project details and short interface labels.
+- Tokens live in `app/globals.css`. `lib/design.ts` repeats the colours that JavaScript needs. Change both together.
+- Colour always means a layer. Persimmon also marks the main action. Do not use it for text on the light ground, where its contrast is too low.
+- Display type is for names and headings. There is no monospaced type.
+- Depth is solid: side walls and hard steps. Avoid blur, glass, gradients and glows. Corners are 3 to 4 px on controls and square on slabs.
+- One axonometric view for everything, defined in `lib/corte.ts`. The CSS and WebGL versions of the name read the same numbers.
+
+## The name
+
+The server renders it in CSS, so it needs neither JavaScript nor a GPU. `components/corte/corte-scene.ts` then replaces it with a WebGL2 version of the same view that adds shadows and hatching. It has no library, draws only when something changes, stops off screen and lowers its resolution once if the device is slow. Reduced motion, data saving, a slow software renderer or a lost context keep the CSS version.
+
+If the name, typeface or line spacing changes, run `scripts/build-name-field.mjs` and copy the printed numbers into `lib/corte.ts`.
+
+## Motion
+
+- Movement separates or joins layers. Nothing fades in on scroll, and content never waits for an animation.
+- Projects open with CSS scroll-driven animations. Browsers without them show the stack open.
+- Cases use React view transitions. Reduced motion removes all of the above and smooth scrolling.
 
 ## Layout
 
-- The header is fixed. At 940 px and below, it hides inline navigation and keeps the palette, language link and 30-second overview. The scroll bar at its lower edge shows page progress.
-- The hero pairs copy and actions with a portrait displayed at up to 440 px. The technology band is followed by projects, process, experience and education, contact, and the footer.
-- At 760 px and below, the main grids stack. Narrow screens further reduce the display sizes where needed for reflow.
+- The content width is 1392 px with a fluid gutter. The header is sticky.
+- At 900 px and below, grids stack and a bottom bar holds projects, experience, contact and search. It respects the safe area.
+- Controls are at least 44 px high. Focus rings use the ink of the current ground.
 
-## Components
+## Social images
 
-- The palette and 30-second overview use native dialogs and close with Escape. Focus returns to the opening control or the element focused before invoking the palette with Ctrl+K / ⌘K. The overview’s contact link instead focuses the contact heading.
-- Featured projects use keyboard-operated tabs, a screenshot view and interactive architecture. Stacked tabs support vertical arrows. Secondary projects stay visible. On desktops the floating preview opens on mouse hover or keyboard focus, remains open while hovered and closes with Escape.
-- The technology band has a visible pause control. Reduced motion shows a static band and removes entrance animation and project tilt. Touch input skips cursor lighting, tilt and the floating preview. The full-mesh button works on touch and with the keyboard.
-- Contact offers three message topics, an email preview, copying and profile links, and the contact form. Form errors use text. The footer links to the legal page for the active language.
-
-## Do's and Don'ts
-
-- Keep one main heading, include López in its accessible name, preserve section anchors and show a keyboard skip link.
-- Give interactive controls at least 44 px and keep a visible focus ring.
-- Keep theme controls out of the header and palette. Keep the portfolio content readable independently of entrance motion.
+`scripts/build-social-images.mjs` renders `public/og/` and the icons from the running site. Run it after changing the hero, a project screenshot or its layers.

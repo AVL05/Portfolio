@@ -122,7 +122,7 @@
   },
   "process": {
     "title": "AI proposes. I answer for the result.",
-    "intro": "I code with agents every day. What matters is what happens before asking for code and after receiving it.",
+    "intro": "I code with agents. What matters is what happens before asking for code and after receiving it.",
     "steps": [
       {
         "name": "I write the rules",

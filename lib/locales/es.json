@@ -122,7 +122,7 @@
   },
   "process": {
     "title": "La IA propone. Yo respondo del resultado.",
-    "intro": "Programo con agentes a diario. Lo que cuenta es lo que pasa antes de pedir código y después de recibirlo.",
+    "intro": "Programo con agentes. Lo que cuenta es lo que pasa antes de pedir código y después de recibirlo.",
     "steps": [
       {
         "name": "Escribo las reglas",

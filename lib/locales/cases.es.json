@@ -81,7 +81,7 @@
         },
         {
           "title": "Dos respuestas a la vez",
-          "problem": "El cliente puede aceptar un contrato mientras el estudio lo cambia.",
+          "problem": "Un mismo contrato puede recibir dos respuestas casi a la vez: una lo acepta y otra lo rechaza.",
           "solution": "La respuesta bloquea el registro y se aplica una sola vez. Lo comprueban pruebas con dos procesos reales sobre SQLite."
         }
       ],

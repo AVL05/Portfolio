@@ -81,7 +81,7 @@
         },
         {
           "title": "Two answers at once",
-          "problem": "A client can accept a contract while the studio is changing it.",
+          "problem": "One contract can receive two answers almost at once: one accepts it and the other rejects it.",
           "solution": "The answer locks the record and applies only once. Tests with two real processes on SQLite check it."
         }
       ],

@@ -1,0 +1,321 @@
+{
+  "labels": {
+    "context": "El problema",
+    "role": "Mi parte",
+    "section": "Por capas",
+    "decisions": "Decisiones",
+    "challenges": "Lo que costó",
+    "problem": "Problema",
+    "solution": "Solución",
+    "evidence": "Comprobado",
+    "state": "Estado actual",
+    "gallery": "Pantallas",
+    "stack": "Tecnologías",
+    "next": "Siguiente caso",
+    "all": "Todos los proyectos",
+    "kinds": {
+      "interface": "Interfaz",
+      "logic": "Lógica",
+      "data": "Datos",
+      "ai": "IA",
+      "tests": "Pruebas"
+    }
+  },
+  "items": [
+    {
+      "slug": "lumaflow-studio",
+      "category": "CRM para estudios de foto y vídeo",
+      "status": "Beta pública",
+      "summary": "Del presupuesto a la entrega, el trabajo de un estudio en un solo recorrido.",
+      "context": [
+        "Un estudio pequeño reparte cada encargo entre el calendario, hojas de cálculo, documentos y galerías. Los mismos datos se copian varias veces y ninguna herramienta conoce el estado completo.",
+        "LumaFlow reúne clientes, presupuestos, facturas, sesiones, contratos y entregas. Es gratuito y de código abierto, con licencia MIT."
+      ],
+      "role": "Proyecto personal. Producto, diseño y desarrollo, con agentes de programación bajo mis reglas y mi revisión.",
+      "layers": [
+        {
+          "kind": "interface",
+          "name": "React 19 y Vite",
+          "text": "Aplicación instalable con Tailwind CSS. La IA queda fuera de la carga inicial."
+        },
+        {
+          "kind": "logic",
+          "name": "API Laravel",
+          "text": "Controladores delgados y reglas de dominio en servicios. Acceso con tokens de Sanctum."
+        },
+        {
+          "kind": "data",
+          "name": "PostgreSQL",
+          "text": "En producción. MySQL y SQLite cubren el desarrollo y la integración continua."
+        },
+        {
+          "kind": "ai",
+          "name": "Modelo en el navegador",
+          "text": "WebLLM sobre WebGPU redacta planes de sesión y recomienda equipo. Se descarga solo si se pide."
+        },
+        {
+          "kind": "tests",
+          "name": "Tres suites en CI",
+          "text": "PHPUnit, Vitest y Playwright, con límites de tamaño de bundle y Lighthouse."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Responder 404 en lugar de 403",
+          "text": "Un 403 confirma que el recurso existe. Quien pide datos de otro estudio recibe la misma respuesta que si no hubiera nada."
+        },
+        {
+          "title": "Ejecutar la IA en el navegador",
+          "text": "Los datos de los clientes no viajan a un proveedor externo. A cambio hace falta un equipo con WebGPU. Sin él, el resto de la aplicación funciona igual."
+        },
+        {
+          "title": "No alojar las fotos",
+          "text": "Una entrega es un enlace externo con seguimiento y aprobación. El estudio conserva los originales donde ya los tiene."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "Aislar los datos de cada estudio",
+          "problem": "Bastaba un filtro olvidado para enseñar datos de otro cliente.",
+          "solution": "Toda consulta parte de la pertenencia al estudio y los modelos validan sus referencias al guardar y al leer."
+        },
+        {
+          "title": "Dos respuestas a la vez",
+          "problem": "El cliente puede aceptar un contrato mientras el estudio lo cambia.",
+          "solution": "La respuesta bloquea el registro y se aplica una sola vez. Lo comprueban pruebas con dos procesos reales sobre SQLite."
+        }
+      ],
+      "evidence": "La integración continua ejecuta PHPUnit también sobre MySQL 8 y audita las dependencias de los dos lados.",
+      "state": "En beta pública y desplegado. Sigue siendo experimental: no debe ser la única copia de documentos importantes.",
+      "imageAlt": "Panel de la demo de LumaFlow con agenda del día, clientes y trabajo en curso",
+      "note": "Datos ficticios de demostración.",
+      "gallery": [
+        {
+          "caption": "Calendario de sesiones, tareas y entregas"
+        },
+        {
+          "caption": "Presupuestos con su estado"
+        },
+        {
+          "caption": "Asistente local de IA"
+        }
+      ]
+    },
+    {
+      "slug": "racefinder",
+      "category": "Fotos de carreras por dorsal",
+      "status": "Código abierto, uso local",
+      "summary": "Escribe tu dorsal y encuentra tus fotos de la carrera.",
+      "context": [
+        "Después de una carrera, tus fotos están mezcladas con las de todos los demás. Buscarlas a mano significa abrir la carpeta entera.",
+        "RaceFinder lee los dorsales, reúne tus fotos y te deja corregir las lecturas dudosas. El análisis se hace en tu propio equipo."
+      ],
+      "role": "Proyecto personal. Producto, diseño y desarrollo, con agentes de programación bajo mis reglas y mi revisión.",
+      "layers": [
+        {
+          "kind": "interface",
+          "name": "React y Vite",
+          "text": "Búsqueda, visor, revisión de lecturas y descarga de originales."
+        },
+        {
+          "kind": "logic",
+          "name": "API local con FastAPI",
+          "text": "Importa, consulta y exporta. La cola de análisis se retoma tras una interrupción."
+        },
+        {
+          "kind": "data",
+          "name": "SQLite en modo WAL",
+          "text": "Fotos, álbumes y lecturas. Cada original se guarda una vez, identificado por su contenido."
+        },
+        {
+          "kind": "ai",
+          "name": "Visión por computador",
+          "text": "RapidOCR lee dorsales. YuNet y SFace buscan por parecido facial, desactivados por defecto."
+        },
+        {
+          "kind": "tests",
+          "name": "pytest y Playwright",
+          "text": "Contra un servidor real y una biblioteca aislada, sin fotos privadas."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Procesar en local",
+          "text": "Son fotos de personas. No salen del equipo, y por eso tampoco hay una demo pública."
+        },
+        {
+          "title": "Exigir el consentimiento en la API",
+          "text": "La búsqueda facial empieza apagada y el servidor la rechaza sin consentimiento. Ocultar un botón no era suficiente."
+        },
+        {
+          "title": "Enseñar la duda",
+          "text": "Una lectura poco fiable va a «Por revisar». Ni se descarta en silencio ni se da por buena."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "Datos biométricos que no se borraban",
+          "problem": "Tras «Borrar todos los datos faciales», los vectores seguían en el diario WAL de SQLite.",
+          "solution": "Truncar el diario después de compactar la base. Una prueba busca los bytes del vector en disco antes y después."
+        },
+        {
+          "title": "Una comprobación que se daba la razón",
+          "problem": "Cada cara se comparaba con una media que la incluía. Entre tres caras, un intruso pasaba el filtro con 0,48.",
+          "solution": "Comparar con la media del resto. La similitud del intruso bajó a 0,04, con el umbral en 0,363."
+        }
+      ],
+      "evidence": "111 pruebas de backend y 8 de navegador superadas en GitHub Actions para la versión c19ce16.",
+      "state": "Funciona en local. No doy cifras de precisión porque faltan fotos etiquetadas de varias carreras para medirlas bien.",
+      "imageAlt": "RaceFinder con los resultados del dorsal 184",
+      "note": "Álbum de ejemplo.",
+      "gallery": []
+    },
+    {
+      "slug": "echo-the-awakening",
+      "category": "Escape room 3D en el navegador",
+      "status": "Demo publicada, experimental",
+      "summary": "Una historia en 3D donde la IA propone y las reglas del juego deciden.",
+      "context": [
+        "¿Qué papel puede tener un modelo de lenguaje pequeño en un juego que no puede depender de él?",
+        "ECHO es una aventura en primera persona con tres zonas, seis mecanismos y dos finales. Se completa entera sin descargar ningún modelo."
+      ],
+      "role": "Proyecto personal. Concepto, diseño y desarrollo, con agentes de programación bajo mis reglas y mi revisión.",
+      "layers": [
+        {
+          "kind": "interface",
+          "name": "React y Three.js",
+          "text": "WebGL 2 por defecto y WebGPU opcional. Materiales y sonido generados por código."
+        },
+        {
+          "kind": "ai",
+          "name": "Modelo local opcional",
+          "text": "Qwen2.5 de 0,5B con WebLLM en un Web Worker. Descarga unos 300 MB, solo con permiso."
+        },
+        {
+          "kind": "logic",
+          "name": "Validador de acciones",
+          "text": "Cada propuesta es un JSON con una acción como máximo. Se valida, la persona confirma y se vuelve a validar."
+        },
+        {
+          "kind": "data",
+          "name": "Partida guardada",
+          "text": "Zustand y localStorage, con copia de la revisión anterior por si se corrompe."
+        },
+        {
+          "kind": "tests",
+          "name": "Reglas y campañas",
+          "text": "Vitest cubre puzles, acciones inválidas y guardado. Playwright recorre la partida en un navegador real."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "El modelo no tiene autoridad",
+          "text": "Su texto nunca cambia la partida. Solo puede proponer una acción de una lista cerrada, y el estado del juego decide si es posible."
+        },
+        {
+          "title": "Jugable sin IA",
+          "text": "Cada puzle tiene controles físicos y órdenes deterministas. El modelo es otra manera de hablar con ECHO."
+        },
+        {
+          "title": "Sin servidor",
+          "text": "Todo se publica como archivos estáticos. La inferencia ocurre en el equipo y no hay coste por uso."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "El modelo y el 3D compiten por la gráfica",
+          "problem": "Generar texto y dibujar la escena a la vez saturaba el mismo recurso.",
+          "solution": "La escena baja a 10 FPS mientras el modelo carga o responde. Al cerrar el terminal se libera el Worker."
+        },
+        {
+          "title": "Equipos muy distintos",
+          "problem": "Un perfil fijo se queda corto en unos y sobra en otros.",
+          "solution": "La resolución se ajusta a los tiempos de fotograma medidos. Si la presión sigue, se actualizan menos las sombras."
+        }
+      ],
+      "evidence": "Campañas completas en Chrome: con reglas deterministas sobre WebGL 2 y con inferencia real sobre WebGPU.",
+      "state": "Demo pública solo para ordenador. Falta observar a jugadores nuevos para ajustar la dificultad.",
+      "imageAlt": "Pantalla inicial de ECHO con el reactor de contención",
+      "note": "Capturas del juego sin retocar.",
+      "gallery": [
+        {
+          "caption": "Laboratorio"
+        },
+        {
+          "caption": "Núcleo de ECHO"
+        }
+      ]
+    },
+    {
+      "slug": "raw-vives",
+      "category": "Archivo fotográfico bilingüe",
+      "status": "Publicado",
+      "summary": "Mi fotografía, contada como una sala de proyección.",
+      "context": [
+        "Quería un lugar propio para mis fotos, con más relato que una cuadrícula de miniaturas.",
+        "raw.vives es un archivo en español e inglés con series, búsqueda, filtros y una página para cada fotografía. Es una afición, no un servicio comercial."
+      ],
+      "role": "Proyecto personal. Concepto, fotografía, diseño y desarrollo, con agentes de programación bajo mis reglas y mi revisión.",
+      "layers": [
+        {
+          "kind": "interface",
+          "name": "Next.js y GSAP",
+          "text": "Composición editorial, transiciones y WebGL como mejora sobre imágenes HTML."
+        },
+        {
+          "kind": "logic",
+          "name": "Archivo navegable",
+          "text": "Búsqueda, filtros y orden viven en la URL, así que cualquier vista se puede compartir."
+        },
+        {
+          "kind": "data",
+          "name": "Exportación estática",
+          "text": "Sharp genera las variantes de cada foto. Cloudflare Pages sirve el resultado."
+        },
+        {
+          "kind": "tests",
+          "name": "Pruebas por recorrido",
+          "text": "Unitarias y de navegador para la portada, el archivo, las series y la seguridad."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Un sitio estático",
+          "text": "No hay servidor de aplicación que mantener. Una función mínima resuelve el idioma de la página raíz."
+        },
+        {
+          "title": "La foto siempre debajo",
+          "text": "El efecto gráfico se dibuja sobre una imagen normal. Si falla el contexto, la fotografía sigue ahí."
+        },
+        {
+          "title": "Los originales no se publican",
+          "text": "Un paso del build retira las fuentes y las variantes que ninguna página usa."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "El nombre detrás de la montaña",
+          "problem": "La cordillera debía tapar las letras sin recortar la foto a mano.",
+          "solution": "Una copia filtrada de la misma imagen conserva solo las siluetas oscuras y se dibuja delante. El navegador la descarga una vez."
+        },
+        {
+          "title": "Volver al mismo punto",
+          "problem": "Al salir de una fotografía había que recuperar los filtros y el lugar del archivo.",
+          "solution": "El estado se conserva en la navegación y tiene sus propias pruebas de navegador."
+        }
+      ],
+      "evidence": "Integración continua en verde sobre la rama principal el 23 de diciembre de 2026.",
+      "state": "Publicado y en evolución. El archivo reúne 46 fotografías en diciembre de 2026.",
+      "imageAlt": "Portada de raw.vives con el nombre tras una cordillera al atardecer",
+      "note": "Capturas de la web publicada.",
+      "gallery": [
+        {
+          "caption": "Archivo con búsqueda y filtros"
+        },
+        {
+          "caption": "Página de una fotografía"
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@ export function BriefTrigger({ children, className, label }: { children: ReactNo
   );
 }
 
-export function BriefDialog() {
+export function BriefDialog({ base }: { base: string }) {
   const { language, t } = useLanguage();
   const brief = t.brief;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -45,14 +45,14 @@ export function BriefDialog() {
       <div className="brief-content">
         <div className="brief-header">
           <strong>{brief.label}</strong>
-          <form method="dialog"><button className="pill brief-inverted">{brief.close}</button></form>
+          <form method="dialog"><button className="button">{brief.close}</button></form>
         </div>
         <p className="brief-headline">{brief.headline}</p>
         <p>{brief.location}</p>
         {brief.items.map(({ title, text }) => <p className="brief-item" key={title}><strong>{title}</strong> {text}</p>)}
         <div className="action-row">
-          <a className="pill brief-inverted" href="#contact" onClick={goToContact}>{brief.contact}<ArrowRight aria-hidden="true" /></a>
-          <a className="pill brief-cv" href={CV_HREF[language]} download data-track="cv-download">{t.hero.cv}</a>
+          <a className="button button-solid" href={`${base}#contact`} onClick={goToContact}>{brief.contact}<ArrowRight aria-hidden="true" /></a>
+          <a className="button" href={CV_HREF[language]} download data-track="cv-download">{t.hero.cv}</a>
         </div>
       </div>
     </dialog>

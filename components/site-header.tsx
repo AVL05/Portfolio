@@ -1,26 +1,25 @@
 import { BriefTrigger } from "@/components/brief-dialog";
 import { CommandPalette } from "@/components/command-palette";
 import { LanguageToggle } from "@/components/language-toggle";
-import { ScrollProgress } from "@/components/scroll-progress";
+import { SectionLink } from "@/components/section-link";
 import type { Translation } from "@/lib/translations";
 
 const navigation = ["projects", "process", "experience", "contact"] as const;
 
-export function SiteHeader({ t }: { t: Translation }) {
+export function SiteHeader({ t, base }: { t: Translation; base: string }) {
   return (
-    <header className="portfolio-header">
+    <header className="site-header">
       <div className="wrap header-layout">
-        <a className="wordmark" href="#hero">Alex<span>.</span>Vicente</a>
+        <SectionLink className="wordmark" base={base} id="hero">Alex Vicente</SectionLink>
         <nav className="header-nav" aria-label={t.navigation.sections}>
-          {navigation.map((id) => <a href={`#${id}`} key={id}>{t.sections[id]}</a>)}
+          {navigation.map((id) => <SectionLink base={base} id={id} key={id}>{t.sections[id]}</SectionLink>)}
         </nav>
         <div className="header-actions">
-          <BriefTrigger className="header-pill header-brief" label={`30 s · ${t.brief.title}`}>30 s</BriefTrigger>
-          <CommandPalette triggerClassName="header-pill palette-trigger" />
+          <BriefTrigger className="text-button header-brief" label={t.brief.title}>{t.brief.short}</BriefTrigger>
+          <CommandPalette triggerClassName="text-button palette-trigger" />
           <LanguageToggle />
         </div>
       </div>
-      <ScrollProgress />
     </header>
   );
 }

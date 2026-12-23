@@ -26,9 +26,7 @@ export function RootShell({
       <a href="#main-content" className="skip-link">
         {skipLabel}
       </a>
-      <div className="portfolio-shell min-h-screen">
-        {children}
-      </div>
+      {children}
       {isVercel ? <Analytics /> : null}
       {isVercel ? <SpeedInsights /> : null}
     </LanguageProvider>

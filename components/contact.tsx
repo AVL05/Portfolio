@@ -241,7 +241,8 @@ export function Contact({ templates }: { templates: readonly string[] }) {
 
   return (
     <div className={styles.contact}>
-      <ContactTopics onSelect={applyTemplate} />
+      <div className={styles.aside}><ContactTopics onSelect={applyTemplate} /></div>
+      <div>
       <h3 className={styles.title}>{t.contact.form_title}</h3>
 
       <form
@@ -344,7 +345,7 @@ export function Contact({ templates }: { templates: readonly string[] }) {
 
         <button
           type="submit"
-          className={`pill pill-primary ${styles.submit}`}
+          className={`button button-solid ${styles.submit}`}
           disabled={isSubmitting}
           aria-busy={isSubmitting}
         >
@@ -369,7 +370,7 @@ export function Contact({ templates }: { templates: readonly string[] }) {
                     type="button"
                     onClick={() => formRef.current?.requestSubmit()}
                     disabled={isSubmitting}
-                    className="action-secondary"
+                    className="button"
                   >
                     {t.contact.form_retry}
                   </button>
@@ -390,6 +391,7 @@ export function Contact({ templates }: { templates: readonly string[] }) {
           <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
         </p>
       </noscript>
+      </div>
     </div>
   );
 }

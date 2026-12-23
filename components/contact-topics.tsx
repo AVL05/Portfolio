@@ -27,7 +27,7 @@ export function ContactTopics({ onSelect }: { onSelect: (body: string) => void }
         <div className="action-row topic-options" role="group" aria-label={contact.topicGroup}>
           {contact.topics.map(({ label, body }, index) => (
             <button
-              className="pill pill-toggle" type="button" key={label} aria-pressed={topicIndex === index}
+              className="button" type="button" key={label} aria-pressed={topicIndex === index}
               aria-controls="topic-preview" onClick={() => { setTopicIndex(index); onSelect(body); }}
             >
               {label}
@@ -39,15 +39,15 @@ export function ContactTopics({ onSelect }: { onSelect: (body: string) => void }
             <p className="topic-subject">{contact.subject}: {topic.subject}</p>
             <p className="topic-body">{topic.body}</p>
           </div>
-          <a className="pill pill-outline" href={mailto}>{contact.mail}<ArrowRight aria-hidden="true" /></a>
+          <a className="button" href={mailto}>{contact.mail}<ArrowRight aria-hidden="true" /></a>
         </div>
       </div>
       <div className="action-row contact-links">
-        <button className="pill pill-primary" type="button" onClick={copyEmail}>
+        <button className="button button-solid" type="button" onClick={copyEmail}>
           {contact.copy} {SITE_EMAIL}
         </button>
-        <a className="pill pill-secondary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight aria-hidden="true" /></a>
-        <a className="pill pill-secondary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight aria-hidden="true" /></a>
+        <a className="button" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight aria-hidden="true" /></a>
+        <a className="button" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight aria-hidden="true" /></a>
         <div className={copyStatus === "idle" ? "sr-only" : "copy-status"} role="status">
           {copyStatus === "copied" && <>{contact.copied}<Check aria-hidden="true" size={16} /></>}
           {copyStatus === "error" && <>{contact.copyFailed} <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a></>}

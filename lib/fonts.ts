@@ -1,18 +1,16 @@
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Special_Gothic, Special_Gothic_Expanded_One } from "next/font/google";
 
-const archivo = Archivo({
-  axes: ["wdth"],
+const text = Special_Gothic({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-text",
   display: "swap",
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const display = Special_Gothic_Expanded_One({
   subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-jetbrains",
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
-  preload: false,
 });
 
-export const fontVariables = `${archivo.variable} ${jetBrainsMono.variable}`;
+export const fontVariables = `${text.variable} ${display.variable}`;

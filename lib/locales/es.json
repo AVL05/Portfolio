@@ -6,7 +6,7 @@
     "skills": "Tecnologías",
     "education": "Formación",
     "contact": "Contacto",
-    "process": "Cómo trabajo"
+    "process": "Método"
   },
   "navigation": {
     "sections": "Secciones",
@@ -22,34 +22,49 @@
     "results": "resultados",
     "links": "Enlaces",
     "language": "Cambiar a inglés",
-    "email": "Escribir un email"
+    "email": "Escribir un email",
+    "quick": "Accesos rápidos",
+    "menu": "Buscar",
+    "backHome": "Volver a la portada"
   },
   "hero": {
     "portraitAlt": "Retrato de Alex Vicente López",
     "role": "Desarrollador Web Full-Stack Junior",
-    "description": "Creo aplicaciones web completas con React y Laravel. Uso la IA como herramienta de desarrollo y reviso el código con pruebas.",
+    "description": "Construyo aplicaciones web enteras: la pantalla, la lógica que hay detrás, los datos y las pruebas que lo sostienen.",
     "availability": "Disponible en remoto desde España · híbrido en Valencia",
     "work": "Ver proyectos",
     "cv": "Descargar CV",
-    "meshHint": "Pasa el ratón y mira la malla facial",
-    "meshShow": "Ver malla completa",
-    "meshHide": "Ocultar malla"
-  },
-  "band": {
-    "pause": "Pausar tecnologías",
-    "resume": "Reanudar tecnologías"
+    "strataLabel": "Capas del trabajo. Pulsa una para aislarla en el nombre.",
+    "strata": {
+      "interface": {
+        "name": "Interfaz",
+        "tools": "React, Next.js, Tailwind CSS"
+      },
+      "logic": {
+        "name": "Lógica",
+        "tools": "PHP, Laravel, Python, FastAPI"
+      },
+      "data": {
+        "name": "Datos",
+        "tools": "PostgreSQL, MySQL, SQLite"
+      },
+      "tests": {
+        "name": "Pruebas",
+        "tools": "Playwright, PHPUnit, Vitest"
+      }
+    }
   },
   "brief": {
     "title": "Resumen en 30 segundos",
     "label": "En 30 segundos",
-    "prompt": "¿Solo tienes 30 segundos?",
+    "prompt": "Resumen en 30 segundos",
     "close": "Cerrar",
     "headline": "Alex Vicente, desarrollador web full-stack junior.",
     "location": "Valencia · remoto desde España, híbrido en Valencia · Español y valenciano nativos, inglés B1",
     "items": [
       {
         "title": "En empresa.",
-        "text": "Desarrollé en equipo los módulos de una aplicación de parking con React y Electron."
+        "text": "Desarrollé en equipo una aplicación de parking con React y Electron."
       },
       {
         "title": "Producto propio.",
@@ -60,197 +75,89 @@
         "text": "En RaceFinder las lecturas dudosas se revisan; en ECHO cada cambio propuesto se valida y se confirma."
       }
     ],
-    "contact": "Hablemos"
+    "contact": "Hablemos",
+    "short": "Resumen"
   },
   "projects": {
     "live": "Demo",
     "code": "Código",
     "openDemo": "Abrir demo",
+    "openSite": "Visitar la web",
     "openCode": "Ver código",
+    "caseStudy": "Ver el caso",
+    "intro": "Cuatro proyectos abiertos por capas. Cada uno tiene su caso completo, con lo que decidí, lo que falló y lo que falta.",
     "otherLabel": "Más proyectos",
-    "view": "Vista del proyecto",
-    "capture": "Captura",
-    "inside": "Por dentro",
-    "architecture": "Arquitectura del proyecto",
-    "featured": [
-      {
-        "slug": "lumaflow-studio",
-        "category": "CRM para estudios de foto y vídeo",
-        "description": "Del presupuesto y la planificación de la sesión a la factura y la entrega en una galería privada.",
-        "imageAlt": "Captura de LumaFlow Studio",
-        "facts": [
-          {
-            "label": "Problema",
-            "text": "El trabajo del estudio queda repartido entre calendarios, hojas de cálculo y galerías."
-          },
-          {
-            "label": "IA en el producto",
-            "text": "Un modelo en el propio navegador (WebLLM) redacta planes de sesión y recomienda equipo."
-          },
-          {
-            "label": "Verificación",
-            "text": "PHPUnit, Vitest y Playwright en integración continua."
-          }
-        ],
-        "nodes": [
-          {
-            "label": "Interfaz · React 19",
-            "text": "La aplicación web. Se comunica con la API usando tokens de Sanctum."
-          },
-          {
-            "label": "API · Laravel",
-            "text": "Clientes, presupuestos, facturas, sesiones y entregas."
-          },
-          {
-            "label": "Datos · PostgreSQL / MySQL",
-            "text": "La información del estudio."
-          },
-          {
-            "label": "IA aparte · WebLLM en el navegador",
-            "text": "Se carga solo cuando se pide y no penaliza la carga inicial."
-          }
-        ]
-      },
-      {
-        "slug": "racefinder",
-        "category": "Fotos de carreras por dorsal",
-        "description": "Encuentra tus fotos de una carrera por número de dorsal. Las fotos se procesan en tu equipo.",
-        "imageAlt": "Captura de la búsqueda por dorsal de RaceFinder",
-        "facts": [
-          {
-            "label": "Problema",
-            "text": "Localizar tus fotos dentro de la carpeta completa de una carrera."
-          },
-          {
-            "label": "IA en el producto",
-            "text": "OCR de dorsales (RapidOCR, ONNX Runtime) y similitud facial (YuNet, SFace) con consentimiento."
-          },
-          {
-            "label": "Control",
-            "text": "Las coincidencias se pueden revisar a mano."
-          }
-        ],
-        "nodes": [
-          {
-            "label": "Interfaz · React y Vite",
-            "text": "Búsqueda, revisión y descarga de fotos."
-          },
-          {
-            "label": "API local · FastAPI",
-            "text": "Validación, consultas y exportación."
-          },
-          {
-            "label": "Datos · SQLite en modo WAL",
-            "text": "Fotos, álbumes, lecturas y revisiones."
-          },
-          {
-            "label": "Análisis · RapidOCR, YuNet y SFace",
-            "text": "Lee dorsales; la búsqueda facial es opcional y requiere consentimiento."
-          }
-        ]
-      },
-      {
-        "slug": "sinergia",
-        "category": "Restauración · proyecto académico",
-        "description": "Web para el proyecto gastronómico de Aitana Mora González.",
-        "imageAlt": "Logotipo de Sinergia",
-        "facts": [
-          {
-            "label": "Para el cliente",
-            "text": "Menús degustación y reservas online."
-          },
-          {
-            "label": "Para el equipo",
-            "text": "Panel de gestión para el equipo de sala."
-          }
-        ],
-        "nodes": [
-          {
-            "label": "Interfaz · React 19",
-            "text": "Web pública y panel para el equipo de sala."
-          },
-          {
-            "label": "API · Laravel",
-            "text": "Menús degustación y reservas."
-          },
-          {
-            "label": "Datos · PostgreSQL",
-            "text": "Almacena la información de la aplicación."
-          }
-        ]
-      }
-    ],
     "other": [
       {
-        "slug": "premium-frontend-director",
-        "title": "Premium Frontend Director",
-        "description": "Skill de código abierto para agentes de programación"
-      },
-      {
-        "slug": "echo-the-awakening",
-        "title": "ECHO: The Awakening",
-        "description": "Escape room 3D de ciencia ficción"
-      },
-      {
-        "slug": "raw-vives",
-        "title": "raw.vives",
-        "description": "Mi archivo de fotografía"
+        "slug": "sinergia",
+        "title": "Sinergia",
+        "status": "Académico",
+        "description": "Web, reservas y panel de sala para el proyecto gastronómico de Aitana Mora González."
       },
       {
         "slug": "distrito-gourmet",
         "title": "Distrito Gourmet",
-        "description": "Proyecto de fin de ciclo · DAW"
+        "status": "Académico",
+        "description": "Carta, pedidos y reservas de un restaurante. Mi proyecto final de DAW."
+      },
+      {
+        "slug": "premium-frontend-director",
+        "title": "Premium Frontend Director",
+        "status": "Código abierto",
+        "description": "Skill que guía a los agentes de programación en diseño, implementación y revisión visual."
+      },
+      {
+        "slug": "claude-dev-agents",
+        "title": "Claude Dev Agents",
+        "status": "Experimental",
+        "description": "Agentes y skills para Claude Code que se instalan por separado en cada proyecto."
       },
       {
         "slug": "api-hotel",
         "title": "API de gestión hotelera",
-        "description": "Backend en PHP con panel de administración"
+        "status": "Académico, en pareja",
+        "description": "Backend en PHP con panel de administración."
       }
     ]
   },
   "process": {
-    "title": "La IA ayuda.",
-    "accent": "Yo reviso.",
+    "title": "La IA propone. Yo respondo del resultado.",
+    "intro": "Programo con agentes a diario. Lo que cuenta es lo que pasa antes de pedir código y después de recibirlo.",
     "steps": [
       {
-        "name": "Reglas",
-        "text": "Antes de pedir código escribo qué se puede hacer, qué no y cómo se sabrá que está bien.",
-        "file": "AGENTS.md de este portfolio",
-        "lines": [
-          "Paridad entre español e inglés",
-          "Enlace a demo solo si está publicada y responde",
-          "Preguntar antes de añadir una dependencia de producción"
-        ]
+        "name": "Escribo las reglas",
+        "text": "Qué se puede tocar, qué no y cómo se sabrá que está bien. Viven en el repositorio, en AGENTS.md."
       },
       {
-        "name": "Implementa",
-        "text": "Un agente de programación desarrolla la tarea respetando esas reglas.",
-        "file": "Herramientas",
-        "lines": [
-          "Codex",
-          "Claude Code"
-        ]
+        "name": "Un agente implementa",
+        "text": "Codex o Claude Code desarrollan la tarea dentro de esas reglas."
       },
       {
-        "name": "Audita",
-        "text": "Otro agente distinto revisa el resultado en busca de errores e incumplimientos.",
-        "file": "Segunda opinión",
-        "lines": [
-          "OpenCode",
-          "Gemini CLI"
-        ]
+        "name": "Otro agente audita",
+        "text": "OpenCode o Gemini CLI buscan errores e incumplimientos sobre el resultado."
       },
       {
-        "name": "Reviso",
-        "text": "Leo las diferencias, ejecuto las pruebas y decido qué entra. Sin autorización no hay commit.",
-        "file": "Antes de publicar",
-        "lines": [
-          "Revisar el diff",
-          "Ejecutar las pruebas",
-          "Autorizar el commit"
-        ]
+        "name": "Yo reviso y decido",
+        "text": "Leo las diferencias, ejecuto las pruebas y autorizo lo que entra."
       }
-    ]
+    ],
+    "foundTitle": "Lo que aparece al revisar",
+    "foundIntro": "Tres defectos reales de RaceFinder, encontrados y corregidos con una prueba que los vigila.",
+    "found": [
+      {
+        "title": "El dato borrado seguía en disco",
+        "text": "Los vectores faciales sobrevivían en el diario de SQLite. Ahora una prueba busca sus bytes antes y después de borrar."
+      },
+      {
+        "title": "El consentimiento era solo un botón",
+        "text": "La API activaba el análisis facial sin pedirlo. Ahora el servidor rechaza la petición."
+      },
+      {
+        "title": "La comprobación se daba la razón",
+        "text": "Cada cara se comparaba con una media que la incluía. Ahora se compara con el resto."
+      }
+    ],
+    "report": "Leer el informe de validación"
   },
   "experience": [
     {
@@ -258,7 +165,7 @@
       "company": "Burguet Sistemas SL",
       "period": "Feb – May 2026",
       "location": "Xirivella",
-      "description": "Desarrollé en equipo los módulos de una aplicación de parking con React y Electron, y añadí funciones a la intranet con React, PHP y MySQL."
+      "description": "Desarrollé con otro compañero una aplicación de gestión de parking con React y Electron: cobros, caja y turnos. También añadí funciones a la intranet con React, PHP y MySQL."
     },
     {
       "title": "Técnico informático (prácticas)",
@@ -294,8 +201,8 @@
     "form_placeholder_name": "Tu nombre",
     "form_placeholder_email": "hola@ejemplo.com",
     "form_placeholder_message": "Cuéntame qué oportunidad tienes en mente o en qué puedo encajar en tu equipo...",
-    "form_btn_send": "ENVIAR MENSAJE",
-    "form_btn_sending": "ENVIANDO...",
+    "form_btn_send": "Enviar mensaje",
+    "form_btn_sending": "Enviando…",
     "form_success": "Mensaje enviado. Te responderé pronto.",
     "form_error": "Algo salió mal. Inténtalo de nuevo.",
     "form_error_network": "No hay conexión o el envío tardó demasiado. Revisa tu conexión e inténtalo de nuevo: tu mensaje sigue en el formulario.",
@@ -308,7 +215,7 @@
     "form_error_email": "Introduce un email válido, por ejemplo nombre@empresa.com.",
     "form_error_message": "Escribe un mensaje de al menos 20 caracteres.",
     "footer_built": "Diseñado y desarrollado por Alex Vicente.",
-    "heading": "¿Hablamos",
+    "heading": "Hablemos",
     "topicGroup": "Motivo del mensaje",
     "subject": "Asunto",
     "mail": "Abrir en mi correo",
@@ -334,5 +241,32 @@
         "body": "Hola, Alex. He visto tu portfolio y quería comentarte…"
       }
     ]
+  },
+  "about": {
+    "title": "Trabajo el corte entero",
+    "text": [
+      "Sigo cada decisión hasta abajo: qué ve la persona, qué regla lo permite, qué queda guardado y qué prueba avisa si se rompe.",
+      "Así he construido un CRM para fotógrafos, un buscador de fotos por dorsal y un escape room en 3D. Antes monté redes y di soporte a usuarios, y en mis prácticas de DAW programé en equipo para una empresa."
+    ],
+    "facts": [
+      {
+        "label": "Busco",
+        "text": "Mi primer puesto como desarrollador web"
+      },
+      {
+        "label": "Dónde",
+        "text": "Remoto desde España, híbrido en Valencia"
+      },
+      {
+        "label": "Idiomas",
+        "text": "Español y valenciano nativos, inglés B1"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Cada tecnología, con el sitio donde la he usado",
+    "ai": "IA",
+    "placement": "prácticas",
+    "site": "este portfolio"
   }
 }

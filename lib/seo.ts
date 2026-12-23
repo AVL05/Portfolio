@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { caseLabels, getCase } from "@/lib/cases";
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
 import es from "./locales/es.json";
 import en from "./locales/en.json";
 import {
+  casePath,
   getAlternatePath,
   INDEXABLE_EN_PATHS,
   INDEXABLE_ES_PATHS,
@@ -53,10 +55,10 @@ interface IndexableRoute {
   changeFrequency: "weekly";
 }
 
-/** Only the Spanish and English home pages are indexable. */
+/** Home pages and case studies, in both languages. */
 export const INDEXABLE_ROUTES: IndexableRoute[] = [
-  ...INDEXABLE_ES_PATHS.map((path) => ({ path, locale: "es" as const, priority: 1, changeFrequency: "weekly" as const })),
-  ...INDEXABLE_EN_PATHS.map((path) => ({ path, locale: "en" as const, priority: 1, changeFrequency: "weekly" as const })),
+  ...INDEXABLE_ES_PATHS.map((path) => ({ path, locale: "es" as const, priority: path === "/" || path === "/en" ? 1 : 0.8, changeFrequency: "weekly" as const })),
+  ...INDEXABLE_EN_PATHS.map((path) => ({ path, locale: "en" as const, priority: path === "/" || path === "/en" ? 1 : 0.8, changeFrequency: "weekly" as const })),
 ];
 
 export function absoluteUrl(path = "/") {
@@ -86,14 +88,16 @@ export function buildPageMetadata({
   path,
   title,
   description,
+  image = locale,
 }: {
   locale: Locale;
   path: string;
   title?: string;
   description: string;
+  /** File name in public/og, built by scripts/build-social-images.mjs. */
+  image?: string;
 }): Metadata {
-  const imageUrl =
-    `${SITE_URL}/api/og?lang=${locale}&title=${encodeURIComponent(title ?? SITE_NAME)}`;
+  const socialImage = { url: `${SITE_URL}/og/${image}.jpg`, width: 1200, height: 630, alt: title ?? SITE_NAME };
   // Pages without an explicit title (home) inherit the layout default for
   // <title> but still need an explicit Open Graph / Twitter title.
   const socialTitle = title ?? (locale === "en" ? EN_SITE_TITLE : SITE_TITLE);
@@ -112,15 +116,44 @@ export function buildPageMetadata({
       type: "website",
       locale: locale === "es" ? "es_ES" : "en_GB",
       alternateLocale: locale === "es" ? ["en_GB"] : ["es_ES"],
-      images: [imageUrl],
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [imageUrl],
+      images: [socialImage],
     },
   };
+}
+
+export function buildCaseMetadata(slug: string, locale: Locale): Metadata {
+  const { project, copy } = getCase(slug, locale)!;
+  return buildPageMetadata({
+    locale, path: casePath(slug, locale), title: `${project.title}: ${copy.category}`,
+    description: `${copy.summary} ${copy.context.at(-1)}`, image: slug,
+  });
+}
+
+export function buildCaseJsonLd(slug: string, locale: Locale) {
+  const { project, copy } = getCase(slug, locale)!;
+  const url = absoluteUrl(casePath(slug, locale));
+  const home = absoluteUrl(locale === "en" ? "/en" : "/");
+  return [
+    {
+      "@context": "https://schema.org", "@type": "CreativeWork", "@id": `${url}#project`, url, name: project.title,
+      description: copy.summary, inLanguage: locale, image: `${SITE_URL}${project.image.src}`, keywords: project.tech.join(", "),
+      creator: { "@id": `${SITE_URL}/#alex-vicente-lopez` }, ...(project.code ? { sameAs: project.code } : {}),
+    },
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: SITE_NAME, item: home },
+        { "@type": "ListItem", position: 2, name: caseLabels(locale).all, item: `${home}#projects` },
+        { "@type": "ListItem", position: 3, name: project.title, item: url },
+      ],
+    },
+  ];
 }
 
 const PERSON_COPY = {

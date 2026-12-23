@@ -16,7 +16,7 @@ import {
 } from "@/lib/seo";
 
 export const viewport = {
-  colorScheme: "dark",
+  colorScheme: "light",
   themeColor: COLORS.background,
 };
 
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }],
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "192x192" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }],
     shortcut: "/favicon.png",
     apple: "/favicon.png",
   },
@@ -88,7 +88,7 @@ export default function EsLayout({
         />
       </head>
       <body
-        className={`font-sans ${fontVariables} antialiased bg-background text-foreground`}
+        className={fontVariables}
       >
         <RootShell language="es" skipLabel="Saltar al contenido">
           {children}

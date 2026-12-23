@@ -1,10 +1,10 @@
 "use client";
 
-import { CornerDownLeft, Download, ExternalLink, Hash, Languages, Mail, Search } from "lucide-react";
+import { CornerDownLeft, Download, ExternalLink, Hash, Languages, Layers, Mail, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { getAlternatePath, type Locale } from "@/lib/i18n-paths";
+import { casePath, getAlternatePath, homePath, type Locale } from "@/lib/i18n-paths";
 import { useLanguage } from "@/lib/language-context";
 import { FEATURED_PROJECTS, OTHER_PROJECTS, projectLiveUrl } from "@/lib/projects";
 import { CV_HREF, GITHUB_URL, HOME_SECTION_IDS, LINKEDIN_URL, SITE_EMAIL } from "@/lib/site";
@@ -51,7 +51,8 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
     const groups = { go: navigation.jump, projects: t.sections.projects, links: navigation.links };
     const goTo = (id: string) => () => {
       const section = document.getElementById(id);
-      if (window.location.hash === `#${id}`) section?.scrollIntoView();
+      if (!section) router.push(`${homePath(language)}#${id}`);
+      else if (window.location.hash === `#${id}`) section.scrollIntoView();
       else window.location.hash = id;
     };
     const target: Locale = language === "es" ? "en" : "es";
@@ -66,6 +67,10 @@ export function CommandPalette({ triggerClassName }: { triggerClassName: string 
       { id: "go-hero", group: groups.go, label: navigation.home, hint: "#hero", icon: Hash, run: goTo("hero") },
       ...HOME_SECTION_IDS.map((id) => ({ id: `go-${id}`, group: groups.go, label: t.sections[id], hint: `#${id}`, icon: Hash, run: goTo(id) })),
       { id: "go-other", group: groups.go, label: t.projects.otherLabel, hint: "#other", icon: Hash, run: goTo("other") },
+      ...FEATURED_PROJECTS.map(({ slug, title, tech }) => ({
+        id: `case-${slug}`, group: groups.projects, label: title, hint: t.projects.caseStudy, keywords: tech.join(" "), icon: Layers,
+        run: () => router.push(casePath(slug, language)),
+      })),
       ...projects.flatMap(({ slug, title, live }) => {
         const href = projectLiveUrl(live, language);
         return href ? [{

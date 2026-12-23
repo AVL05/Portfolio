@@ -50,8 +50,13 @@ const securityHeaders = [
   },
 ];
 
-const retiredProjectSlugs = ["raw-vives", "lumaflow-studio", "distrito-gourmet"];
+const caseSlugs = ["lumaflow-studio", "racefinder", "echo-the-awakening", "raw-vives"];
+const retiredProjectSlugs = ["distrito-gourmet"];
 const legacyRedirects = [
+  // Social images are static files now. Old shared links keep a valid preview.
+  { source: "/api/og", has: [{ type: "query", key: "lang", value: "en" }], destination: "/og/en.jpg", permanent: true },
+  { source: "/api/og", destination: "/og/es.jpg", permanent: true },
+  ...caseSlugs.map((slug) => ({ source: `/es/proyectos/${slug}`, destination: `/proyectos/${slug}`, permanent: true })),
   ...retiredProjectSlugs.flatMap((slug) => [
     { source: `/proyectos/${slug}`, destination: "/#projects", permanent: true },
     { source: `/es/proyectos/${slug}`, destination: "/#projects", permanent: true },
@@ -87,7 +92,7 @@ const nextConfig = {
       // Only the known public alias is consolidated; deployment previews stay intact.
       ...legacyRedirects.map(rule => ({
         ...rule,
-        has: [{ type: "host", value: "aleviclop.vercel.app" }],
+        has: [{ type: "host", value: "aleviclop.vercel.app" }, ...(rule.has ?? [])],
         destination: `https://www.aleviclop.dev${rule.destination}`,
       })),
       {

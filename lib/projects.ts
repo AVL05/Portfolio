@@ -16,94 +16,62 @@ interface Project {
   live?: LiveLink;
 }
 
-interface FeaturedProject extends Project {
+export interface FeaturedProject extends Project {
   title: string;
-  address: string;
   image: ProjectImage;
+  /** Same order as the captions in lib/locales/cases.*.json. */
+  gallery: readonly ProjectImage[];
 }
 
-interface OtherProject extends Project {
-  preview?: ProjectImage;
-  link: "code" | "live";
-}
+const capture = (file: string, width = 1440, height = 900): ProjectImage => ({ src: `/work/${file}.webp`, width, height });
 
-const artwork = (file: string, width: number, height: number): ProjectImage => ({
-  src: `/rediseno/${file}.webp`, width, height,
-});
-
+/** Projects with a case study, in display order. Slugs are public URLs. */
 export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
     slug: "lumaflow-studio",
     title: "LumaFlow Studio",
-    address: "lumaflow.aleviclop.dev",
-    image: artwork("lumaflow", 1280, 800),
-    tech: ["React 19", "Laravel", "PostgreSQL / MySQL"],
+    image: capture("lumaflow"),
+    gallery: [capture("lumaflow-calendar", 1600), capture("lumaflow-quotes", 1600), capture("lumaflow-ai", 1600)],
+    tech: ["React 19", "Laravel", "PostgreSQL", "Tailwind CSS", "WebLLM", "Docker"],
     code: "https://github.com/AVL05/lumaflow-studio",
     live: "https://lumaflow.aleviclop.dev/demo",
   },
   {
     slug: "racefinder",
     title: "RaceFinder",
-    address: "github.com/AVL05/RaceFinder",
-    image: artwork("racefinder", 1280, 800),
-    tech: ["React", "Python", "FastAPI", "SQLite"],
+    image: capture("racefinder", 1152, 720),
+    gallery: [],
+    tech: ["React", "Python", "FastAPI", "SQLite", "ONNX Runtime"],
     code: "https://github.com/AVL05/RaceFinder",
   },
   {
-    slug: "sinergia",
-    title: "Sinergia",
-    address: "sinergia.aleviclop.dev",
-    image: artwork("sinergia", 640, 400),
-    tech: ["React 19", "Laravel", "PostgreSQL"],
-    live: "https://sinergia.aleviclop.dev/",
-  },
-];
-
-export const OTHER_PROJECTS: readonly OtherProject[] = [
-  {
-    slug: "premium-frontend-director",
-    preview: artwork("director", 1280, 800),
-    code: "https://github.com/AVL05/premium-frontend-director",
-    live: "https://the-art-of-direction.netlify.app/",
-    tech: [],
-    link: "code",
-  },
-  {
     slug: "echo-the-awakening",
-    preview: artwork("echo", 1280, 800),
+    title: "ECHO: The Awakening",
+    image: capture("echo"),
+    gallery: [capture("echo-lab"), capture("echo-core")],
+    tech: ["React 19", "Three.js", "WebGPU", "WebLLM", "Zustand"],
     code: "https://github.com/AVL05/echo-the-awakening",
     live: "https://echo-the-awakening.pages.dev/",
-    tech: ["React 19", "Three.js", "Vite", "WebLLM"],
-    link: "live",
   },
   {
     slug: "raw-vives",
-    preview: artwork("rawvives", 720, 720),
-    tech: ["Next.js", "Tailwind CSS", "GSAP"],
-    code: "https://github.com/AVL05/alexgallery",
-    live: { es: `${RAW_VIVES_URL}/es/archive`, en: `${RAW_VIVES_URL}/en/archive` },
-    link: "live",
-  },
-  {
-    slug: "distrito-gourmet",
-    preview: artwork("distrito", 1440, 778),
-    tech: ["React", "Laravel", "MySQL", "Tailwind CSS", "GSAP", "Docker"],
-    code: "https://github.com/AVL05/distrito-gourmet",
-    link: "code",
-  },
-  {
-    slug: "api-hotel",
-    tech: ["PHP"],
-    code: "https://github.com/avl05/API_Hotel",
-    link: "code",
+    title: "raw.vives",
+    image: capture("rawvives"),
+    gallery: [capture("rawvives-archive"), capture("rawvives-detail")],
+    tech: ["Next.js", "Tailwind CSS", "GSAP", "Three.js", "Cloudflare Pages"],
+    code: "https://github.com/AVL05/raw.vives",
+    live: { es: `${RAW_VIVES_URL}/es`, en: `${RAW_VIVES_URL}/en` },
   },
 ];
 
-export function projectLiveUrl(live: Project["live"], locale: Locale) {
+export const OTHER_PROJECTS: readonly Project[] = [
+  { slug: "sinergia", tech: ["React", "Laravel", "PostgreSQL"], live: "https://sinergia.aleviclop.dev/" },
+  { slug: "distrito-gourmet", tech: ["React", "Laravel", "MySQL", "Docker"], code: "https://github.com/AVL05/distrito-gourmet" },
+  { slug: "premium-frontend-director", tech: ["Agent Skills"], code: "https://github.com/AVL05/premium-frontend-director", live: "https://the-art-of-direction.netlify.app/" },
+  { slug: "claude-dev-agents", tech: ["Claude Code"], code: "https://github.com/AVL05/claude-dev-agents" },
+  { slug: "api-hotel", tech: ["PHP", "MySQL"], code: "https://github.com/AVL05/API_Hotel" },
+];
+
+export function projectLiveUrl(live: LiveLink | undefined, locale: Locale) {
   return typeof live === "string" ? live : live?.[locale];
 }
-
-export const TECHNOLOGIES = [
-  "React", "Next.js", "JavaScript", "Laravel", "PHP", "MySQL",
-  "Tailwind CSS", "Electron", "Git", "Docker",
-] as const;

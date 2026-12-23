@@ -1,41 +1,35 @@
-import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import type { Locale } from "@/lib/i18n-paths";
 import { CV_HREF } from "@/lib/site";
 import type { Translation } from "@/lib/translations";
 import { BriefTrigger } from "@/components/brief-dialog";
-import { HeroSpotlight, MeshPortrait } from "@/components/hero-effects";
+import { CorteStage } from "@/components/corte/corte-stage";
+import { NameStack } from "@/components/corte/name-stack";
 
 export function Hero({ language, t }: { language: Locale; t: Translation }) {
+  const { hero } = t;
   return (
-    <HeroSpotlight>
-      <div className="wrap hero-layout">
-        <div className="hero-copy rise">
-          <p className="hero-availability"><span aria-hidden="true">● </span>{t.hero.availability}</p>
-          <h1 className="hero-name">
-            Alex<br /><span className="hero-last-name">Vicente</span>{" "}<span className="sr-only">López</span>
-          </h1>
-          <p className="hero-role">{t.hero.role}</p>
-          <p id="about" className="hero-description">{t.hero.description}</p>
-          <div className="action-row hero-actions">
-            <a className="pill pill-primary" href="#projects">{t.hero.work}<ArrowDown aria-hidden="true" /></a>
-            <a className="pill pill-secondary" href={CV_HREF[language]} download data-track="cv-download">{t.hero.cv}</a>
-            <BriefTrigger className="pill pill-dashed">{t.brief.prompt}</BriefTrigger>
+    <section id="hero" className="hero" aria-labelledby="hero-heading">
+      <CorteStage
+        label={hero.strataLabel} strata={hero.strata}
+        copy={
+          <div className="hero-copy">
+            <p className="hero-role">{hero.role}</p>
+            <p className="hero-description">{hero.description}</p>
+            <div className="action-row">
+              <a className="button button-solid" href="#projects">{hero.work}<ArrowDown aria-hidden="true" /></a>
+              <a className="button" href={CV_HREF[language]} download data-track="cv-download">{hero.cv}</a>
+              <BriefTrigger className="text-button hero-brief">{t.brief.prompt}</BriefTrigger>
+            </div>
+            <p className="hero-availability">{hero.availability}</p>
           </div>
-        </div>
-        <MeshPortrait copy={t.hero}>
-          <Image
-            src="/rediseno/retrato.webp" alt={t.hero.portraitAlt} width={510} height={630}
-            sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 440px, (max-width: 1260px) 34vw, 440px"
-            preload
-          />
-          <Image
-            src="/rediseno/malla.webp" alt="" width={510} height={630}
-            sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 440px, (max-width: 1260px) 34vw, 440px"
-            className="portrait-mesh"
-          />
-        </MeshPortrait>
-      </div>
-    </HeroSpotlight>
+        }
+      >
+        <h1 id="hero-heading" className="hero-name">
+          <span className="sr-only">Alex Vicente López</span>
+          <NameStack />
+        </h1>
+      </CorteStage>
+    </section>
   );
 }

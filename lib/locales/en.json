@@ -6,7 +6,7 @@
     "skills": "Technologies",
     "education": "Education",
     "contact": "Contact",
-    "process": "How I work"
+    "process": "Method"
   },
   "navigation": {
     "sections": "Sections",
@@ -22,34 +22,49 @@
     "results": "results",
     "links": "Links",
     "language": "Switch to Spanish",
-    "email": "Send an email"
+    "email": "Send an email",
+    "quick": "Quick access",
+    "menu": "Search",
+    "backHome": "Back to the home page"
   },
   "hero": {
     "portraitAlt": "Portrait of Alex Vicente López",
     "role": "Junior Full-Stack Web Developer",
-    "description": "I build full-stack web applications with React and Laravel. I use AI to assist development and review the code with tests.",
+    "description": "I build whole web applications: the screen, the logic behind it, the data and the tests that hold it all up.",
     "availability": "Available remotely from Spain · hybrid in Valencia",
     "work": "View projects",
     "cv": "Download CV",
-    "meshHint": "Move your mouse to reveal the facial mesh",
-    "meshShow": "Show full mesh",
-    "meshHide": "Hide mesh"
-  },
-  "band": {
-    "pause": "Pause technologies",
-    "resume": "Resume technologies"
+    "strataLabel": "Layers of the work. Press one to isolate it in the name.",
+    "strata": {
+      "interface": {
+        "name": "Interface",
+        "tools": "React, Next.js, Tailwind CSS"
+      },
+      "logic": {
+        "name": "Logic",
+        "tools": "PHP, Laravel, Python, FastAPI"
+      },
+      "data": {
+        "name": "Data",
+        "tools": "PostgreSQL, MySQL, SQLite"
+      },
+      "tests": {
+        "name": "Tests",
+        "tools": "Playwright, PHPUnit, Vitest"
+      }
+    }
   },
   "brief": {
     "title": "30-second overview",
     "label": "In 30 seconds",
-    "prompt": "Only have 30 seconds?",
+    "prompt": "30-second overview",
     "close": "Close",
     "headline": "Alex Vicente, junior full-stack web developer.",
     "location": "Valencia · remote from Spain, hybrid in Valencia · native Spanish and Valencian, B1 English",
     "items": [
       {
         "title": "On a team.",
-        "text": "I worked with a team to build modules for a parking app with React and Electron."
+        "text": "I helped build a parking app with React and Electron."
       },
       {
         "title": "My own product.",
@@ -60,197 +75,89 @@
         "text": "RaceFinder flags uncertain readings for review. ECHO validates each proposed change and asks for confirmation."
       }
     ],
-    "contact": "Let’s talk"
+    "contact": "Let’s talk",
+    "short": "Overview"
   },
   "projects": {
     "live": "Live",
     "code": "Code",
-    "openDemo": "View live",
+    "openDemo": "Open demo",
+    "openSite": "Visit site",
     "openCode": "View code",
+    "caseStudy": "Read the case",
+    "intro": "Four projects, opened layer by layer. Each has a full case: what I decided, what failed and what is still missing.",
     "otherLabel": "More projects",
-    "view": "Project view",
-    "capture": "Screenshot",
-    "inside": "Under the hood",
-    "architecture": "Project architecture",
-    "featured": [
-      {
-        "slug": "lumaflow-studio",
-        "category": "CRM for photo and video studios",
-        "description": "From quotes and shoot planning to invoicing and delivery in a private gallery.",
-        "imageAlt": "Screenshot of LumaFlow Studio",
-        "facts": [
-          {
-            "label": "Problem",
-            "text": "Studio work is scattered across calendars, spreadsheets and galleries."
-          },
-          {
-            "label": "AI in the product",
-            "text": "A model running in the browser (WebLLM) drafts shoot plans and recommends equipment."
-          },
-          {
-            "label": "Testing",
-            "text": "PHPUnit, Vitest and Playwright run in continuous integration."
-          }
-        ],
-        "nodes": [
-          {
-            "label": "UI · React 19",
-            "text": "The web app communicates with the API using Sanctum tokens."
-          },
-          {
-            "label": "API · Laravel",
-            "text": "Clients, quotes, invoices, shoots and deliveries."
-          },
-          {
-            "label": "Data · PostgreSQL / MySQL",
-            "text": "Stores the studio’s records."
-          },
-          {
-            "label": "On-demand AI · WebLLM in the browser",
-            "text": "Loads on request and stays out of the initial page load."
-          }
-        ]
-      },
-      {
-        "slug": "racefinder",
-        "category": "Race photos by bib number",
-        "description": "Find your race photos by bib number. The photos are processed on your device.",
-        "imageAlt": "Screenshot of the RaceFinder bib number search",
-        "facts": [
-          {
-            "label": "Problem",
-            "text": "Finding your photos in an entire folder of race images."
-          },
-          {
-            "label": "AI in the product",
-            "text": "Bib number OCR (RapidOCR, ONNX Runtime) and opt-in face matching (YuNet, SFace)."
-          },
-          {
-            "label": "Review",
-            "text": "Matches can be reviewed manually."
-          }
-        ],
-        "nodes": [
-          {
-            "label": "UI · React and Vite",
-            "text": "Search, review and download photos."
-          },
-          {
-            "label": "Local API · FastAPI",
-            "text": "Validation, queries and export."
-          },
-          {
-            "label": "Data · SQLite in WAL mode",
-            "text": "Photos, albums, readings and reviews."
-          },
-          {
-            "label": "Analysis · RapidOCR, YuNet and SFace",
-            "text": "Reads bib numbers. Face search is optional and requires consent."
-          }
-        ]
-      },
-      {
-        "slug": "sinergia",
-        "category": "Hospitality · academic project",
-        "description": "A website for Aitana Mora González’s culinary project.",
-        "imageAlt": "Sinergia logo",
-        "facts": [
-          {
-            "label": "For guests",
-            "text": "Tasting menus and online reservations."
-          },
-          {
-            "label": "For the team",
-            "text": "A management dashboard for front-of-house staff."
-          }
-        ],
-        "nodes": [
-          {
-            "label": "UI · React 19",
-            "text": "A public site and a dashboard for front-of-house staff."
-          },
-          {
-            "label": "API · Laravel",
-            "text": "Tasting menus and reservations."
-          },
-          {
-            "label": "Data · PostgreSQL",
-            "text": "Stores the application’s data."
-          }
-        ]
-      }
-    ],
     "other": [
       {
-        "slug": "premium-frontend-director",
-        "title": "Premium Frontend Director",
-        "description": "Open-source skill for coding agents"
-      },
-      {
-        "slug": "echo-the-awakening",
-        "title": "ECHO: The Awakening",
-        "description": "3D sci-fi escape room"
-      },
-      {
-        "slug": "raw-vives",
-        "title": "raw.vives",
-        "description": "My photography archive"
+        "slug": "sinergia",
+        "title": "Sinergia",
+        "status": "Academic",
+        "description": "Website, bookings and front-of-house dashboard for Aitana Mora González’s culinary project."
       },
       {
         "slug": "distrito-gourmet",
         "title": "Distrito Gourmet",
-        "description": "Web development capstone project"
+        "status": "Academic",
+        "description": "Menu, orders and bookings for a restaurant. My web development capstone."
+      },
+      {
+        "slug": "premium-frontend-director",
+        "title": "Premium Frontend Director",
+        "status": "Open source",
+        "description": "A skill that guides coding agents through design, implementation and visual review."
+      },
+      {
+        "slug": "claude-dev-agents",
+        "title": "Claude Dev Agents",
+        "status": "Experimental",
+        "description": "Agents and skills for Claude Code, installed separately in each project."
       },
       {
         "slug": "api-hotel",
-        "title": "Hotel Management API",
-        "description": "PHP backend with an admin dashboard"
+        "title": "Hotel management API",
+        "status": "Academic, in a pair",
+        "description": "PHP backend with an admin dashboard."
       }
     ]
   },
   "process": {
-    "title": "AI assists.",
-    "accent": "I review.",
+    "title": "AI proposes. I answer for the result.",
+    "intro": "I code with agents every day. What matters is what happens before asking for code and after receiving it.",
     "steps": [
       {
-        "name": "Set rules",
-        "text": "Before asking for code, I write down what the agent can change and what will prove the work is correct.",
-        "file": "This portfolio’s AGENTS.md",
-        "lines": [
-          "Keep Spanish and English in sync",
-          "Link to live demos that are published and responding",
-          "Ask before adding a production dependency"
-        ]
+        "name": "I write the rules",
+        "text": "What can be touched, what cannot and how we will know it is right. They live in the repository, in AGENTS.md."
       },
       {
-        "name": "Implement",
-        "text": "A coding agent implements the task within those rules.",
-        "file": "Tools",
-        "lines": [
-          "Codex",
-          "Claude Code"
-        ]
+        "name": "One agent implements",
+        "text": "Codex or Claude Code builds the task within those rules."
       },
       {
-        "name": "Audit",
-        "text": "A second agent reviews the work for bugs and checks it against the rules.",
-        "file": "Second opinion",
-        "lines": [
-          "OpenCode",
-          "Gemini CLI"
-        ]
+        "name": "Another agent audits",
+        "text": "OpenCode or Gemini CLI looks for bugs and broken rules in the result."
       },
       {
-        "name": "Review",
-        "text": "I read the diff, run the tests and decide what goes in. Every commit requires my approval.",
-        "file": "Before publishing",
-        "lines": [
-          "Review the diff",
-          "Run the tests",
-          "Approve the commit"
-        ]
+        "name": "I review and decide",
+        "text": "I read the diff, run the tests and approve what goes in."
       }
-    ]
+    ],
+    "foundTitle": "What a review turns up",
+    "foundIntro": "Three real defects in RaceFinder, found and fixed with a test that keeps watch.",
+    "found": [
+      {
+        "title": "Deleted data was still on disk",
+        "text": "Face vectors survived in the SQLite journal. A test now searches for their bytes before and after deletion."
+      },
+      {
+        "title": "Consent was only a button",
+        "text": "The API enabled face analysis without asking. The server now rejects the request."
+      },
+      {
+        "title": "The check agreed with itself",
+        "text": "Each face was compared with an average that included it. It is now compared with the others."
+      }
+    ],
+    "report": "Read the validation report (Spanish)"
   },
   "experience": [
     {
@@ -258,7 +165,7 @@
       "company": "Burguet Sistemas SL",
       "period": "Feb – May 2026",
       "location": "Xirivella",
-      "description": "I worked with a team to build parking app modules with React and Electron, and added intranet features with React, PHP and MySQL."
+      "description": "Built a parking management app with another developer using React and Electron: payments, till and shifts. I also added intranet features with React, PHP and MySQL."
     },
     {
       "title": "IT Technician Intern",
@@ -294,8 +201,8 @@
     "form_placeholder_name": "Your name",
     "form_placeholder_email": "hello@example.com",
     "form_placeholder_message": "Tell me about the opportunity you have in mind or how I could fit your team...",
-    "form_btn_send": "SEND MESSAGE",
-    "form_btn_sending": "SENDING...",
+    "form_btn_send": "Send message",
+    "form_btn_sending": "Sending…",
     "form_success": "Message sent. I will get back to you soon.",
     "form_error": "Something went wrong. Please try again.",
     "form_error_network": "No connection or the request timed out. Check your connection and try again: your message is still in the form.",
@@ -334,5 +241,32 @@
         "body": "Hi Alex, I saw your portfolio and wanted to get in touch…"
       }
     ]
+  },
+  "about": {
+    "title": "I work the whole section",
+    "text": [
+      "I follow each decision all the way down: what the person sees, which rule allows it, what gets stored and which test warns me if it breaks.",
+      "That is how I built a CRM for photographers, a race photo finder that reads bib numbers and a 3D escape room. Before that I set up networks and supported users, and during my web development internship I coded on a company team."
+    ],
+    "facts": [
+      {
+        "label": "Looking for",
+        "text": "My first web developer role"
+      },
+      {
+        "label": "Where",
+        "text": "Remote from Spain, hybrid in Valencia"
+      },
+      {
+        "label": "Languages",
+        "text": "Native Spanish and Valencian, B1 English"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Every technology, with the place I used it",
+    "ai": "AI",
+    "placement": "internship",
+    "site": "this portfolio"
   }
 }

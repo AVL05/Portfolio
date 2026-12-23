@@ -1,61 +1,35 @@
-"use client";
+import { ArrowDown } from "lucide-react";
+import type { Locale } from "@/lib/i18n-paths";
+import { CV_HREF } from "@/lib/site";
+import type { Translation } from "@/lib/translations";
+import { BriefTrigger } from "@/components/brief-dialog";
+import { CorteStage } from "@/components/corte/corte-stage";
+import { NameStack } from "@/components/corte/name-stack";
 
-import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
-import Image from "next/image";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import { useLanguage } from "@/lib/language-context";
-import { CV_HREF, GITHUB_URL, LINKEDIN_URL, RAW_VIVES_URL, SITE_EMAIL } from "@/lib/site";
-import styles from "./hero.module.css";
-
-export function Hero() {
-  const { t } = useLanguage();
-  const copy = t.hero;
-
+export function Hero({ language, t }: { language: Locale; t: Translation }) {
+  const { hero } = t;
   return (
-    <section id="hero" aria-labelledby="hero-title">
-      <div className={styles.cover}>
-        <Image
-          src="/portfolio-cover.webp"
-          alt=""
-          fill
-          sizes="(min-width: 56rem) 56rem, 100vw"
-          fetchPriority="high"
-          loading="eager"
-        />
-        <a href={RAW_VIVES_URL} className={styles.credit}>
-          raw.vives <ArrowUpRight aria-hidden="true" />
-        </a>
-      </div>
-      <div className={styles.intro}>
-        <div className={styles.profile}>
-          <Image
-            src="/alex-vicente-lopez.webp"
-            alt={copy.portraitAlt}
-            width={112}
-            height={112}
-            loading="eager"
-            className={styles.avatar}
-          />
-          <div>
-            <h1 id="hero-title" className={styles.title}>Alex Vicente López</h1>
-            <p className={styles.role}>{copy.role}</p>
+    <section id="hero" className="hero" aria-labelledby="hero-heading">
+      <CorteStage
+        label={hero.strataLabel} strata={hero.strata}
+        copy={
+          <div className="hero-copy">
+            <p className="hero-role">{hero.role}</p>
+            <p className="hero-description">{hero.description}</p>
+            <div className="action-row">
+              <a className="button button-solid" href="#projects">{hero.work}<ArrowDown aria-hidden="true" /></a>
+              <a className="button" href={CV_HREF[language]} download data-track="cv-download">{hero.cv}</a>
+              <BriefTrigger className="text-button hero-brief">{t.brief.prompt}</BriefTrigger>
+            </div>
+            <p className="hero-availability">{hero.availability}</p>
           </div>
-        </div>
-        <p className={styles.tagline}>{copy.tagline}</p>
-        <p className={styles.availability}>
-          <span className={styles.dot} aria-hidden="true" />
-          {copy.availability}
-        </p>
-        <div className={styles.actions}>
-          <a href="#projects" className="pill pill-primary">{copy.work}<ArrowDown aria-hidden="true" /></a>
-          <a href={`mailto:${SITE_EMAIL}`} className="pill pill-secondary"><Mail aria-hidden="true" />{copy.contact}</a>
-          <a href={CV_HREF} download data-track="cv-download" className="cinema-link"><Download aria-hidden="true" />{copy.cv}</a>
-        </div>
-        <div className={styles.socials}>
-          <a href={LINKEDIN_URL} className="cinema-link"><FaLinkedin aria-hidden="true" />LinkedIn</a>
-          <a href={GITHUB_URL} className="cinema-link"><FaGithub aria-hidden="true" />GitHub</a>
-        </div>
-      </div>
+        }
+      >
+        <h1 id="hero-heading" className="hero-name">
+          <span className="sr-only">Alex Vicente López</span>
+          <NameStack />
+        </h1>
+      </CorteStage>
     </section>
   );
 }

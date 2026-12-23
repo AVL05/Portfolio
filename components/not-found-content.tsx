@@ -25,25 +25,22 @@ export function NotFoundContent() {
       : "es";
 
   return (
-    <main id="main-content" className="utility-page grid min-h-screen place-items-center bg-background px-6 text-foreground">
-      <span aria-hidden="true" className="utility-code">404</span>
-      <div className="max-w-2xl border-l border-primary pl-6 sm:pl-10">
-        <p className="font-mono text-xs font-bold uppercase tracking-[.18em] text-primary">
-          {language === "es" ? "404 / No encontrada" : "404 / Not found"}
-        </p>
-        <h1 className="mt-5 text-5xl font-black leading-[.9] tracking-[-.05em] sm:text-7xl">
+    <main id="main-content" lang={language} className="utility-page">
+      <div className="utility-copy">
+        <p className="utility-code">404</p>
+        <h1 className="heading heading-large">
           {language === "es" ? "Página no encontrada." : "Page not found."}
         </h1>
-        <p className="mt-5 max-w-xl font-medium leading-relaxed text-muted-foreground">
+        <p>
           {language === "es"
-            ? "Esta ruta no forma parte del sistema."
-            : "This route is not part of the system."}
+            ? "La dirección no existe o ha cambiado. Los proyectos siguen en la portada."
+            : "This address does not exist or has changed. The projects are still on the home page."}
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={localizeHref("/", language)} className="inline-flex min-h-11 items-center bg-primary px-5 text-sm font-bold text-primary-foreground">
+        <div className="action-row">
+          <Link href={localizeHref("/", language)} className="button button-solid">
             {language === "es" ? "Volver al portfolio" : "Back to portfolio"}
           </Link>
-          <Link href={localizeHref("/#projects", language)} className="inline-flex min-h-11 items-center border border-border px-5 text-sm font-bold">
+          <Link href={localizeHref("/#projects", language)} className="button">
             {language === "es" ? "Ver proyectos" : "View projects"}
           </Link>
         </div>

@@ -4,6 +4,8 @@
  * Spanish is the default locale and lives at the root (no prefix).
  * English lives under `/en`.
  *
+ * Case studies live under `/proyectos/:slug` and `/en/projects/:slug`.
+ *
  * This module is intentionally dependency-free so it can run anywhere
  * (server components, client components, metadata, tests).
  */
@@ -15,8 +17,12 @@ interface RoutePair {
   en: string;
 }
 
+/** Slugs with a published case study. lib/projects.ts owns their content. */
+const CASE_ROUTES = ["lumaflow-studio", "racefinder", "echo-the-awakening", "raw-vives"];
+
 export const ROUTE_PAIRS: readonly RoutePair[] = [
   { es: "/", en: "/en" },
+  ...CASE_ROUTES.map((slug) => ({ es: `/proyectos/${slug}`, en: `/en/projects/${slug}` })),
 ];
 
 export const INDEXABLE_ES_PATHS: readonly string[] = ROUTE_PAIRS.map(
@@ -79,6 +85,10 @@ export function getAlternatePath(
   }
   if (EN_TO_ES.has(clean)) return `${clean}${hash}`;
   return null;
+}
+
+export function casePath(slug: string, locale: Locale): string {
+  return locale === "en" ? `/en/projects/${slug}` : `/proyectos/${slug}`;
 }
 
 /** Home page of a locale. */

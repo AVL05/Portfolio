@@ -1,9 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import { LanguageToggle } from "@/components/language-toggle";
-import { useLanguage, type Language } from "@/lib/language-context";
-import { localizeHref } from "@/lib/i18n-paths";
+import { localizeHref, type Locale } from "@/lib/i18n-paths";
 
 type LegalSubsection = {
   title: string;
@@ -18,7 +15,7 @@ type LegalSection = {
 };
 
 const copy: Record<
-  Language,
+  Locale,
   {
     back: string;
     title: string;
@@ -259,84 +256,38 @@ Unless stated otherwise, this website’s text, images, design, source code, and
   },
 };
 
-export function LegalPageContent() {
-  const { language } = useLanguage();
+export function LegalPageContent({ language }: { language: Locale }) {
   const content = copy[language];
 
   return (
-    <main id="main-content" className="legal-page relative min-h-screen bg-background px-4 pb-24 pt-28 sm:px-6 lg:px-8">
-      <div className="relative z-10 mx-auto max-w-3xl">
-        <div className="mb-12 flex items-center justify-between gap-4">
-          <Link href={localizeHref("/", language)} className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary">
-            <span className="h-px w-5 bg-current" />
-            {content.back}
-          </Link>
-          <LanguageToggle />
-        </div>
-
-        <header className="mb-14 space-y-4">
-          <h1 className="text-4xl font-black leading-[0.94] text-foreground sm:text-6xl">
-            {content.title}
-          </h1>
-          <p className="max-w-xl text-base font-medium leading-relaxed text-muted-foreground">
-            {content.description}
-          </p>
-        </header>
-
-        <nav aria-label={content.contents} className="mb-14 rounded-lg border border-border/60 bg-card/60 p-6">
-          <p className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            {content.contents}
-          </p>
-          <ul className="space-y-2">
-            {content.sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-                  {section.title}
-                </a>
-              </li>
+    <main id="main-content" tabIndex={-1} className="wrap legal-page">
+      <div className="legal-top">
+        <Link href={localizeHref("/", language)} className="text-button">{content.back}</Link>
+        <LanguageToggle />
+      </div>
+      <header>
+        <h1 className="heading heading-large">{content.title}</h1>
+        <p>{content.description}</p>
+      </header>
+      <nav aria-label={content.contents}>
+        <ul>
+          {content.sections.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
+        </ul>
+      </nav>
+      <div className="legal-sections">
+        {content.sections.map((section) => (
+          <section key={section.id} id={section.id}>
+            <h2>{section.title}</h2>
+            {section.content ? <p>{section.content}</p> : null}
+            {section.subsections?.map((subsection) => (
+              <article key={subsection.title}>
+                <h3>{subsection.title}</h3>
+                <p>{subsection.content}</p>
+              </article>
             ))}
-          </ul>
-        </nav>
-
-        <div className="space-y-16">
-          {content.sections.map((section) => (
-            <section key={section.id} id={section.id} className="scroll-mt-28 space-y-6">
-              <div className="flex items-center gap-4">
-                <span className="h-px max-w-12 flex-1 bg-primary/40" />
-                <h2 className="text-2xl font-black text-foreground sm:text-3xl">
-                  {section.title}
-                </h2>
-              </div>
-              {section.content ? (
-                <div className="rounded-lg border border-border/50 bg-card/40 p-6">
-                  <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                    {section.content}
-                  </p>
-                </div>
-              ) : null}
-              {section.subsections ? (
-                <div className="space-y-6">
-                  {section.subsections.map((subsection) => (
-                    <article key={subsection.title} className="rounded-lg border border-border/40 bg-card/30 p-6">
-                      <h3 className="mb-3 text-base font-bold text-foreground">
-                        {subsection.title}
-                      </h3>
-                      <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-                        {subsection.content}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          ))}
-        </div>
-
-        <footer className="mt-20 border-t border-border/40 pt-8 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-            &copy; 2026 Alex Vicente López · aleviclop.dev
-          </p>
-        </footer>
+          </section>
+        ))}
+        <p>&copy; 2026 Alex Vicente López, aleviclop.dev</p>
       </div>
     </main>
   );

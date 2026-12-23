@@ -5,7 +5,7 @@ import { NotFoundContent } from "@/components/not-found-content";
 
 export const metadata: Metadata = {
   title: "Página no encontrada",
-  description: "Esta ruta no forma parte del sistema.",
+  description: "La dirección no existe o ha cambiado.",
   robots: { index: false, follow: false },
 };
 
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
  */
 export default function GlobalNotFound() {
   return (
-    <html lang="es" data-theme="dark" className="scroll-smooth overflow-x-clip">
+    <html lang="es">
       <body
-        className={`portfolio-shell font-sans ${fontVariables} antialiased bg-background text-foreground overflow-x-clip`}
+        className={fontVariables}
       >
         <NotFoundContent />
       </body>

@@ -1,177 +1,215 @@
 {
-  "nav": {
-    "about": "About",
-    "experience": "Experience",
-    "projects": "Projects",
-    "contact": "Contact"
-  },
   "sections": {
-    "about": "About",
+    "about": "About me",
     "experience": "Experience",
     "projects": "Projects",
-    "skills": "Skills",
+    "skills": "Technologies",
     "education": "Education",
-    "contact": "Contact"
+    "contact": "Contact",
+    "process": "Method"
+  },
+  "navigation": {
+    "sections": "Sections",
+    "home": "Home",
+    "jump": "Go to…",
+    "palette": "Command palette",
+    "search": "Search commands",
+    "placeholder": "Search sections, projects…",
+    "open": "Open",
+    "navigate": "navigate",
+    "activate": "open",
+    "empty": "No results",
+    "results": "results",
+    "links": "Links",
+    "language": "Switch to Spanish",
+    "email": "Send an email",
+    "quick": "Quick access",
+    "menu": "Search",
+    "backHome": "Back to the home page"
   },
   "hero": {
     "portraitAlt": "Portrait of Alex Vicente López",
     "role": "Junior Full-Stack Web Developer",
-    "tagline": "React, Next.js, PHP and Laravel. Valencia.",
-    "location": "Valencia, Spain",
-    "availability": "Available · Valencia (on-site/hybrid) or remote",
+    "description": "I build whole web applications: the screen, the logic behind it, the data and the tests that hold it all up.",
+    "availability": "Available remotely from Spain · hybrid in Valencia",
     "work": "View projects",
-    "contact": "Email me",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "strataLabel": "Layers of the work. Press one to isolate it in the name.",
+    "strata": {
+      "interface": {
+        "name": "Interface",
+        "tools": "React, Next.js, Tailwind CSS"
+      },
+      "logic": {
+        "name": "Logic",
+        "tools": "PHP, Laravel, Python, FastAPI"
+      },
+      "data": {
+        "name": "Data",
+        "tools": "PostgreSQL, MySQL, SQLite"
+      },
+      "tests": {
+        "name": "Tests",
+        "tools": "Playwright, PHPUnit, Vitest"
+      }
+    }
   },
-  "about": {
-    "paragraphs": [
-      "During my internship at Burguet Sistemas, I worked with another developer on a desktop app for managing a car park. I also extended the company intranet with React, PHP and MySQL.",
-      "I've built three projects with public source code: a platform for restaurants, a CRM for photo and video studios, and my own photography archive.",
-      "I use AI as a development tool and verify the code with tests. I also published Premium Frontend Director, an open-source skill for improving interface design with coding agents."
-    ]
+  "brief": {
+    "title": "30-second overview",
+    "label": "In 30 seconds",
+    "prompt": "30-second overview",
+    "close": "Close",
+    "headline": "Alex Vicente, junior full-stack web developer.",
+    "location": "Valencia · remote from Spain, hybrid in Valencia · native Spanish and Valencian, B1 English",
+    "items": [
+      {
+        "title": "On a team.",
+        "text": "I helped build a parking app with React and Electron."
+      },
+      {
+        "title": "My own product.",
+        "text": "LumaFlow: React and Laravel, a public demo and AI that runs in the browser."
+      },
+      {
+        "title": "AI with human oversight.",
+        "text": "RaceFinder flags uncertain readings for review. ECHO validates each proposed change and asks for confirmation."
+      }
+    ],
+    "contact": "Let’s talk",
+    "short": "Overview"
   },
-  "skillsSummary": "I work across the interface, the API and database design. I use version control and tests to review changes.",
   "projects": {
     "live": "Live",
     "code": "Code",
-    "showMore": "Show more",
-    "hideMore": "Show less",
-    "otherLabel": "Other projects",
-    "featured": [
-      {
-        "slug": "sinergia",
-        "category": "Hospitality · Academic project",
-        "description": "Website for Aitana Mora González’s culinary project, with tasting menus, online reservations and a dashboard for the restaurant team.",
-        "evidence": []
-      },
-      {
-        "slug": "lumaflow-studio",
-        "category": "CRM · Progressive web app",
-        "description": "One place for a photo or video studio's workflow, from quotes and session planning to invoices and delivery through a private gallery. Includes a local AI assistant.",
-        "evidence": [
-          "56 backend tests",
-          "33 frontend tests"
-        ]
-      },
-      {
-        "slug": "raw-vives",
-        "category": "Photography archive · Bilingual site",
-        "description": "My photography archive, arranged into series you can filter and browse one image at a time. I generate the pages statically with Next.js.",
-        "evidence": []
-      }
-    ],
+    "origin": "Original project",
+    "openDemo": "Open demo",
+    "openSite": "Visit site",
+    "openCode": "View code",
+    "caseStudy": "Read the case",
+    "intro": "Four projects, opened layer by layer. Each has a full case: what I decided, what failed and what is still missing.",
+    "otherLabel": "More projects",
     "other": [
       {
-        "slug": "premium-frontend-director",
-        "title": "Premium Frontend Director",
-        "category": "Tool for coding agents",
-        "description": "Open-source (MIT) skill for coding agents that combines art direction, frontend implementation and evidence-based visual review."
+        "slug": "rokefort-mcp",
+        "title": "Rokefort MCP",
+        "status": "Experimental, private code",
+        "description": "Local MCP server that lets Codex and Claude Code check the state of a city in Cities: Skylines II. It only reads from the game. It adapts parts of CS2 MCP by nachocheesedog, under the MIT licence."
       },
       {
-        "slug": "echo-the-awakening",
-        "title": "ECHO: The Awakening",
-        "category": "Interactive experience · Science fiction",
-        "description": "Explore an abandoned facility and decide what its resident AI should preserve."
-      },
-      {
-        "slug": "api-hotel",
-        "title": "Hotel management API",
-        "category": "REST API",
-        "description": "PHP backend for managing hotel bookings, with an admin dashboard."
-      },
-      {
-        "slug": "dulces",
-        "title": "Christmas shop",
-        "category": "Online catalogue · Orders",
-        "description": "Catalogue of Spanish Christmas cakes and yule logs with an order enquiry form."
+        "slug": "sinergia",
+        "title": "Sinergia",
+        "status": "Academic",
+        "description": "Website, bookings and front-of-house dashboard for Aitana Mora González’s culinary project."
       },
       {
         "slug": "distrito-gourmet",
         "title": "Distrito Gourmet",
-        "category": "Web development capstone · DAW",
-        "description": "Customers can browse the menu, place an order and book a table. Staff run the restaurant through separate dashboards for the dining room, kitchen and administration."
+        "status": "Academic",
+        "description": "Menu, orders and bookings for a restaurant. My web development capstone."
       },
       {
-        "slug": "racefinder",
-        "title": "RaceFinder",
-        "category": "Local app · Sports photography",
-        "description": "Find your race photos by bib number. Import a folder and save the originals you select. Photos are processed on your device."
+        "slug": "premium-frontend-director",
+        "title": "Premium Frontend Director",
+        "status": "Open source",
+        "description": "A skill that guides coding agents through design, implementation and visual review."
+      },
+      {
+        "slug": "claude-dev-agents",
+        "title": "Claude Dev Agents",
+        "status": "Experimental",
+        "description": "Agents and skills for Claude Code, installed separately in each project."
+      },
+      {
+        "slug": "api-hotel",
+        "title": "Hotel management API",
+        "status": "Academic, in a pair",
+        "description": "PHP backend with an admin dashboard."
       }
     ]
   },
-  "experience": {
-    "experience_list": [
+  "process": {
+    "title": "AI proposes. I answer for the result.",
+    "intro": "I code with agents. What matters is what happens before asking for code and after receiving it.",
+    "steps": [
       {
-        "title": "Web Developer (internship)",
-        "company": "Burguet Sistemas SL",
-        "period": "Feb 2026 – May 2026",
-        "location": "Xirivella",
-        "highlights": [
-          "Worked in a team to build the parking app modules in React and Electron, from occupancy, payments and subscriptions to staff shifts, barriers and cameras.",
-          "Added features to the company intranet, designed database tables and fixed issues using React, PHP and MySQL.",
-          "Used Git and Bitbucket for version control."
-        ]
+        "name": "I write the rules",
+        "text": "What can be touched, what cannot and how we will know it is right. They live in the repository, in AGENTS.md."
       },
       {
-        "title": "IT Technician (internship)",
-        "company": "Ajuntament de Carlet",
-        "period": "Mar 2024 – Jun 2024",
-        "location": "Carlet",
-        "highlights": [
-          "Installation, configuration and maintenance of computers, networks and cabling.",
-          "User support and technical issue resolution."
-        ]
+        "name": "One agent implements",
+        "text": "Codex or Claude Code builds the task within those rules."
+      },
+      {
+        "name": "Another agent audits",
+        "text": "OpenCode or Gemini CLI looks for bugs and broken rules in the result."
+      },
+      {
+        "name": "I review and decide",
+        "text": "I read the diff, run the tests and approve what goes in."
       }
     ],
-    "education_list": [
+    "foundTitle": "What a review turns up",
+    "foundIntro": "Three real defects in RaceFinder, found and fixed with a test that keeps watch.",
+    "found": [
       {
-        "title": "Higher Vocational Diploma in Web Application Development (DAW)",
-        "institution": "IES Serra Perenxisa",
-        "period": "2024–2026",
-        "location": "Torrent",
-        "description": "Capstone project: Distrito Gourmet."
+        "title": "Deleted data was still on disk",
+        "text": "Face vectors survived in the SQLite journal. A test now searches for their bytes before and after deletion."
       },
       {
-        "title": "AWS Academy Cloud Foundations course",
-        "period": "2025–2026",
-        "description": "10 modules and 6 labs on identity, networking, compute, storage, databases, scaling and functions."
+        "title": "Consent was only a button",
+        "text": "The API enabled face analysis without asking. The server now rejects the request."
       },
       {
-        "title": "Vocational Diploma in IT Systems and Networks (SMR)",
-        "institution": "Enseñanzas Profesionales Sorolla",
-        "period": "2022–2024",
-        "location": "Valencia"
+        "title": "The check agreed with itself",
+        "text": "Each face was compared with an average that included it. It is now compared with the others."
       }
-    ]
+    ],
+    "report": "Read the validation report (Spanish)"
   },
+  "experience": [
+    {
+      "title": "Web Developer Intern",
+      "company": "Burguet Sistemas SL",
+      "period": "Feb – May 2026",
+      "location": "Xirivella",
+      "description": "Built a parking management app with another developer using React and Electron: payments, till and shifts. I also added intranet features with React, PHP and MySQL."
+    },
+    {
+      "title": "IT Technician Intern",
+      "company": "Ajuntament de Carlet",
+      "period": "Mar – Jun 2024",
+      "location": "Carlet",
+      "description": "Installed and maintained computers, networks and cabling, and provided user support."
+    }
+  ],
+  "education": [
+    {
+      "title": "Web Application Development (DAW)",
+      "detail": "IES Serra Perenxisa · 2024–2026"
+    },
+    {
+      "title": "AWS Academy Cloud Foundations",
+      "detail": "Course · 2025–2026"
+    },
+    {
+      "title": "Computer Systems and Networks (SMR)",
+      "detail": "Enseñanzas Profesionales Sorolla · 2022–2024"
+    }
+  ],
   "languages": {
     "title": "Languages",
-    "items": [
-      {
-        "name": "Spanish",
-        "level": "Native"
-      },
-      {
-        "name": "Valencian",
-        "level": "Native"
-      },
-      {
-        "name": "English",
-        "level": "B1"
-      }
-    ]
+    "detail": "Native Spanish and Valencian · B1 English"
   },
   "contact": {
-    "subtitle": "Shall we talk?",
-    "desc": "I'm looking for my first web developer role on a product team, in Valencia (on-site or hybrid) or remotely from Europe. If you think I could be a fit for your team, get in touch.",
+    "desc": "I’m looking for my first web developer role on a product team. If you think I could be a fit for your team, get in touch.",
     "form_name": "Your name",
     "form_email": "Your email",
     "form_message": "Your message",
     "form_placeholder_name": "Your name",
     "form_placeholder_email": "hello@example.com",
     "form_placeholder_message": "Tell me about the opportunity you have in mind or how I could fit your team...",
-    "form_btn_send": "SEND MESSAGE",
-    "form_btn_sending": "SENDING...",
+    "form_btn_send": "Send message",
+    "form_btn_sending": "Sending…",
     "form_success": "Message sent. I will get back to you soon.",
     "form_error": "Something went wrong. Please try again.",
     "form_error_network": "No connection or the request timed out. Check your connection and try again: your message is still in the form.",
@@ -183,6 +221,59 @@
     "form_error_name": "Enter a name with at least 2 characters.",
     "form_error_email": "Enter a valid email address, for example name@company.com.",
     "form_error_message": "Enter a message with at least 20 characters.",
-    "footer_built": "Designed and developed by Alex Vicente."
+    "footer_built": "Designed and developed by Alex Vicente.",
+    "heading": "Let’s talk",
+    "topicGroup": "Reason for getting in touch",
+    "subject": "Subject",
+    "mail": "Open in my email app",
+    "copy": "Copy",
+    "copied": "Email copied",
+    "copyFailed": "Email me at",
+    "form_title": "Contact form",
+    "legal": "Legal notice & privacy",
+    "topics": [
+      {
+        "label": "I have a role for you",
+        "subject": "Junior developer role",
+        "body": "Hi Alex, we have an opening that could be a good fit for you. Would you like to talk?"
+      },
+      {
+        "label": "Show me a project (15 min)",
+        "subject": "Project demo",
+        "body": "Hi Alex, I’d like to see one of your projects on a 15-minute call."
+      },
+      {
+        "label": "Something else",
+        "subject": "Getting in touch through your site",
+        "body": "Hi Alex, I saw your portfolio and wanted to get in touch…"
+      }
+    ]
+  },
+  "about": {
+    "title": "I work the whole section",
+    "text": [
+      "I follow each decision all the way down: what the person sees, which rule allows it, what gets stored and which test warns me if it breaks.",
+      "That is how I built a CRM for photographers, a race photo finder that reads bib numbers and a 3D escape room. Before that I set up networks and supported users, and during my web development internship I coded on a company team."
+    ],
+    "facts": [
+      {
+        "label": "Looking for",
+        "text": "My first web developer role"
+      },
+      {
+        "label": "Where",
+        "text": "Remote from Spain, hybrid in Valencia"
+      },
+      {
+        "label": "Languages",
+        "text": "Native Spanish and Valencian, B1 English"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Every technology, with the place I used it",
+    "ai": "AI",
+    "placement": "internship",
+    "site": "this portfolio"
   }
 }

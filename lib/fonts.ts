@@ -1,21 +1,16 @@
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Special_Gothic, Special_Gothic_Expanded_One } from "next/font/google";
 
-// Self-hosted by next/font at build time (no runtime request to Google).
-// One sans family for headings and reading; one mono for the wordmark and
-// metadata labels.
-const HankenSans = Hanken_Grotesk({
+const text = Special_Gothic({
   subsets: ["latin"],
-  variable: "--font-hanken",
+  variable: "--font-text",
   display: "swap",
 });
 
-const JetBrainsMono = JetBrains_Mono({
+const display = Special_Gothic_Expanded_One({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
 });
 
-export const fontVariables = `${HankenSans.variable} ${JetBrainsMono.variable}`;
+export const fontVariables = `${text.variable} ${display.variable}`;

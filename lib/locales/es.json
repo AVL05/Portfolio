@@ -1,177 +1,215 @@
 {
-  "nav": {
-    "about": "Sobre mí",
-    "experience": "Experiencia",
-    "projects": "Proyectos",
-    "contact": "Contacto"
-  },
   "sections": {
     "about": "Sobre mí",
     "experience": "Experiencia",
     "projects": "Proyectos",
-    "skills": "Habilidades",
-    "education": "Educación",
-    "contact": "Contacto"
+    "skills": "Tecnologías",
+    "education": "Formación",
+    "contact": "Contacto",
+    "process": "Método"
+  },
+  "navigation": {
+    "sections": "Secciones",
+    "home": "Inicio",
+    "jump": "Ir a…",
+    "palette": "Paleta de comandos",
+    "search": "Buscar un comando",
+    "placeholder": "Buscar secciones, proyectos…",
+    "open": "Abrir",
+    "navigate": "navegar",
+    "activate": "abrir",
+    "empty": "Sin resultados",
+    "results": "resultados",
+    "links": "Enlaces",
+    "language": "Cambiar a inglés",
+    "email": "Escribir un email",
+    "quick": "Accesos rápidos",
+    "menu": "Buscar",
+    "backHome": "Volver a la portada"
   },
   "hero": {
     "portraitAlt": "Retrato de Alex Vicente López",
     "role": "Desarrollador Web Full-Stack Junior",
-    "tagline": "React, Next.js, PHP y Laravel. Valencia.",
-    "location": "Valencia, España",
-    "availability": "Disponible · Valencia (presencial/híbrido) o remoto",
+    "description": "Construyo aplicaciones web enteras: la pantalla, la lógica que hay detrás, los datos y las pruebas que lo sostienen.",
+    "availability": "Disponible en remoto desde España · híbrido en Valencia",
     "work": "Ver proyectos",
-    "contact": "Escríbeme",
-    "cv": "Descargar CV"
+    "cv": "Descargar CV",
+    "strataLabel": "Capas del trabajo. Pulsa una para aislarla en el nombre.",
+    "strata": {
+      "interface": {
+        "name": "Interfaz",
+        "tools": "React, Next.js, Tailwind CSS"
+      },
+      "logic": {
+        "name": "Lógica",
+        "tools": "PHP, Laravel, Python, FastAPI"
+      },
+      "data": {
+        "name": "Datos",
+        "tools": "PostgreSQL, MySQL, SQLite"
+      },
+      "tests": {
+        "name": "Pruebas",
+        "tools": "Playwright, PHPUnit, Vitest"
+      }
+    }
   },
-  "about": {
-    "paragraphs": [
-      "En mis prácticas en Burguet Sistemas trabajé con otro desarrollador en una aplicación de escritorio para gestionar un parking. También amplié la intranet de la empresa con React, PHP y MySQL.",
-      "Fuera de las prácticas, he construido tres proyectos con código público: una plataforma para restaurantes, un CRM para estudios de foto y vídeo y mi propio archivo fotográfico.",
-      "Uso la IA como herramienta de desarrollo y valido el código con pruebas. También publiqué Premium Frontend Director, una skill de código abierto para mejorar el diseño de interfaces con agentes de programación."
-    ]
-  },
-  "skillsSummary": "Trabajo desde la interfaz hasta la API y el diseño de la base de datos. Uso control de versiones y pruebas para revisar los cambios.",
-  "projects": {
-    "live": "Live",
-    "code": "Code",
-    "showMore": "Ver más",
-    "hideMore": "Ver menos",
-    "otherLabel": "Otros proyectos",
-    "featured": [
+  "brief": {
+    "title": "Resumen en 30 segundos",
+    "label": "En 30 segundos",
+    "prompt": "Resumen en 30 segundos",
+    "close": "Cerrar",
+    "headline": "Alex Vicente, desarrollador web full-stack junior.",
+    "location": "Valencia · remoto desde España, híbrido en Valencia · Español y valenciano nativos, inglés B1",
+    "items": [
       {
-        "slug": "sinergia",
-        "category": "Restauración · Proyecto académico",
-        "description": "Web para el proyecto gastronómico de Aitana Mora González, con menús degustación, reservas online y un panel de gestión para el equipo de sala.",
-        "evidence": []
+        "title": "En empresa.",
+        "text": "Desarrollé en equipo una aplicación de parking con React y Electron."
       },
       {
-        "slug": "lumaflow-studio",
-        "category": "CRM · Aplicación web progresiva",
-        "description": "Reúne en un solo lugar el trabajo de un estudio de foto y vídeo: desde el presupuesto y la planificación de la sesión hasta la factura y la entrega en una galería privada. Incluye asistencia con IA local.",
-        "evidence": [
-          "56 tests de backend",
-          "33 tests de frontend"
-        ]
+        "title": "Producto propio.",
+        "text": "LumaFlow: React y Laravel, demo pública e IA que se ejecuta en el navegador."
       },
       {
-        "slug": "raw-vives",
-        "category": "Archivo fotográfico · Web bilingüe",
-        "description": "Mi archivo de fotografía, organizado en series que se pueden filtrar y recorrer imagen por imagen. Genero las páginas de forma estática con Next.js.",
-        "evidence": []
+        "title": "IA con control.",
+        "text": "En RaceFinder las lecturas dudosas se revisan; en ECHO cada cambio propuesto se valida y se confirma."
       }
     ],
+    "contact": "Hablemos",
+    "short": "Resumen"
+  },
+  "projects": {
+    "live": "Demo",
+    "code": "Código",
+    "origin": "Proyecto original",
+    "openDemo": "Abrir demo",
+    "openSite": "Visitar la web",
+    "openCode": "Ver código",
+    "caseStudy": "Ver el caso",
+    "intro": "Cuatro proyectos abiertos por capas. Cada uno tiene su caso completo, con lo que decidí, lo que falló y lo que falta.",
+    "otherLabel": "Más proyectos",
     "other": [
       {
-        "slug": "premium-frontend-director",
-        "title": "Premium Frontend Director",
-        "category": "Herramienta para agentes",
-        "description": "Skill de código abierto (MIT) para agentes de programación que combina dirección artística, implementación frontend y revisión visual verificable."
+        "slug": "rokefort-mcp",
+        "title": "Rokefort MCP",
+        "status": "Experimental, código privado",
+        "description": "Servidor MCP local que permite a Codex y Claude Code consultar el estado de una ciudad de Cities: Skylines II. En la partida solo lee. Adapta partes de CS2 MCP, de nachocheesedog, con licencia MIT."
       },
       {
-        "slug": "echo-the-awakening",
-        "title": "ECHO: The Awakening",
-        "category": "Experiencia interactiva · Ciencia ficción",
-        "description": "Explora una instalación abandonada y decide qué debe preservar su inteligencia artificial."
-      },
-      {
-        "slug": "api-hotel",
-        "title": "API de gestión hotelera",
-        "category": "API REST",
-        "description": "Backend en PHP para gestionar reservas hoteleras, con un panel de administración."
-      },
-      {
-        "slug": "dulces",
-        "title": "Tienda navideña",
-        "category": "Catálogo web · Encargos",
-        "description": "Catálogo de roscones y troncos de Navidad con un formulario para consultar encargos."
+        "slug": "sinergia",
+        "title": "Sinergia",
+        "status": "Académico",
+        "description": "Web, reservas y panel de sala para el proyecto gastronómico de Aitana Mora González."
       },
       {
         "slug": "distrito-gourmet",
         "title": "Distrito Gourmet",
-        "category": "Proyecto de fin de ciclo · DAW",
-        "description": "Una web donde los clientes consultan la carta, hacen pedidos y reservan mesa. El personal gestiona la operación desde paneles separados para sala, cocina y administración."
+        "status": "Académico",
+        "description": "Carta, pedidos y reservas de un restaurante. Mi proyecto final de DAW."
       },
       {
-        "slug": "racefinder",
-        "title": "RaceFinder",
-        "category": "Aplicación local · Fotografía deportiva",
-        "description": "Encuentra tus fotos de una carrera por número de dorsal. Importa una carpeta y guarda los originales que elijas. Las fotos se procesan en tu equipo."
+        "slug": "premium-frontend-director",
+        "title": "Premium Frontend Director",
+        "status": "Código abierto",
+        "description": "Skill que guía a los agentes de programación en diseño, implementación y revisión visual."
+      },
+      {
+        "slug": "claude-dev-agents",
+        "title": "Claude Dev Agents",
+        "status": "Experimental",
+        "description": "Agentes y skills para Claude Code que se instalan por separado en cada proyecto."
+      },
+      {
+        "slug": "api-hotel",
+        "title": "API de gestión hotelera",
+        "status": "Académico, en pareja",
+        "description": "Backend en PHP con panel de administración."
       }
     ]
   },
-  "experience": {
-    "experience_list": [
+  "process": {
+    "title": "La IA propone. Yo respondo del resultado.",
+    "intro": "Programo con agentes. Lo que cuenta es lo que pasa antes de pedir código y después de recibirlo.",
+    "steps": [
       {
-        "title": "Desarrollador Web (prácticas)",
-        "company": "Burguet Sistemas SL",
-        "period": "feb 2026 – may 2026",
-        "location": "Xirivella",
-        "highlights": [
-          "Desarrollé en equipo los módulos de la aplicación de parking con React y Electron: desde la ocupación, los cobros y los abonos hasta los turnos, las barreras y las cámaras.",
-          "Añadí funciones a la intranet corporativa, diseñé tablas y resolví incidencias con React, PHP y MySQL.",
-          "Usé Git y Bitbucket para el control de versiones."
-        ]
+        "name": "Escribo las reglas",
+        "text": "Qué se puede tocar, qué no y cómo se sabrá que está bien. Viven en el repositorio, en AGENTS.md."
       },
       {
-        "title": "Técnico informático (prácticas)",
-        "company": "Ajuntament de Carlet",
-        "period": "mar 2024 – jun 2024",
-        "location": "Carlet",
-        "highlights": [
-          "Instalación, configuración y mantenimiento de equipos, redes y cableado.",
-          "Soporte a usuarios y resolución de incidencias técnicas."
-        ]
+        "name": "Un agente implementa",
+        "text": "Codex o Claude Code desarrollan la tarea dentro de esas reglas."
+      },
+      {
+        "name": "Otro agente audita",
+        "text": "OpenCode o Gemini CLI buscan errores e incumplimientos sobre el resultado."
+      },
+      {
+        "name": "Yo reviso y decido",
+        "text": "Leo las diferencias, ejecuto las pruebas y autorizo lo que entra."
       }
     ],
-    "education_list": [
+    "foundTitle": "Lo que aparece al revisar",
+    "foundIntro": "Tres defectos reales de RaceFinder, encontrados y corregidos con una prueba que los vigila.",
+    "found": [
       {
-        "title": "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)",
-        "institution": "IES Serra Perenxisa",
-        "period": "2024–2026",
-        "location": "Torrent",
-        "description": "Proyecto de fin de ciclo: Distrito Gourmet."
+        "title": "El dato borrado seguía en disco",
+        "text": "Los vectores faciales sobrevivían en el diario de SQLite. Ahora una prueba busca sus bytes antes y después de borrar."
       },
       {
-        "title": "Curso de AWS Academy Cloud Foundations",
-        "period": "2025–2026",
-        "description": "10 módulos y 6 laboratorios sobre identidad, redes, cómputo, almacenamiento, bases de datos, escalado y funciones."
+        "title": "El consentimiento era solo un botón",
+        "text": "La API activaba el análisis facial sin pedirlo. Ahora el servidor rechaza la petición."
       },
       {
-        "title": "Técnico en Sistemas Microinformáticos y Redes (SMR)",
-        "institution": "Enseñanzas Profesionales Sorolla",
-        "period": "2022–2024",
-        "location": "Valencia"
+        "title": "La comprobación se daba la razón",
+        "text": "Cada cara se comparaba con una media que la incluía. Ahora se compara con el resto."
       }
-    ]
+    ],
+    "report": "Leer el informe de validación"
   },
+  "experience": [
+    {
+      "title": "Desarrollador Web (prácticas)",
+      "company": "Burguet Sistemas SL",
+      "period": "Feb – May 2026",
+      "location": "Xirivella",
+      "description": "Desarrollé con otro compañero una aplicación de gestión de parking con React y Electron: cobros, caja y turnos. También añadí funciones a la intranet con React, PHP y MySQL."
+    },
+    {
+      "title": "Técnico informático (prácticas)",
+      "company": "Ajuntament de Carlet",
+      "period": "Mar – Jun 2024",
+      "location": "Carlet",
+      "description": "Instalación y mantenimiento de equipos, redes y cableado, y soporte a usuarios."
+    }
+  ],
+  "education": [
+    {
+      "title": "Desarrollo de Aplicaciones Web (DAW)",
+      "detail": "IES Serra Perenxisa · 2024–2026"
+    },
+    {
+      "title": "AWS Academy Cloud Foundations",
+      "detail": "Curso · 2025–2026"
+    },
+    {
+      "title": "Sistemas Microinformáticos y Redes (SMR)",
+      "detail": "Enseñanzas Profesionales Sorolla · 2022–2024"
+    }
+  ],
   "languages": {
     "title": "Idiomas",
-    "items": [
-      {
-        "name": "Español",
-        "level": "Nativo"
-      },
-      {
-        "name": "Valenciano",
-        "level": "Nativo"
-      },
-      {
-        "name": "Inglés",
-        "level": "B1"
-      }
-    ]
+    "detail": "Español y valenciano nativos · Inglés B1"
   },
   "contact": {
-    "subtitle": "¿Hablamos?",
-    "desc": "Busco mi primer puesto como desarrollador web en un equipo de producto, en Valencia (presencial o híbrido) o en remoto desde Europa. Si crees que puedo encajar en tu equipo, escríbeme.",
+    "desc": "Busco mi primer puesto como desarrollador web en un equipo de producto. Si crees que puedo encajar en tu equipo, escríbeme.",
     "form_name": "Tu nombre",
     "form_email": "Tu email",
     "form_message": "Tu mensaje",
     "form_placeholder_name": "Tu nombre",
     "form_placeholder_email": "hola@ejemplo.com",
     "form_placeholder_message": "Cuéntame qué oportunidad tienes en mente o en qué puedo encajar en tu equipo...",
-    "form_btn_send": "ENVIAR MENSAJE",
-    "form_btn_sending": "ENVIANDO...",
+    "form_btn_send": "Enviar mensaje",
+    "form_btn_sending": "Enviando…",
     "form_success": "Mensaje enviado. Te responderé pronto.",
     "form_error": "Algo salió mal. Inténtalo de nuevo.",
     "form_error_network": "No hay conexión o el envío tardó demasiado. Revisa tu conexión e inténtalo de nuevo: tu mensaje sigue en el formulario.",
@@ -183,6 +221,59 @@
     "form_error_name": "Escribe un nombre de al menos 2 caracteres.",
     "form_error_email": "Introduce un email válido, por ejemplo nombre@empresa.com.",
     "form_error_message": "Escribe un mensaje de al menos 20 caracteres.",
-    "footer_built": "Diseñado y desarrollado por Alex Vicente."
+    "footer_built": "Diseñado y desarrollado por Alex Vicente.",
+    "heading": "Hablemos",
+    "topicGroup": "Motivo del mensaje",
+    "subject": "Asunto",
+    "mail": "Abrir en mi correo",
+    "copy": "Copiar",
+    "copied": "Correo copiado",
+    "copyFailed": "Escríbeme a",
+    "form_title": "Formulario de contacto",
+    "legal": "Aviso legal y privacidad",
+    "topics": [
+      {
+        "label": "Tengo un puesto para ti",
+        "subject": "Puesto de desarrollador junior",
+        "body": "Hola, Alex. Tenemos una vacante que puede encajar contigo. ¿Hablamos?"
+      },
+      {
+        "label": "Enséñame un proyecto (15 min)",
+        "subject": "Demo de un proyecto",
+        "body": "Hola, Alex. Me gustaría que me enseñaras uno de tus proyectos en una llamada de 15 minutos."
+      },
+      {
+        "label": "Otra cosa",
+        "subject": "Contacto desde tu web",
+        "body": "Hola, Alex. He visto tu portfolio y quería comentarte…"
+      }
+    ]
+  },
+  "about": {
+    "title": "Trabajo el corte entero",
+    "text": [
+      "Sigo cada decisión hasta abajo: qué ve la persona, qué regla lo permite, qué queda guardado y qué prueba avisa si se rompe.",
+      "Así he construido un CRM para fotógrafos, un buscador de fotos por dorsal y un escape room en 3D. Antes monté redes y di soporte a usuarios, y en mis prácticas de DAW programé en equipo para una empresa."
+    ],
+    "facts": [
+      {
+        "label": "Busco",
+        "text": "Mi primer puesto como desarrollador web"
+      },
+      {
+        "label": "Dónde",
+        "text": "Remoto desde España, híbrido en Valencia"
+      },
+      {
+        "label": "Idiomas",
+        "text": "Español y valenciano nativos, inglés B1"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Cada tecnología, con el sitio donde la he usado",
+    "ai": "IA",
+    "placement": "prácticas",
+    "site": "este portfolio"
   }
 }

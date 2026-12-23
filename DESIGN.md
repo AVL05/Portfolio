@@ -1,112 +1,56 @@
 ---
-name: Alex Vicente Portfolio: Framed Column
-description: A dark-first, single-column professional profile with a photographic cover, numbered chapters and one copper accent
+name: Alex Vicente Portfolio
+description: Full-stack work shown as a cross-section. The name, every project and the page itself open by layers.
 colors:
-  dark:
-    background: "#0f0e0d"
-    surface: "#161513"
-    foreground: "#ece8e1"
-    foreground-soft: "#cfc9bf"
-    muted: "#9d968c"
-    faint: "#8f887e"
-    border: "#2a2724"
-    input: "#7a7368"
-    primary: "#e0956a"
-    on-primary: "#0f0e0d"
-    destructive: "#ff9f8f"
-  light:
-    background: "#f6f3ee"
-    surface: "#efebe4"
-    foreground: "#1a1814"
-    foreground-soft: "#3a352e"
-    muted: "#5f584e"
-    faint: "#6a6359"
-    border: "#d9d3c8"
-    input: "#8a8377"
-    primary: "#8f4a24"
-    on-primary: "#ffffff"
-    destructive: "#b3261e"
+  background: "#e6ebe8"
+  foreground: "#101614"
+  interface: "#ff5a1f"
+  logic: "#b8b0f6"
+  data: "#114d3d"
+  tests: "#ede750"
 typography:
-  display:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 5.3vw, 3.25rem)"
-    fontWeight: 600
-    lineHeight: 1.06
-    letterSpacing: "-0.05em"
-  body:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    lineHeight: 1.65
-  label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 500
-    letterSpacing: "0.1em"
-rounded:
-  control: "0.5rem"
-  card: "0.75rem"
-  pill: "999px"
-spacing:
-  column: "56rem"
-  columnPad: "clamp(1.25rem, 5vw, 2.5rem)"
-  header: "3.75rem"
-  target: "2.75rem"
-components:
-  pill-primary:
-    backgroundColor: "{colors.dark.primary}"
-    textColor: "{colors.dark.on-primary}"
-    rounded: "{rounded.pill}"
-    minHeight: "2.75rem"
-  pill-secondary:
-    border: "1px solid foreground 28%"
-    rounded: "{rounded.pill}"
-    minHeight: "2.75rem"
+  display: "Special Gothic Expanded One"
+  body: "Special Gothic, 400 to 700"
 ---
 
-# Design System: Framed Column
+# Design System
 
-## Overview
+## Concept
 
-**Creative direction.** A single centered column (896 px) framed by thin vertical rules on wide screens and edge to edge on phones. The home reads like a personal profile and a portfolio of work: a photograph and portrait introduce Alex, numbered chapters tell the story, and each featured project explains what it does before listing its stack.
+The identity is called Corte, a cross-section. Full-stack work has layers, so the design cuts through them. Each layer has one colour and one hatch everywhere: interface (persimmon, plain), logic (lilac, ruled), data (bottle green, dotted), AI (ink, dotted) and tests (citron, diagonal).
 
-**Direction explored.** The profile format gives both the person and the work room. Shubham and Paras informed the cover-and-portrait composition. Prathm and Anuzx informed the compact professional history.
+It appears three times, and only there:
 
-**Cover source.** `public/portfolio-cover.webp` is an optimized crop of Alex Vicente’s photograph from the raw.vives archive (`alexgallery/public/photos/raw/53.webp`). The credit links to the published archive. The profile portrait has its own alternative text.
+1. **The name.** Four extruded slabs. They open on load, follow the pointer, separate with the scroll, and the key below isolates one of them.
+2. **The projects.** Each real screenshot lies on the layers that support it and opens as it enters the screen. The screenshot stands up when its case opens.
+3. **The page.** Sections go down through the layers: method on lilac, experience on green, contact on citron. Each one shows its hatched edge on top.
 
-**Themes.** Dark is the default and the no-JavaScript state. Light is chosen with the header toggle and stored in `localStorage` (`theme`); an inline head script applies it before first paint. Tokens switch on `[data-theme]` in `app/globals.css`.
+## Rules
 
-**One accent.** Copper: `#e0956a` on dark, `#8f4a24` on light. All text pairs meet WCAG AA (measured: foreground 15.8:1 and 16.0:1, muted 6.6:1 and 6.3:1, primary on background 8.0:1 and 6.0:1, on-primary 8.0:1 and 6.6:1). Input borders are at least 3:1 against their surface.
+- Tokens live in `app/globals.css`. `lib/design.ts` repeats the colours that JavaScript needs. Change both together.
+- Colour always means a layer. Persimmon also marks the main action. Do not use it for text on the light ground, where its contrast is too low.
+- Display type is for names and headings. There is no monospaced type.
+- Depth is solid: side walls and hard steps. Avoid blur, glass, gradients and glows. Corners are 3 to 4 px on controls and square on slabs.
+- One axonometric view for everything, defined in `lib/corte.ts`. The CSS and WebGL versions of the name read the same numbers.
 
-## Typography
+## The name
 
-Hanken Grotesk for headings and reading, JetBrains Mono for the wordmark, section strips, dates and metadata. Both are self-hosted through `next/font` with `display: swap`. No serif.
+The server renders it in CSS, so it needs neither JavaScript nor a GPU. `components/corte/corte-scene.ts` then replaces it with a WebGL2 version of the same view that adds shadows and hatching. It has no library, draws only when something changes, stops off screen and lowers its resolution once if the device is slow. Reduced motion, data saving, a slow software renderer or a lost context keep the CSS version.
 
-## Layout
-
-- `.site-column` holds header content, main and footer at `--column-width`.
-- `.section-strip` (number and heading) and `.section-body` (padding `--column-pad`) make up every numbered section; `Section` in `components/section.tsx` is the only way to add one.
-- Section ids are stable anchors used by redirects and the command palette: `about`, `experience`, `projects`, `skills`, `education`, `contact`. The `other` anchor targets the secondary project list inside Projects.
-- Header: wordmark `aleviclop.dev`, links from 768 px (a modal menu below), palette button from 480 px, theme toggle and ES/EN switch.
-
-## Components
-
-- **Pills** (`.pill`, `.pill-primary`, `.pill-secondary`): icon plus label, 44 px minimum height.
-- **Featured project rows:** thumbnail, category, title, a short account of what the project does, optional verified evidence, technology chips, and direct links to the demo when available and source code. Thumbnail and text sit side by side from 640 px and stack below.
-- **Secondary projects:** use the same card layout inside a native disclosure under the featured work. The control works with a keyboard and without JavaScript.
-- **Chips** (`tech-chip`): single-colour brand icons (`react-icons/si`) in `currentColor`, so the page keeps one accent.
-- **Command palette:** `Ctrl+K` / `⌘K`; native modal dialog with a combobox and listbox (see `components/command-palette.tsx`).
-- **Forms:** bordered fields, visible labels, inline errors with text (colour is never the only signal).
+If the name, typeface or line spacing changes, run `scripts/build-name-field.mjs` and copy the printed numbers into `lib/corte.ts`.
 
 ## Motion
 
-Budget: soft section entrances (CSS and one IntersectionObserver in `components/reveal.tsx`), a 280 ms colour cross-fade on theme change, hover, focus and press states, and the palette opening. All of it is gated on `prefers-reduced-motion: no-preference`.
+- Movement separates or joins layers. Nothing fades in on scroll, and content never waits for an animation.
+- Projects open with CSS scroll-driven animations. Browsers without them show the stack open.
+- Cases use React view transitions. Reduced motion removes all of the above and smooth scrolling.
 
-## Accessibility
+## Layout
 
-WCAG 2.2 AA target. One `h1`, then `h2` per section and `h3` inside. Skip link first. Visible focus (2 px copper outline). Targets of at least 44 px. During the redesign, the home was checked in Chromium in both languages and themes at 375, 390, 768, 1440 and 1920 px. The current browser suite exercises the public project, language and CV flow on desktop and mobile.
+- The content width is 1392 px with a fluid gutter. The header is sticky.
+- At 900 px and below, grids stack and a bottom bar holds projects, experience, contact and search. It respects the safe area.
+- Controls are at least 44 px high. Focus rings use the ink of the current ground.
 
-## Do not
+## Social images
 
-- Add a second accent colour, gradients, glass or glow.
-- Advertise skills or tools that are not in the CV and the repositories.
-- Hide content behind motion: everything is in the markup and readable without JavaScript.
+`scripts/build-social-images.mjs` renders `public/og/` and the icons from the running site. Run it after changing the hero, a project screenshot or its layers.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomeClient } from "@/components/home-client";
+import { HomePage } from "@/components/home-page";
 import { buildPageMetadata, profilePageJsonLd, SITE_URL, EN_SITE_DESCRIPTION, EN_SITE_TITLE } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
@@ -21,6 +21,6 @@ export default function EnglishHome() {
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
-    <HomeClient />
+    <HomePage language="en" />
   </>;
 }

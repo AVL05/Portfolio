@@ -46,9 +46,11 @@ test("hrefs never leak across locales", () => {
   assert.equal(paths.localizeHref("/legal", "es"), "/legal");
 });
 
-test("only the two home pages are indexable", () => {
-  assert.deepEqual([...paths.INDEXABLE_ES_PATHS], ["/"]);
-  assert.deepEqual([...paths.INDEXABLE_EN_PATHS], ["/en"]);
+test("home pages and case studies are indexable, legal pages are not", () => {
+  const slugs = JSON.parse(read("lib/locales/cases.es.json")).items.map(({ slug }) => slug);
+  assert.deepEqual([...paths.INDEXABLE_ES_PATHS], ["/", ...slugs.map((slug) => `/proyectos/${slug}`)]);
+  assert.deepEqual([...paths.INDEXABLE_EN_PATHS], ["/en", ...slugs.map((slug) => `/en/projects/${slug}`)]);
+  assert.equal(paths.getAlternatePath("/proyectos/racefinder", "en"), "/en/projects/racefinder");
 });
 
 function keysOf(value, prefix = "") {
@@ -60,14 +62,16 @@ function keysOf(value, prefix = "") {
 }
 
 test("Spanish and English locale files have the same keys", () => {
-  const es = new Set(keysOf(JSON.parse(read("lib/locales/es.json"))));
-  const en = new Set(keysOf(JSON.parse(read("lib/locales/en.json"))));
-  assert.deepEqual([...es].filter((key) => !en.has(key)), []);
-  assert.deepEqual([...en].filter((key) => !es.has(key)), []);
+  for (const prefix of ["", "cases."]) {
+    const es = new Set(keysOf(JSON.parse(read(`lib/locales/${prefix}es.json`))));
+    const en = new Set(keysOf(JSON.parse(read(`lib/locales/${prefix}en.json`))));
+    assert.deepEqual([...es].filter((key) => !en.has(key)), []);
+    assert.deepEqual([...en].filter((key) => !es.has(key)), []);
+  }
 });
 
 test("locale files contain no empty strings", () => {
-  for (const file of ["es", "en"]) {
+  for (const file of ["es", "en", "cases.es", "cases.en"]) {
     const data = JSON.parse(read(`lib/locales/${file}.json`));
     const empty = [];
     (function walk(node, trail) {

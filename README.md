@@ -1,10 +1,13 @@
 # Portfolio de Alex Vicente López
 
-Desarrollador Web Full-Stack Junior en Valencia. En este portfolio reúno mi experiencia, mi CV y tres proyectos con código público. La web está en español e inglés. [Portfolio](https://www.aleviclop.dev) · [LinkedIn](https://www.linkedin.com/in/aleviclop/) · [Contacto](mailto:alexviclop@gmail.com)
+Desarrollador Web Full-Stack Junior en Valencia. Este portfolio reúne mis proyectos, mi forma de trabajar, mi experiencia y mi CV, en español e inglés. [Portfolio](https://www.aleviclop.dev) · [LinkedIn](https://www.linkedin.com/in/aleviclop/) · [Contacto](mailto:alexviclop@gmail.com)
 
-- **Distrito Gourmet** reúne la carta, los pedidos, las reservas y la gestión de restaurante. [Código](https://github.com/AVL05/distrito-gourmet)
-- **LumaFlow Studio** organiza el trabajo de un estudio de fotografía y vídeo, desde los presupuestos hasta las galerías privadas. [Código](https://github.com/AVL05/lumaflow-studio)
-- **raw.vives** presenta mi archivo fotográfico bilingüe, con series, filtros y fichas individuales. [Código](https://github.com/AVL05/alexgallery)
+Cuatro proyectos tienen su caso de estudio:
+
+- **LumaFlow Studio**, un CRM para estudios de foto y vídeo. [Código](https://github.com/AVL05/lumaflow-studio)
+- **RaceFinder**, un buscador local de fotos de carreras por dorsal. [Código](https://github.com/AVL05/RaceFinder)
+- **ECHO: The Awakening**, un escape room 3D en el navegador. [Código](https://github.com/AVL05/echo-the-awakening)
+- **raw.vives**, mi archivo fotográfico. [Código](https://github.com/AVL05/raw.vives)
 
 ## Desarrollo local
 
@@ -23,8 +26,9 @@ El formulario usa `WEB3FORMS_ACCESS_KEY` desde el servidor. Configúrala en `.en
 ## Mantenimiento
 
 - `app/` contiene las rutas, los metadatos y la API de contacto. `components/` contiene las secciones.
-- `lib/locales/` contiene los textos. Actualiza el español y el inglés juntos. Las equivalencias de rutas se mantienen en `lib/i18n-paths.ts` y el SEO en `lib/seo.ts`.
-- `public/` contiene el CV y las imágenes de portada. Mantén las miniaturas optimizadas y sus textos alternativos en ambos idiomas.
+- `lib/locales/` contiene los textos, con los casos en `cases.es.json` y `cases.en.json`. Actualiza el español y el inglés juntos. Las equivalencias de rutas se mantienen en `lib/i18n-paths.ts` y el SEO en `lib/seo.ts`.
+- `components/corte/` contiene el nombre por capas, en CSS y en WebGL. Los dos leen su geometría de `lib/corte.ts`.
+- `public/` contiene el CV, las capturas (`work/`) y las imágenes sociales (`og/`). Estas últimas se generan con `scripts/build-social-images.mjs`.
 - Los criterios de contenido, diseño y trabajo se documentan en [PRODUCT.md](PRODUCT.md), [DESIGN.md](DESIGN.md) y [AGENTS.md](AGENTS.md).
 
 ```bash
@@ -36,7 +40,7 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-Las pruebas cubren el contacto con envío simulado, el sitemap y el recorrido por los proyectos, el cambio de idioma y la descarga del CV.
+Las pruebas cubren el contacto con envío simulado, el SEO de todas las páginas, los casos de estudio, el cambio de idioma, la descarga del CV, el teclado, el movimiento reducido y la portada sin JavaScript.
 
 ## Publicación
 

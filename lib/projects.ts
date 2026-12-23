@@ -1,128 +1,81 @@
+import type { Locale } from "@/lib/i18n-paths";
 import { RAW_VIVES_URL } from "@/lib/site";
 
-/**
- * Structural project data (links, media, stack). Copy lives in the locale
- * files under `projects`, joined by `slug`. Only claims that can be checked:
- * a `live` URL exists only when the demo is published and answering.
- */
-export interface Project {
-  slug: string;
-  image: string;
+export interface ProjectImage {
+  src: string;
   width: number;
   height: number;
-  tech: string[];
+}
+
+type LiveLink = string | Record<Locale, string>;
+
+interface Project {
+  slug: string;
+  tech: readonly string[];
   code?: string;
-  live?: string;
+  live?: LiveLink;
+  /** Project whose code this one adapts, credited next to it. */
+  origin?: { name: string; href: string };
 }
 
-interface FeaturedProject extends Project {
-  slug: "sinergia" | "lumaflow-studio" | "raw-vives";
+export interface FeaturedProject extends Project {
   title: string;
+  image: ProjectImage;
+  /** Same order as the captions in lib/locales/cases.*.json. */
+  gallery: readonly ProjectImage[];
 }
 
+const capture = (file: string, width = 1440, height = 900): ProjectImage => ({ src: `/work/${file}.webp`, width, height });
+
+/** Projects with a case study, in display order. Slugs are public URLs. */
 export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
-  {
-    slug: "sinergia",
-    title: "Sinergia",
-    image: "/projects/sinergia.webp",
-    width: 400,
-    height: 291,
-    tech: ["React 19", "Laravel", "PostgreSQL"],
-    live: "https://sinergia.aleviclop.dev/",
-  },
   {
     slug: "lumaflow-studio",
     title: "LumaFlow Studio",
-    image: "/projects/lumaflow-studio.png",
-    width: 1254,
-    height: 1254,
-    tech: ["React 19", "Laravel", "MySQL", "Sanctum"],
+    image: capture("lumaflow"),
+    gallery: [capture("lumaflow-calendar", 1600), capture("lumaflow-quotes", 1600), capture("lumaflow-ai", 1600)],
+    tech: ["React 19", "Laravel", "PostgreSQL", "Tailwind CSS", "WebLLM", "Docker"],
     code: "https://github.com/AVL05/lumaflow-studio",
-    // No live demo is published for LumaFlow, so no Live link is shown.
+    live: "https://lumaflow.aleviclop.dev/demo",
+  },
+  {
+    slug: "racefinder",
+    title: "RaceFinder",
+    image: capture("racefinder", 1152, 720),
+    gallery: [],
+    tech: ["React", "Python", "FastAPI", "SQLite", "ONNX Runtime"],
+    code: "https://github.com/AVL05/RaceFinder",
+  },
+  {
+    slug: "echo-the-awakening",
+    title: "ECHO: The Awakening",
+    image: capture("echo"),
+    gallery: [capture("echo-lab"), capture("echo-core")],
+    tech: ["React 19", "Three.js", "WebGPU", "WebLLM", "Zustand"],
+    code: "https://github.com/AVL05/echo-the-awakening",
+    live: "https://echo-the-awakening.pages.dev/",
   },
   {
     slug: "raw-vives",
     title: "raw.vives",
-    image: "/projects/raw-vives.png",
-    width: 1254,
-    height: 1254,
-    tech: ["Next.js", "Tailwind CSS", "GSAP"],
-    code: "https://github.com/AVL05/alexgallery",
-    live: RAW_VIVES_URL,
+    image: capture("rawvives"),
+    gallery: [capture("rawvives-archive"), capture("rawvives-detail")],
+    tech: ["Next.js", "Tailwind CSS", "GSAP", "Three.js", "Cloudflare Pages"],
+    code: "https://github.com/AVL05/raw.vives",
+    live: { es: `${RAW_VIVES_URL}/es`, en: `${RAW_VIVES_URL}/en` },
   },
 ];
 
 export const OTHER_PROJECTS: readonly Project[] = [
-  {
-    slug: "premium-frontend-director",
-    image: "/projects/premium-frontend-director.webp",
-    width: 512,
-    height: 512,
-    code: "https://github.com/AVL05/premium-frontend-director",
-    live: "https://the-art-of-direction.netlify.app/",
-    tech: [],
-  },
-  {
-    slug: "echo-the-awakening",
-    image: "/projects/echo-the-awakening.webp",
-    width: 512,
-    height: 512,
-    code: "https://github.com/AVL05/echo-the-awakening",
-    tech: ["React 19", "Three.js", "Vite"],
-  },
-  {
-    slug: "api-hotel",
-    image: "/projects/api-hotel.webp",
-    width: 613,
-    height: 625,
-    code: "https://github.com/avl05/API_Hotel",
-    tech: ["PHP"],
-  },
-  {
-    slug: "dulces",
-    image: "/projects/dulces.webp",
-    width: 512,
-    height: 512,
-    code: "https://github.com/AVL05/Dulces",
-    tech: ["Vue", "Vite"],
-  },
-  {
-    slug: "distrito-gourmet",
-    image: "/projects/distrito-gourmet.png",
-    width: 1024,
-    height: 1024,
-    tech: ["React", "Laravel", "MySQL", "Tailwind CSS", "GSAP", "Docker"],
-    code: "https://github.com/AVL05/distrito-gourmet",
-    live: "https://distrito-gourmet.aleviclop.dev",
-  },
-  {
-    slug: "racefinder",
-    image: "/projects/racefinder.webp",
-    width: 512,
-    height: 512,
-    tech: ["React 19", "Python", "SQLite"],
-    code: "https://github.com/AVL05/RaceFinder",
-  },
+  // The repository is private, so it has no code link.
+  { slug: "rokefort-mcp", tech: ["C#", ".NET", "MCP"], origin: { name: "CS2 MCP", href: "https://github.com/nachocheesedog/cs2-mcp" } },
+  { slug: "sinergia", tech: ["React", "Laravel", "PostgreSQL"], live: "https://sinergia.aleviclop.dev/" },
+  { slug: "distrito-gourmet", tech: ["React", "Laravel", "MySQL", "Docker"], code: "https://github.com/AVL05/distrito-gourmet" },
+  { slug: "premium-frontend-director", tech: ["Agent Skills"], code: "https://github.com/AVL05/premium-frontend-director", live: "https://the-art-of-direction.netlify.app/" },
+  { slug: "claude-dev-agents", tech: ["Claude Code"], code: "https://github.com/AVL05/claude-dev-agents" },
+  { slug: "api-hotel", tech: ["PHP", "MySQL"], code: "https://github.com/AVL05/API_Hotel" },
 ];
 
-/** Skills shown on the home, in display order. */
-export const SKILLS: readonly string[] = [
-  "React",
-  "Next.js",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "Tailwind CSS",
-  "GSAP",
-  "PHP",
-  "Laravel",
-  "MySQL",
-  "APIs REST",
-  "Git",
-  "GitHub",
-  "Bitbucket",
-  "Docker",
-  "Electron",
-  "Vercel",
-  "Cloudflare",
-];
+export function projectLiveUrl(live: LiveLink | undefined, locale: Locale) {
+  return typeof live === "string" ? live : live?.[locale];
+}

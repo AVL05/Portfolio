@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 import type { APIRequestContext, Page } from "@playwright/test";
 
 const responsive = { tag: "@responsive" };
+const CASES = ["LumaFlow Studio", "RaceFinder", "ECHO: The Awakening", "raw.vives"];
+const SLUGS = ["lumaflow-studio", "racefinder", "echo-the-awakening", "raw-vives"];
+
+async function expectNoOverflow(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+}
 
 async function verifyCv(page: Page, request: APIRequestContext, file: string, command: string) {
   const href = `/cv/${file}?v=2026-11-2`;
@@ -23,198 +29,177 @@ async function verifyCv(page: Page, request: APIRequestContext, file: string, co
   expect((await download).suggestedFilename()).toBe(file);
 }
 
-test("visitors can explore projects, switch languages and download the localized CV", responsive, async ({ page, request }) => {
+test("visitors go from the cover to a case, switch language and download the CV", responsive, async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Alex Vicente López" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Alex Vicente López/ })).toBeVisible();
+  await expect(page.getByText("Desarrollador Web Full-Stack Junior", { exact: true }).first()).toBeVisible();
   await verifyCv(page, request, "CV_Alex_Vicente_Lopez.pdf", "Descargar CV");
+  await expectNoOverflow(page);
 
   await page.getByRole("link", { name: "Ver proyectos", exact: true }).click();
   await expect(page).toHaveURL(/\/#projects$/);
   const projects = page.locator("#projects");
-  const tabs = projects.getByRole("tab");
-  await expect(tabs.locator("strong")).toHaveText(["LumaFlow Studio", "RaceFinder", "Sinergia"]);
-  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
-  await expect(projects.getByRole("link", { name: /código.*LumaFlow Studio/i })).toHaveAttribute("href", "https://github.com/AVL05/lumaflow-studio");
-  await expect(projects.getByRole("link", { name: /demo.*LumaFlow Studio/i })).toHaveAttribute("href", "https://lumaflow.aleviclop.dev/demo");
-
-  await tabs.nth(1).click();
-  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  const panel = projects.getByRole("tabpanel");
-  await expect(panel.getByRole("link")).toHaveCount(1);
-  await expect(panel.getByRole("link", { name: /código.*RaceFinder/i })).toHaveAttribute("href", "https://github.com/AVL05/RaceFinder");
-  const capture = panel.getByRole("img", { name: /búsqueda por dorsal/ });
-  await capture.scrollIntoViewIfNeeded();
-  const image = await capture.evaluate(async (element: HTMLImageElement) => {
-    await element.decode();
-    const { width, height } = element.getBoundingClientRect();
-    return { ratio: width / height, source: element.getAttribute("src") };
-  });
-  expect(image.ratio).toBeCloseTo(16 / 10, 2);
-  expect(image.source).toContain("racefinder.webp");
-
-  const stacked = page.viewportSize()!.width <= 760;
-  await expect(projects.getByRole("tablist")).toHaveAttribute("aria-orientation", stacked ? "vertical" : "horizontal");
-  await tabs.nth(1).press(stacked ? "ArrowDown" : "ArrowRight");
-  await expect(tabs.nth(2)).toBeFocused();
-  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
-  await expect(panel.getByRole("link", { name: /demo.*Sinergia/i })).toHaveAttribute("href", "https://sinergia.aleviclop.dev/");
-  await tabs.nth(2).press("Home");
-  await expect(tabs.nth(0)).toBeFocused();
-
-  const other = projects.locator("#other");
-  const otherLinks = other.getByRole("link");
-  await expect(otherLinks.locator("strong")).toHaveText([
-    "Premium Frontend Director", "ECHO: The Awakening", "raw.vives", "Distrito Gourmet", "API de gestión hotelera",
+  await expect(projects.locator(".spread h3")).toHaveText(CASES);
+  await expect(projects.locator("#other li strong")).toHaveText([
+    "Sinergia", "Distrito Gourmet", "Premium Frontend Director", "Claude Dev Agents", "API de gestión hotelera",
   ]);
-  await expect(otherLinks.nth(1)).toHaveAttribute("href", "https://echo-the-awakening.pages.dev/");
-  await expect(otherLinks.nth(2)).toHaveAttribute("href", "https://rawvives.aleviclop.dev/es/archive");
-  await expect(otherLinks.nth(3)).toHaveAttribute("href", "https://github.com/AVL05/distrito-gourmet");
+  await expect(projects.getByRole("link", { name: "Demo: Sinergia" })).toHaveAttribute("href", "https://sinergia.aleviclop.dev/");
+  await expect(projects.getByRole("link", { name: "Código: Distrito Gourmet" })).toHaveAttribute("href", "https://github.com/AVL05/distrito-gourmet");
+
+  await projects.getByRole("link", { name: "Ver el caso: RaceFinder" }).click();
+  await expect(page).toHaveURL(/\/proyectos\/racefinder$/);
+  await expect(page.getByRole("heading", { level: 1, name: "RaceFinder" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ver código" })).toHaveAttribute("href", "https://github.com/AVL05/RaceFinder");
+  await expectNoOverflow(page);
 
   await page.locator('a[hreflang="en"]').click();
-  await expect(page).toHaveURL(/\/en#projects$/);
+  await expect(page).toHaveURL(/\/en\/projects\/racefinder$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeVisible();
-  await expect(tabs.locator("strong")).toHaveText(["LumaFlow Studio", "RaceFinder", "Sinergia"]);
-  await expect(projects.getByRole("link", { name: /live.*LumaFlow Studio/i })).toHaveAttribute("href", "https://lumaflow.aleviclop.dev/demo");
-  await tabs.nth(1).click();
-  await expect(panel.getByRole("img", { name: /bib number search/ })).toBeVisible();
-  await expect(otherLinks.nth(2)).toHaveAttribute("href", "https://rawvives.aleviclop.dev/en/archive");
+  await page.getByRole("link", { name: "All projects" }).click();
+  await expect(page).toHaveURL(/\/en#projects$/);
+  await expect(page.getByRole("heading", { name: "Projects", exact: true })).toBeInViewport();
   await verifyCv(page, request, "CV_Alex_Vicente_Lopez_EN.pdf", "Download CV");
-  const switcher = await page.locator('a[hreflang="es"]').boundingBox();
-  expect(switcher).not.toBeNull();
-  expect(switcher!.x + switcher!.width).toBeLessThanOrEqual((await page.evaluate(() => window.innerWidth)) - 4);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => window.innerWidth));
+  await expectNoOverflow(page);
 });
 
-test("project architecture responds to nodes and resets their selection on project change", responsive, async ({ page }) => {
-  await page.goto("/#projects");
-  const panel = page.getByRole("tabpanel");
-  await panel.getByRole("button", { name: "Por dentro" }).click();
-  await expect(panel.getByRole("button", { name: "Por dentro" })).toHaveAttribute("aria-pressed", "true");
-  await expect(panel.getByText(/tokens de Sanctum/)).toBeVisible();
-  const node = panel.getByRole("button", { name: /IA aparte/ });
-  await node.click();
-  await expect(node).toHaveAttribute("aria-pressed", "true");
-  await expect(panel.getByText(/Se carga solo cuando se pide/)).toBeVisible();
-
-  await page.getByRole("tab", { name: /RaceFinder/ }).click();
-  await expect(panel.getByRole("button", { name: /Interfaz.*React y Vite/ })).toHaveAttribute("aria-pressed", "true");
-  await panel.getByRole("button", { name: "Captura" }).click();
-  await expect(panel.getByRole("img", { name: /búsqueda por dorsal/ })).toBeVisible();
+test("every case loads its images and leads to the next one", async ({ page }) => {
+  for (const [index, slug] of SLUGS.entries()) {
+    await page.goto(`/proyectos/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(CASES[index]);
+    for (const image of await page.locator(".case-screen img, .case-gallery img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      const ratio = await image.evaluate(async (element: HTMLImageElement) => {
+        await element.decode();
+        return element.naturalWidth / element.naturalHeight / (element.width / element.height);
+      });
+      expect(ratio).toBeCloseTo(1, 1);
+    }
+    await expect(page.locator(".case-next")).toHaveAttribute("href", `/proyectos/${SLUGS[(index + 1) % SLUGS.length]}`);
+  }
 });
 
-test("the overview restores focus to both triggers and the palette supports keyboard navigation", responsive, async ({ page }) => {
+test("the key isolates one layer of the name, with and without the live version", responsive, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const headerTrigger = page.getByRole("button", { name: /Resumen en 30 segundos/ });
-  const heroTrigger = page.getByRole("button", { name: "¿Solo tienes 30 segundos?" });
-  const brief = page.getByRole("dialog", { name: "Resumen en 30 segundos" });
-  await headerTrigger.click();
-  await expect(brief).toBeVisible();
-  await expect(brief.getByRole("button", { name: "Cerrar" })).toBeFocused();
-  await expect(brief.getByRole("link", { name: "Descargar CV" })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(brief).toBeHidden();
-  await expect(headerTrigger).toBeFocused();
+  await page.waitForLoadState("networkidle");
+  const stage = page.locator(".corte-stage");
+  await expect(stage).not.toHaveAttribute("data-live", /.*/);
+  const layer = page.getByRole("button", { name: /^Datos/ });
+  await layer.press("Enter");
+  await expect(layer).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('.corte-slab[data-stratum="data"]')).toHaveCSS("opacity", "1");
+  await expect(page.locator('.corte-slab[data-stratum="interface"]')).toHaveCSS("opacity", "0.14");
+  await layer.press("Enter");
+  await expect(page.locator('.corte-slab[data-stratum="interface"]')).toHaveCSS("opacity", "1");
+});
 
-  await heroTrigger.click();
-  await brief.getByRole("button", { name: "Cerrar" }).click();
-  await expect(heroTrigger).toBeFocused();
+test("the page is complete without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(".corte-name")).toBeVisible();
+  await expect(page.locator(".spread h3")).toHaveText(CASES);
+  await expect(page.locator("#contact").getByRole("link", { name: "LinkedIn" })).toBeVisible();
+  await context.close();
+});
+
+test("the overview and the palette work with the keyboard and return focus", responsive, async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const triggers = page.getByRole("button", { name: "Resumen en 30 segundos" });
+  const brief = page.getByRole("dialog", { name: "Resumen en 30 segundos" });
+  await expect(triggers).toHaveCount(2);
+  for (const trigger of await triggers.all()) {
+    await trigger.click();
+    await expect(brief).toBeVisible();
+    await expect(brief.getByRole("link", { name: "Descargar CV" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(brief).toBeHidden();
+    await expect(trigger).toBeFocused();
+  }
 
   await page.keyboard.press("Control+k");
   const palette = page.getByRole("dialog", { name: "Paleta de comandos" });
   const search = palette.getByRole("combobox");
   await expect(search).toBeFocused();
   await search.press("ArrowDown");
-  await expect(palette.getByRole("option", { selected: true })).toContainText("Proyectos");
+  await expect(palette.getByRole("option", { selected: true })).toHaveCount(1);
   await page.keyboard.press("Escape");
   await expect(palette).toBeHidden();
-  await expect(heroTrigger).toBeFocused();
 
   await page.keyboard.press("Meta+k");
-  await search.fill("Cómo trabajo");
+  await search.fill("Método");
   await search.press("Enter");
   await expect(page).toHaveURL(/#process$/);
-  const audit = page.getByRole("button", { name: "Audita" });
-  await audit.click();
-  await expect(audit).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("OpenCode")).toBeVisible();
+  await expect(page.locator("#process")).toBeInViewport();
+
+  await page.keyboard.press("Control+k");
+  await search.fill("ECHO");
+  await search.press("Enter");
+  await expect(page).toHaveURL(/\/proyectos\/echo-the-awakening$/);
 });
 
-test("motion can be paused and the full portrait mesh can be toggled", responsive, async ({ page }) => {
-  await page.goto("/");
-  const mesh = page.getByRole("button", { name: "Ver malla completa" });
-  await mesh.click();
-  await expect(page.getByRole("button", { name: "Ocultar malla" })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Ocultar malla" }).click();
-  await expect(mesh).toHaveAttribute("aria-pressed", "false");
-
-  const pause = page.getByRole("button", { name: "Pausar tecnologías" });
-  await pause.click();
-  await expect(pause).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".tech-track")).toHaveCSS("animation-play-state", "paused");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(pause).toBeHidden();
-  await expect(page.locator(".tech-track")).toHaveCSS("animation-name", "none");
-  await expect(page.locator(".project-browser")).toHaveCSS("transform", "none");
-});
-
-test("a secondary project preview stays open when hovered and closes with Escape", async ({ page }) => {
-  await page.goto("/#other");
-  const row = page.getByRole("link", { name: /Premium Frontend Director/ });
-  const preview = page.locator(".project-float img");
-  await row.hover();
-  await expect(preview).toBeVisible();
-  await preview.hover();
-  await expect(preview).toBeVisible();
+test("narrow screens keep navigation within reach", responsive, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/proyectos/raw-vives");
+  await page.waitForLoadState("networkidle");
+  const quick = page.getByRole("navigation", { name: "Accesos rápidos" });
+  for (const control of await quick.locator("> *").all()) {
+    const box = (await control.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  }
+  await quick.getByRole("button", { name: "Paleta de comandos" }).click();
+  await expect(page.getByRole("combobox")).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(preview).toBeHidden();
+  await quick.getByRole("link", { name: "Contacto" }).click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page.locator("#contact")).toBeInViewport();
 });
 
 test("routes, social metadata and indexability stay aligned across languages", async ({ page, request }) => {
-  for (const [path, lang, legal] of [["/", "es", "/legal"], ["/en", "en", "/en/legal"]]) {
-    await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.aleviclop.dev${path === "/" ? "" : path}`);
-    await expect(page.locator('link[hreflang="es"]')).toHaveAttribute("href", "https://www.aleviclop.dev");
-    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", "https://www.aleviclop.dev/en");
-    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", "https://www.aleviclop.dev");
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#090b0c");
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new RegExp(`/api/og\\?lang=${lang}`));
-
-    const image = await request.get(`/api/og?lang=${lang}`);
-    expect(image.ok()).toBe(true);
-    expect(image.headers()["content-type"]).toContain("image/png");
-    await page.locator(`footer a[href="${legal}"]`).click();
-    await expect(page).toHaveURL(legal);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  }
-
-  const manifest = await request.get("/manifest.webmanifest");
-  expect(await manifest.json()).toMatchObject({ background_color: "#090b0c", theme_color: "#090b0c" });
-
-  const robots = await request.get("/robots.txt");
-  expect(robots.ok()).toBe(true);
-  expect(await robots.text()).toMatch(/^Sitemap: .*\/sitemap\.xml$/m);
-
-  const response = await request.get("/sitemap.xml");
-  expect(response.ok()).toBe(true);
-  const xml = await response.text();
-  expect(xml.match(/<loc>/g)).toHaveLength(2);
-  expect(xml).toMatch(/\/en<\/loc>/);
-  expect(xml).toContain('hreflang="es"');
-  expect(xml).toContain('hreflang="en"');
-  expect(xml).not.toMatch(/\/(proyectos|projects)\//);
-
-  for (const slug of ["distrito-gourmet", "lumaflow-studio", "raw-vives"]) {
-    for (const [path, target] of [["/proyectos", "/#projects"], ["/en/projects", "/en#projects"], ["/es/proyectos", "/#projects"]]) {
-      const oldPage = await request.get(`${path}/${slug}`, { maxRedirects: 0 });
-      expect(oldPage.status()).toBe(308);
-      expect(oldPage.headers()["location"]).toBe(target);
+  const origin = "https://www.aleviclop.dev";
+  const pages = [
+    ["/", "/en", "es", "en"],
+    ...SLUGS.map((slug) => [`/proyectos/${slug}`, `/en/projects/${slug}`, slug, slug]),
+  ];
+  const titles = new Set<string>();
+  for (const [es, en, esImage, enImage] of pages) {
+    for (const [path, lang, image] of [[es, "es", esImage], [en, "en", enImage]]) {
+      await page.goto(path);
+      const url = (value: string) => origin + (value === "/" ? "" : value);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url(path));
+      await expect(page.locator('link[hreflang="es"]')).toHaveAttribute("href", url(es));
+      await expect(page.locator('link[hreflang="en"]')).toHaveAttribute("href", url(en));
+      await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute("href", url(es));
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${origin}/og/${image}.jpg`);
+      expect((await request.get(`/og/${image}.jpg`)).headers()["content-type"]).toContain("image/jpeg");
+      for (const json of await page.locator('script[type="application/ld+json"]').allTextContents()) JSON.parse(json);
+      titles.add(await page.title());
     }
   }
+  expect(titles.size).toBe(10);
 
-  for (const [path, target] of [["/es", "/"], ["/es/legal", "/legal"], ["/en/contact", "/en#contact"]]) {
+  for (const legal of ["/legal", "/en/legal"]) {
+    await page.goto(legal);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  }
+  expect((await request.get("/proyectos/no-existe")).status()).toBe(404);
+
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifest).toMatchObject({ background_color: "#e6ebe8", theme_color: "#e6ebe8" });
+  const robots = await request.get("/robots.txt");
+  expect(await robots.text()).toMatch(/^Sitemap: .*\/sitemap\.xml$/m);
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml.match(/<loc>/g)).toHaveLength(10);
+  expect(xml).toContain('hreflang="en"');
+
+  for (const [path, target] of [
+    ["/es", "/"], ["/es/legal", "/legal"], ["/en/contact", "/en#contact"], ["/proyectos", "/#projects"],
+    ["/proyectos/distrito-gourmet", "/#projects"], ["/en/projects/distrito-gourmet", "/en#projects"],
+    ["/es/proyectos/raw-vives", "/proyectos/raw-vives"], ["/api/og?lang=en", "/og/en.jpg?lang=en"],
+  ]) {
     const oldPage = await request.get(path, { maxRedirects: 0 });
     expect(oldPage.status()).toBe(308);
     expect(oldPage.headers()["location"]).toBe(target);

@@ -94,9 +94,11 @@ test("the key isolates one layer of the name, with and without the live version"
   await expect(page.locator('.corte-slab[data-stratum="interface"]')).toHaveCSS("opacity", "1");
 });
 
-/** Counts the frames of the live name and lets it run on the software renderer used in CI. */
-async function watchLiveName(page: Page) {
-  await page.addInitScript(() => {
+/** Counts the frames of the live name and fixes the speed it measures, whatever the machine. */
+async function watchLiveName(page: Page, renderer: "fast" | "slow" = "fast") {
+  // A small canvas keeps the software renderer used in CI responsive.
+  await page.setViewportSize({ width: 480, height: 420 });
+  await page.addInitScript((speed) => {
     const original = HTMLCanvasElement.prototype.getContext as (...args: unknown[]) => unknown;
     const counter = Object.assign(window, { liveFrames: 0 });
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: object) {
@@ -105,10 +107,11 @@ async function watchLiveName(page: Page) {
         const gl = context as WebGL2RenderingContext;
         const draw = gl.drawArrays.bind(gl);
         gl.drawArrays = (...args) => { counter.liveFrames += 1; draw(...args); };
+        gl.clientWaitSync = () => speed === "fast" ? gl.CONDITION_SATISFIED : gl.TIMEOUT_EXPIRED;
       }
       return context;
     } as typeof HTMLCanvasElement.prototype.getContext;
-  });
+  }, renderer);
 }
 
 async function expectStillName(page: Page) {
@@ -117,8 +120,8 @@ async function expectStillName(page: Page) {
   await expect(page.locator(".corte-canvas")).toHaveCSS("opacity", "0");
   const frames = () => page.evaluate(() => (window as unknown as { liveFrames: number }).liveFrames);
   const before = await frames();
-  await page.mouse.move(300, 250);
-  await page.mouse.move(900, 400, { steps: 5 });
+  await page.mouse.move(100, 150);
+  await page.mouse.move(400, 300, { steps: 5 });
   await page.evaluate(() => window.scrollTo(0, 120));
   await page.waitForTimeout(400);
   expect(await frames()).toBe(before);
@@ -154,6 +157,14 @@ test("the live name follows reduced motion changes during the visit", async ({ p
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(stage).toHaveAttribute("data-live", /.*/);
   await expect(page.locator(".corte-canvas")).toHaveCSS("opacity", "1");
+});
+
+test("a renderer that cannot keep up keeps the still version", async ({ page }) => {
+  await watchLiveName(page, "slow");
+  await page.goto("/");
+  await page.waitForFunction(() => (window as unknown as { liveFrames: number }).liveFrames > 0);
+  await page.waitForTimeout(1000);
+  await expectStillName(page);
 });
 
 test("the page is complete without JavaScript", async ({ browser, baseURL }) => {

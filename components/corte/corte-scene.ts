@@ -101,6 +101,9 @@ void main() {
   color = sum / float(samples);
 }`;
 
+/** Slowest acceptable frame in ms. Beyond it, not even the reduced resolution would move smoothly. */
+const FRAME_BUDGET = 70;
+
 const rgb = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255);
 
 /** Critically damped spring, stable at any frame rate. */
@@ -212,6 +215,33 @@ export async function createCorteScene(
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
+  /** Draws one frame and waits for the GPU without blocking the page. */
+  const drawnWithin = async (limit: number) => {
+    const started = performance.now();
+    draw(2);
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!fence) return false;
+    let status: number = gl.TIMEOUT_EXPIRED;
+    while (status === gl.TIMEOUT_EXPIRED && performance.now() - started < limit) {
+      await new Promise((resolve) => setTimeout(resolve, 4));
+      status = gl.clientWaitSync(fence, gl.SYNC_FLUSH_COMMANDS_BIT, 0);
+    }
+    gl.deleteSync(fence);
+    return status === gl.ALREADY_SIGNALED || status === gl.CONDITION_SATISFIED;
+  };
+
+  // Browsers may hand out a software renderer despite the caveat flag, and its frames hold up
+  // painting of the whole page.
+  const keepsUp = async () => {
+    // One pixel first, so that preparing the shader does not count.
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(0, 0, 1, 1);
+    const ready = await drawnWithin(2000);
+    gl.disable(gl.SCISSOR_TEST);
+    // The second try forgives a hiccup.
+    return ready && (await drawnWithin(FRAME_BUDGET) || await drawnWithin(FRAME_BUDGET));
+  };
+
   const tick = (now: number) => {
     frame = 0;
     if (paused) { last = 0; return; }
@@ -250,9 +280,12 @@ export async function createCorteScene(
     wake();
   };
 
+  const release = () => { gl.deleteTexture(texture); gl.deleteProgram(program); };
+  measure();
+  if (!await keepsUp()) { release(); return null; }
+
   const lost = (event: Event) => { event.preventDefault(); cancelAnimationFrame(frame); paused = true; onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
-  measure();
   draw(4);
 
   return {
@@ -268,8 +301,7 @@ export async function createCorteScene(
     dispose() {
       cancelAnimationFrame(frame);
       canvas.removeEventListener("webglcontextlost", lost);
-      gl.deleteTexture(texture);
-      gl.deleteProgram(program);
+      release();
     },
   };
 }
